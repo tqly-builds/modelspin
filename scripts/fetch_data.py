@@ -1,9 +1,10 @@
 """Fetch OpenRouter + Artificial Analysis data and build the active roster."""
 import re
 import sys
+import urllib.error
 import urllib.parse
 
-from config import (AA_MODELS_URL, EXCLUDE_PATTERNS, MAX_PER_PROVIDER, OPENROUTER_BASE,
+from config import (AA_MODELS_URLS, EXCLUDE_PATTERNS, MAX_PER_PROVIDER, OPENROUTER_BASE,
                     PROVIDERS)
 from net import request_json
 
@@ -18,8 +19,33 @@ def fetch_openrouter_models(api_key=None):
     return request_json(f"{OPENROUTER_BASE}/models", headers)["data"]
 
 
+def flatten_aa(record):
+    """Lift `performance` speed fields to the top level, where scoring reads them."""
+    return {**record, **(record.get("performance") or {})}
+
+
+def fetch_aa_pages(url, api_key, max_pages=20):
+    models = []
+    for page in range(1, max_pages + 1):
+        body = request_json(f"{url}?page={page}", {"x-api-key": api_key})
+        models += body.get("data", [])
+        if not (body.get("pagination") or {}).get("has_more"):
+            break
+    return models
+
+
 def fetch_aa_models(api_key):
-    return request_json(AA_MODELS_URL, {"x-api-key": api_key})["data"]
+    for url in AA_MODELS_URLS:
+        try:
+            models = fetch_aa_pages(url, api_key)
+        except urllib.error.HTTPError as e:
+            if e.code in (401, 403) and url != AA_MODELS_URLS[-1]:
+                print(f"  {url} refused ({e.code}); trying the next AA endpoint", file=sys.stderr)
+                continue
+            raise
+        print(f"Artificial Analysis: {len(models)} models from {url}")
+        return [flatten_aa(m) for m in models]
+    return []
 
 
 def fetch_uptime(model_id, api_key=None):

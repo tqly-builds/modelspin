@@ -15,7 +15,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from config import CATEGORIES, MIN_MODELS, NOTES_MODEL_DEFAULT, TIERS  # noqa: E402
-from fetch_data import (fetch_aa_models, fetch_openrouter_models, fetch_uptime,  # noqa: E402
+from fetch_data import (fetch_aa_models, flatten_aa, fetch_openrouter_models, fetch_uptime,  # noqa: E402
                         filter_openrouter, match_models, provider_for, select_roster)
 from generate_notes import generate_notes  # noqa: E402
 from score_models import score_roster  # noqa: E402
@@ -80,7 +80,7 @@ def load_inputs(args):
         or_models = json.loads((fx / "openrouter_models.json").read_text())["data"]
         aa_models = json.loads((fx / "aa_models.json").read_text())["data"]
         uptime = json.loads((fx / "uptime.json").read_text()) if (fx / "uptime.json").exists() else {}
-        return or_models, aa_models, uptime.get
+        return or_models, [flatten_aa(a) for a in aa_models], uptime.get
     or_key = os.environ.get("OPENROUTER_API_KEY")
     aa_key = os.environ.get("ARTIFICIAL_ANALYSIS_API_KEY")
     if not aa_key:
@@ -157,6 +157,9 @@ def main():
     aliases = json.loads(ALIASES_FILE.read_text()) if ALIASES_FILE.exists() else {}
 
     or_models, aa_models, uptime_for = load_inputs(args)
+    eval_keys = sorted({k for aa in aa_models for k, v in (aa.get("evaluations") or {}).items()
+                        if v is not None})
+    print(f"AA evaluation keys with data: {', '.join(eval_keys) or '(none)'}")
     candidates = filter_openrouter(or_models)
     matched = match_models(candidates, aa_models, aliases)
     roster = select_roster(matched)

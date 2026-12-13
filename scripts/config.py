@@ -39,6 +39,7 @@ CATEGORIES = {
             {"label": "FrontierCode-AA 2.0", "source": "aa_eval", "aliases": ["frontiercode"]},
             {"label": "Engineering Index", "source": "aa_eval",
              "aliases": ["artificial_analysis_engineering_index", "engineering_index"]},
+            {"label": "Coding Index", "source": "aa_eval", "aliases": ["artificial_analysis_coding_index"]},
         ],
     },
     "agentic": {
@@ -46,6 +47,7 @@ CATEGORIES = {
         "answers": "Can it run tools reliably without breaking JSON or looping?",
         "metrics": [
             {"label": "AutomationBench-AA", "source": "aa_eval", "aliases": ["automationbench", "automation_bench"]},
+            {"label": "Agentic Index", "source": "aa_eval", "aliases": ["artificial_analysis_agentic_index"]},
             {"label": "Uptime", "source": "openrouter", "aliases": ["uptime"]},
         ],
     },
@@ -87,5 +89,10 @@ CATEGORIES = {
 }
 
 OPENROUTER_BASE = "https://openrouter.ai/api/v1"
-AA_MODELS_URL = "https://artificialanalysis.ai/api/v2/data/llms/models"
+# /data/llms/models was retired (HTTP 410). The paid endpoint is tried first;
+# a 401/403 falls back to the free tier, which has fewer evaluations.
+AA_MODELS_URLS = [
+    "https://artificialanalysis.ai/api/v2/language/models",
+    "https://artificialanalysis.ai/api/v2/language/models/free",
+]
 NOTES_MODEL_DEFAULT = "anthropic/claude-haiku-5.5"
