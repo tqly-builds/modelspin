@@ -15,6 +15,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from config import CATEGORIES, MIN_MODELS, NOTES_MODEL_DEFAULT, TIERS  # noqa: E402
+from external_sources import (attach_external_scores, fetch_livebench, fetch_vectara,  # noqa: E402
+                              parse_livebench, parse_vectara_readme)
 from fetch_data import (fetch_aa_models, flatten_aa, fetch_openrouter_models, fetch_uptime,  # noqa: E402
                         filter_openrouter, has_scores, match_models, provider_for, select_roster)
 from generate_notes import generate_notes, suggest_aliases  # noqa: E402
@@ -83,14 +85,34 @@ def load_inputs(args):
         aa_meta = {"tier": aa_body.get("tier"),
                    "intelligence_index_version": aa_body.get("intelligence_index_version")}
         uptime = json.loads((fx / "uptime.json").read_text()) if (fx / "uptime.json").exists() else {}
-        return or_models, [flatten_aa(a) for a in aa_models], aa_meta, uptime.get
+
+        lb_csv, lb_cats = fx / "livebench_table.csv", fx / "livebench_categories.json"
+        if lb_csv.exists() and lb_cats.exists():
+            livebench = parse_livebench(lb_csv.read_text(), json.loads(lb_cats.read_text()))
+            lb_meta = {"release": "fixture", "url": "https://livebench.ai"}
+        else:
+            livebench, lb_meta = {}, {}
+
+        vec_md = fx / "vectara_readme.md"
+        if vec_md.exists():
+            vectara = parse_vectara_readme(vec_md.read_text())
+            vec_meta = {"url": "https://github.com/vectara/hallucination-leaderboard"}
+        else:
+            vectara, vec_meta = {}, {}
+
+        return (or_models, [flatten_aa(a) for a in aa_models], aa_meta, uptime.get,
+                livebench, lb_meta, vectara, vec_meta)
+
     or_key = os.environ.get("OPENROUTER_API_KEY")
     aa_key = os.environ.get("ARTIFICIAL_ANALYSIS_API_KEY")
     if not aa_key:
         sys.exit("ARTIFICIAL_ANALYSIS_API_KEY is not set")
     aa_models, aa_meta = fetch_aa_models(aa_key)
+    livebench, lb_meta = fetch_livebench()
+    vectara, vec_meta = fetch_vectara()
     return (fetch_openrouter_models(or_key), aa_models, aa_meta,
-            lambda model_id: fetch_uptime(model_id, or_key))
+            lambda model_id: fetch_uptime(model_id, or_key),
+            livebench, lb_meta, vectara, vec_meta)
 
 
 def build_record(item, uptime_for):
@@ -124,7 +146,7 @@ def active_categories(coverage, categories=CATEGORIES):
             if not (cat.get("only_if_empty") and coverage[cat["only_if_empty"]]["used"])]
 
 
-def build_output(records, scores, coverage, previous, sample, aa_meta=None):
+def build_output(records, scores, coverage, previous, sample, aa_meta=None, extra_sources=None):
     old_notes = {m["id"]: m.get("takeaway", "") for m in (previous or {}).get("models", [])}
     published = active_categories(coverage)
     categories = {
@@ -151,9 +173,15 @@ def build_output(records, scores, coverage, previous, sample, aa_meta=None):
                       for tier, cells in scores[r["id"]].items()},
         })
     out = {"updated_at": None, "categories": categories, "models": models}
+    sources = {}
     if aa_meta and aa_meta.get("intelligence_index_version"):
         # Scores are only comparable within one major index version.
-        out["sources"] = {"artificial_analysis": aa_meta}
+        sources["artificial_analysis"] = aa_meta
+    for name, meta in (extra_sources or {}).items():
+        if meta:
+            sources[name] = meta
+    if sources:
+        out["sources"] = sources
     if sample:
         out["sample"] = True
     return out
@@ -171,7 +199,8 @@ def main():
     previous = json.loads(out_path.read_text()) if out_path.exists() else None
     aliases = json.loads(ALIASES_FILE.read_text()) if ALIASES_FILE.exists() else {}
 
-    or_models, aa_models, aa_meta, uptime_for = load_inputs(args)
+    (or_models, aa_models, aa_meta, uptime_for,
+     livebench, lb_meta, vectara, vec_meta) = load_inputs(args)
     eval_keys = sorted({k for aa in aa_models for k, v in (aa.get("evaluations") or {}).items()
                         if v is not None})
     print(f"AA evaluation keys with data: {', '.join(eval_keys) or '(none)'}")
@@ -197,13 +226,17 @@ def main():
         sys.exit("roster is empty; refusing to overwrite latest.json")
 
     records = [build_record(item, uptime_for) for item in roster]
+    lb_hits, vec_hits = attach_external_scores(records, livebench, vectara)
+    print(f"External sources matched: LiveBench {lb_hits}/{len(records)}, Vectara {vec_hits}/{len(records)}")
     print("Uptime:", ", ".join(f"{r['id'].split('/')[1]}={r['uptime']}" for r in records))
     scores, coverage = score_roster(records)
     for key, cov in coverage.items():
         if cov["missing"]:
             print(f"  {key}: no data for {', '.join(cov['missing'])}")
 
-    output = build_output(records, scores, coverage, previous, sample=bool(args.fixtures), aa_meta=aa_meta)
+    extra_sources = {"livebench": lb_meta, "vectara": vec_meta}
+    output = build_output(records, scores, coverage, previous, sample=bool(args.fixtures),
+                          aa_meta=aa_meta, extra_sources=extra_sources)
 
     or_key = os.environ.get("OPENROUTER_API_KEY")
     # An unset repo variable reaches the workflow as "", so fall back on empty too.

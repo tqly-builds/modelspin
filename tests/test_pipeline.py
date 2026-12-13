@@ -4,6 +4,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
+from external_sources import attach_external_scores, parse_livebench, parse_vectara_readme  # noqa: E402
 from fetch_data import aa_variant, flatten_aa, base_key, filter_openrouter, match_models, select_roster  # noqa: E402
 from run_pipeline import active_categories, blended, validate  # noqa: E402
 from score_models import lookup, normalize, score_roster  # noqa: E402
@@ -78,6 +79,66 @@ class MatchTests(unittest.TestCase):
         self.assertEqual([r["or"]["id"] for r in select_roster(items, 2)], ["openai/m4", "openai/m3"])
 
 
+class ExternalSourceTests(unittest.TestCase):
+    def test_parse_livebench_groups_variants_and_averages_categories(self):
+        csv_text = (
+            "model,t1,t2,t3\n"
+            "gpt-9-high,80,90,70\n"
+            "gpt-9-medium,60,70,50\n"
+            "gpt-9-low,40,40,40\n"
+            "claude-z,85,95,\n"
+        )
+        cats = {"IF": ["t1", "t2"], "Agentic Coding": ["t3"]}
+        parsed = parse_livebench(csv_text, cats)
+        k_gpt = base_key("gpt-9")
+        self.assertEqual(parsed[k_gpt]["high"], {"if": 85.0, "agentic_coding": 70.0})
+        self.assertEqual(parsed[k_gpt]["medium"], {"if": 65.0, "agentic_coding": 50.0})
+        self.assertNotIn("low", parsed[k_gpt])
+        self.assertEqual(parsed[base_key("claude-z")]["base"], {"if": 90.0})
+
+    def test_parse_vectara_readme_extracts_consistency_and_strips_provider(self):
+        md = (
+            "Intro text\n\n"
+            "| Model | Hallucination Rate | Factual Consistency Rate | Answer Rate |\n"
+            "| --- | --- | --- | --- |\n"
+            "| openai/gpt-9-2026-03-17 | 3.1 % | 96.9 % | 100.0 % |\n"
+            "| [google/gemini-z](https://example.com) | 4.0 % | | 98.5 % |\n"
+        )
+        parsed = parse_vectara_readme(md)
+        self.assertEqual(parsed[base_key("gpt-9")]["factual_consistency_rate"], 96.9)
+        self.assertEqual(parsed[base_key("gemini-z")]["factual_consistency_rate"], 96.0)
+
+    def test_attach_and_score_external_metrics(self):
+        records = [
+            {"id": "openai/gpt-9", "aa": {"medium": {}, "high": {}}},
+            {"id": "anthropic/claude-z", "aa": {"medium": {}, "high": {}}},
+        ]
+        lb = {
+            base_key("gpt-9"): {"high": {"if": 90.0}, "medium": {"if": 70.0}},
+            base_key("claude-z"): {"base": {"if": 80.0}},
+        }
+        vec = {
+            base_key("gpt-9"): {"factual_consistency_rate": 97.0},
+            base_key("claude-z"): {"factual_consistency_rate": 91.0},
+        }
+        lb_hits, vec_hits = attach_external_scores(records, lb, vec)
+        self.assertEqual((lb_hits, vec_hits), (2, 2))
+        cats = {
+            "agentic": {"label": "Agentic & IF", "answers": "", "metrics": [
+                {"label": "LiveBench IF", "source": "livebench", "aliases": ["if"]},
+            ]},
+            "domain": {"label": "Domain & Faithfulness", "answers": "", "metrics": [
+                {"label": "Vectara Factual Consistency", "source": "vectara",
+                 "aliases": ["factual_consistency_rate"], "floor": 85},
+            ]},
+        }
+        scores, _ = score_roster(records, cats)
+        self.assertEqual(scores["openai/gpt-9"]["high"]["agentic"]["stars"], 5.0)
+        self.assertEqual(scores["anthropic/claude-z"]["medium"]["agentic"]["stars"], 5.0)
+        self.assertEqual(scores["openai/gpt-9"]["high"]["domain"]["stars"], 5.0)
+        self.assertEqual(scores["anthropic/claude-z"]["high"]["domain"]["stars"], 2.5)
+
+
 class ScoreTests(unittest.TestCase):
     def test_lookup_exact_prefix_and_transform(self):
         d = {"terminalbench_4_1": 50, "hle": 10, "hallucination_rate": 0.25}
@@ -109,7 +170,6 @@ class ScoreTests(unittest.TestCase):
         self.assertEqual(scores["b"]["medium"]["c"], {"stars": 2.5, "partial": True, "missing_metrics": ["Y"]})
         self.assertEqual(scores["a"]["high"]["c"], {"stars": None, "partial": False})
         self.assertEqual(cov["c"], {"used": ["X", "Y"], "missing": ["Z"]})
-
 
 
 class AliasSuggestionTests(unittest.TestCase):

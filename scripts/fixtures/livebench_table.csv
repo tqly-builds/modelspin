@@ -1,0 +1,8 @@
+model,code_generation,code_completion,javascript,python,paraphrase,simplify,web_of_lies_v2,zebra_puzzle
+gpt-6.3-astra-high,86.0,88.0,84.0,86.0,91.0,93.0,94.0,92.0
+gpt-6.3-astra-medium,80.0,82.0,78.0,80.0,86.0,88.0,88.0,86.0
+claude-opus-5.5-high,88.0,86.0,89.0,91.0,92.0,94.0,91.0,89.0
+claude-sonnet-5.5,82.0,84.0,83.0,85.0,89.0,91.0,86.0,84.0
+gemini-4-pro-high,85.0,87.0,84.0,86.0,90.0,92.0,93.0,91.0
+gemini-4-flash,76.0,78.0,75.0,77.0,85.0,87.0,82.0,80.0
+llama-5-maverick,72.0,74.0,70.0,72.0,82.0,84.0,78.0,76.0
