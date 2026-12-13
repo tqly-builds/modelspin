@@ -219,33 +219,62 @@ def intelligence(item):
     return max(values) if values else None
 
 
+def family_key(model_id):
+    """Model family without version numbers: claude-fable-5.2 and claude-fable-5.1 -> (claude, fable)."""
+    return tuple(t for t in base_key(model_id.split("/", 1)[-1]) if not t.isdigit())
+
+
 def select_roster(matched, per_provider=MAX_PER_PROVIDER, window_days=ROSTER_WINDOW_DAYS):
     """Top N per provider by Intelligence Index, among recent releases.
 
     Recent = released within `window_days` of the newest model in the feed
-    (anchored to the data, not the clock, so fixtures stay stable). Models
-    without an Intelligence Index rank last; ties go to the newer release.
-    One entry per AA model: the newest OpenRouter id wins.
+    (anchored to the data, not the clock, so fixtures stay stable). One entry
+    per AA model: the newest OpenRouter id wins. When a provider has more
+    candidates than slots, older versions of a family are dropped in favour
+    of the newest (Fable 5.1 gives way to Fable 5.2); with spare slots they
+    stay. Models without an Intelligence Index rank last; ties go to the
+    newer release.
     Returns (roster, skipped) where skipped = {openrouter_id: reason}.
     """
-    newest = max((i["or"].get("created") or 0 for i in matched), default=0)
+    created = lambda i: i["or"].get("created") or 0  # noqa: E731
+    newest = max((created(i) for i in matched), default=0)
     cutoff = newest - window_days * 86400
-    ranked = sorted(matched, key=lambda i: (intelligence(i) is not None, intelligence(i) or 0,
-                                            i["or"].get("created") or 0), reverse=True)
-    seen_groups, counts, roster, skipped = set(), {}, [], {}
+    ranked = sorted(matched, key=lambda i: (intelligence(i) is not None, intelligence(i) or 0, created(i)),
+                    reverse=True)
+    skipped, seen_groups, by_provider = {}, set(), {}
     for item in ranked:
-        model_id, provider = item["or"]["id"], provider_for(item["or"]["id"])
-        if (item["or"].get("created") or 0) < cutoff:
+        model_id = item["or"]["id"]
+        if created(item) < cutoff:
             skipped[model_id] = "older than window"
         elif item["group"] in seen_groups:
             skipped[model_id] = "duplicate of a listed model"
-        elif counts.get(provider, 0) >= per_provider:
-            skipped[model_id] = f"below top {per_provider} for {provider}"
         else:
             seen_groups.add(item["group"])
-            counts[provider] = counts.get(provider, 0) + 1
-            roster.append(item)
-    return roster, skipped
+            by_provider.setdefault(provider_for(model_id), []).append(item)
+
+    roster = []
+    for provider, items in by_provider.items():
+        if len(items) > per_provider:
+            latest = {}
+            for item in items:
+                fam = family_key(item["or"]["id"])
+                if fam not in latest or created(item) > created(latest[fam]):
+                    latest[fam] = item
+            kept = []
+            for item in items:
+                newer = latest[family_key(item["or"]["id"])]
+                if newer is not item:
+                    skipped[item["or"]["id"]] = f"superseded by {newer['or']['id']}"
+                else:
+                    kept.append(item)
+            items = kept
+        for rank, item in enumerate(items):  # already in score order
+            if rank < per_provider:
+                roster.append(item)
+            else:
+                skipped[item["or"]["id"]] = f"below top {per_provider} for {provider}"
+    return sorted(roster, key=lambda i: (intelligence(i) is not None, intelligence(i) or 0, created(i)),
+                  reverse=True), skipped
 
 
 def closest_aa(model_id, aa_models, n=2):
