@@ -1,0 +1,16 @@
+{
+ "openai/gpt-6.3-astra": 97.96,
+ "openai/gpt-6.2": 99.89,
+ "openai/gpt-6.2-mini": 97.52,
+ "openai/gpt-5": 98.01,
+ "anthropic/claude-opus-5.5": 99.48,
+ "anthropic/claude-sonnet-5.5": 99.67,
+ "anthropic/claude-haiku-5.5": 98.97,
+ "google/gemini-4-pro": 99.03,
+ "google/gemini-4-flash": 98.88,
+ "meta-llama/llama-5-maverick": 97.96,
+ "amazon/nova-3-pro": 99.47,
+ "deepseek/deepseek-v4": 98.82,
+ "z-ai/glm-5": 97.89,
+ "moonshotai/kimi-k3": 97.88
+}

@@ -1,0 +1,149 @@
+"""Fetch OpenRouter + Artificial Analysis data and build the active roster."""
+import re
+import sys
+import urllib.parse
+
+from config import (AA_MODELS_URL, EXCLUDE_PATTERNS, MAX_PER_PROVIDER, OPENROUTER_BASE,
+                    PROVIDERS)
+from net import request_json
+
+# Tokens that describe a reasoning-effort variant rather than the model itself.
+VARIANT_TOKENS = {"high", "xhigh", "medium", "low", "minimal", "thinking", "reasoning", "non"}
+
+
+# ---------------------------------------------------------------- fetching
+
+def fetch_openrouter_models(api_key=None):
+    headers = {"Authorization": f"Bearer {api_key}"} if api_key else {}
+    return request_json(f"{OPENROUTER_BASE}/models", headers)["data"]
+
+
+def fetch_aa_models(api_key):
+    return request_json(AA_MODELS_URL, {"x-api-key": api_key})["data"]
+
+
+def fetch_uptime(model_id, api_key=None):
+    """Best uptime (0-100) across a model's OpenRouter endpoints, or None."""
+    headers = {"Authorization": f"Bearer {api_key}"} if api_key else {}
+    url = f"{OPENROUTER_BASE}/models/{urllib.parse.quote(model_id)}/endpoints"
+    try:
+        endpoints = request_json(url, headers, retries=2)["data"].get("endpoints", [])
+    except Exception as e:  # uptime is optional; a missing value marks the row partial
+        print(f"  uptime unavailable for {model_id}: {e}", file=sys.stderr)
+        return None
+    values = [ep.get("uptime_last_30m") for ep in endpoints if ep.get("uptime_last_30m") is not None]
+    return max(values) if values else None
+
+
+# ---------------------------------------------------------------- filtering
+
+def provider_for(model_id):
+    for prefix, name in PROVIDERS.items():
+        if model_id.startswith(prefix):
+            return name
+    return None
+
+
+def is_text_model(model):
+    outputs = (model.get("architecture") or {}).get("output_modalities") or ["text"]
+    return outputs == ["text"]
+
+
+def is_excluded(model_id):
+    lowered = model_id.lower()
+    return any(p in lowered for p in EXCLUDE_PATTERNS)
+
+
+def filter_openrouter(models):
+    return [m for m in models
+            if provider_for(m["id"]) and is_text_model(m) and not is_excluded(m["id"])]
+
+
+# ---------------------------------------------------------------- matching
+
+def tokenize(text):
+    """'claude-sonnet-4.5' and 'claude-4-5-sonnet' both -> {claude, sonnet, 4, 5}."""
+    text = text.lower()
+    text = re.sub(r"(?<=[a-z])(?=\d)|(?<=\d)(?=[a-z])", " ", text)
+    tokens = re.split(r"[^a-z0-9]+", text)
+    return [t for t in tokens if t and not (t.isdigit() and len(t) >= 6)]  # drop date stamps
+
+
+def base_key(slug):
+    return frozenset(t for t in tokenize(slug) if t not in VARIANT_TOKENS)
+
+
+def aa_variant(aa):
+    """Classify an AA entry: 'high', 'medium', 'base', or None (skip low/minimal)."""
+    tokens = set(tokenize(f"{aa.get('slug', '')} {aa.get('name', '')}"))
+    if tokens & {"low", "minimal"}:
+        return None
+    if "medium" in tokens:
+        return "medium"
+    if "non" in tokens:
+        return "base"
+    if tokens & {"high", "xhigh", "thinking", "reasoning"}:
+        return "high"
+    return "base"
+
+
+# Preferred AA variant per tier, best first.
+TIER_PREFERENCE = {"high": ["high", "base", "medium"], "medium": ["medium", "base", "high"]}
+
+
+def group_aa(aa_models):
+    groups = {}
+    for aa in aa_models:
+        variant = aa_variant(aa)
+        if variant is None:
+            continue
+        slot = groups.setdefault(base_key(aa.get("slug") or aa.get("name", "")), {})
+        # 'high' beats 'xhigh'; keep the first entry otherwise.
+        is_xhigh = "xhigh" in tokenize(aa.get("slug", ""))
+        if variant not in slot or (variant == "high" and slot[variant][1] and not is_xhigh):
+            slot[variant] = (aa, is_xhigh)
+    return {k: {v: e for v, (e, _) in slot.items()} for k, slot in groups.items()}
+
+
+def resolve_tiers(variants):
+    """Return ({tier: aa_entry}, {tier: variant_used})."""
+    chosen, sources = {}, {}
+    for tier, prefs in TIER_PREFERENCE.items():
+        for v in prefs:
+            if v in variants:
+                chosen[tier], sources[tier] = variants[v], v
+                break
+    return chosen, sources
+
+
+def match_models(or_models, aa_models, aliases=None):
+    """Attach AA entries to OpenRouter models. aliases: {openrouter_id: aa_slug}."""
+    aliases = aliases or {}
+    groups = group_aa(aa_models)
+    by_slug = {aa.get("slug"): aa for aa in aa_models}
+    matched = []
+    for m in or_models:
+        if m["id"] in aliases:
+            target = by_slug.get(aliases[m["id"]])
+            key = base_key(target["slug"]) if target else None
+        else:
+            key = base_key(m["id"].split("/", 1)[1])
+        variants = groups.get(key)
+        if not variants:
+            continue
+        aa_by_tier, sources = resolve_tiers(variants)
+        matched.append({"or": m, "group": key, "aa": aa_by_tier, "tier_sources": sources})
+    return matched
+
+
+def select_roster(matched, per_provider=MAX_PER_PROVIDER):
+    """Newest N per provider by OpenRouter `created`, one entry per AA model."""
+    seen_groups, counts, roster = set(), {}, []
+    for item in sorted(matched, key=lambda x: x["or"].get("created", 0), reverse=True):
+        provider = provider_for(item["or"]["id"])
+        if item["group"] in seen_groups or counts.get(provider, 0) >= per_provider:
+            continue
+        seen_groups.add(item["group"])
+        counts[provider] = counts.get(provider, 0) + 1
+        roster.append(item)
+    return roster

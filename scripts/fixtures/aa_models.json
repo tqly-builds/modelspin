@@ -1,0 +1,612 @@
+{
+ "data": [
+  {
+   "id": "gpt-6-3-astra-medium",
+   "slug": "gpt-6-3-astra-medium",
+   "name": "GPT-6.3 Astra (medium)",
+   "model_creator": {
+    "name": "OpenAI"
+   },
+   "evaluations": {
+    "terminalbench_4_1": 86.6,
+    "frontiercode_aa_2_0": 84.6,
+    "artificial_analysis_engineering_index": 76.1,
+    "automationbench_aa": 75.8,
+    "artificial_analysis_intelligence_index": 76.3,
+    "artificial_analysis_strategy_ops_index": 82.6,
+    "hle_diamond": 77.3,
+    "omniscience_accuracy": 86.2,
+    "omniscience_hallucination_rate": 0.269,
+    "gdp_pdf": 82.1,
+    "mmmu_pro": 75.9,
+    "swe_bench_multimodal": 80.2
+   },
+   "median_output_tokens_per_second": 31.6,
+   "median_time_to_first_token_seconds": 0.41
+  },
+  {
+   "id": "gpt-6-3-astra-high",
+   "slug": "gpt-6-3-astra-high",
+   "name": "GPT-6.3 Astra (high)",
+   "model_creator": {
+    "name": "OpenAI"
+   },
+   "evaluations": {
+    "terminalbench_4_1": 96.3,
+    "frontiercode_aa_2_0": 91.8,
+    "artificial_analysis_engineering_index": 87.8,
+    "automationbench_aa": 81.9,
+    "artificial_analysis_strategy_ops_index": 93.7,
+    "hle_diamond": 86.7,
+    "omniscience_accuracy": 89.4,
+    "omniscience_hallucination_rate": 0.133,
+    "gdp_pdf": 94.0,
+    "mmmu_pro": 91.7,
+    "swe_bench_multimodal": 97.4
+   },
+   "median_output_tokens_per_second": 60.9,
+   "median_time_to_first_token_seconds": 3.35
+  },
+  {
+   "id": "gpt-6-2-medium",
+   "slug": "gpt-6-2-medium",
+   "name": "GPT-6.2 (medium)",
+   "model_creator": {
+    "name": "OpenAI"
+   },
+   "evaluations": {
+    "terminalbench_4_1": 76.4,
+    "frontiercode_aa_2_0": 72.1,
+    "artificial_analysis_engineering_index": 70.2,
+    "automationbench_aa": 82.1,
+    "artificial_analysis_intelligence_index": 83.9,
+    "artificial_analysis_strategy_ops_index": 80.9,
+    "hle_diamond": 79.1,
+    "omniscience_accuracy": 83.3,
+    "omniscience_hallucination_rate": 0.322,
+    "gdp_pdf": 80.4,
+    "swe_bench_multimodal": 80.2
+   },
+   "median_output_tokens_per_second": 129.2,
+   "median_time_to_first_token_seconds": 1.04
+  },
+  {
+   "id": "gpt-6-2-high",
+   "slug": "gpt-6-2-high",
+   "name": "GPT-6.2 (high)",
+   "model_creator": {
+    "name": "OpenAI"
+   },
+   "evaluations": {
+    "terminalbench_4_1": 81.6,
+    "frontiercode_aa_2_0": 75.2,
+    "artificial_analysis_engineering_index": 77.8,
+    "automationbench_aa": 75.8,
+    "artificial_analysis_intelligence_index": 77.1,
+    "artificial_analysis_strategy_ops_index": 81.7,
+    "hle_diamond": 76.2,
+    "omniscience_accuracy": 84.5,
+    "omniscience_hallucination_rate": 0.307,
+    "gdp_pdf": 90.0,
+    "mmmu_pro": 82.1,
+    "swe_bench_multimodal": 90.4
+   },
+   "median_output_tokens_per_second": 87.8,
+   "median_time_to_first_token_seconds": 2.61
+  },
+  {
+   "id": "gpt-6-2-mini-medium",
+   "slug": "gpt-6-2-mini-medium",
+   "name": "GPT-6.2 Mini (medium)",
+   "model_creator": {
+    "name": "OpenAI"
+   },
+   "evaluations": {
+    "terminalbench_4_1": 61.7,
+    "frontiercode_aa_2_0": 66.6,
+    "artificial_analysis_engineering_index": 58.6,
+    "automationbench_aa": 63.6,
+    "artificial_analysis_intelligence_index": 71.6,
+    "artificial_analysis_strategy_ops_index": 65.6,
+    "hle_diamond": 67.8,
+    "omniscience_hallucination_rate": 0.414,
+    "gdp_pdf": 70.5,
+    "mmmu_pro": 63.9,
+    "swe_bench_multimodal": 59.9
+   },
+   "median_output_tokens_per_second": 114.3,
+   "median_time_to_first_token_seconds": 0.36
+  },
+  {
+   "id": "gpt-6-2-mini-high",
+   "slug": "gpt-6-2-mini-high",
+   "name": "GPT-6.2 Mini (high)",
+   "model_creator": {
+    "name": "OpenAI"
+   },
+   "evaluations": {
+    "frontiercode_aa_2_0": 65.3,
+    "artificial_analysis_engineering_index": 63.7,
+    "artificial_analysis_intelligence_index": 64.4,
+    "artificial_analysis_strategy_ops_index": 63.3,
+    "hle_diamond": 72.0,
+    "omniscience_accuracy": 66.6,
+    "omniscience_hallucination_rate": 0.229,
+    "gdp_pdf": 64.7,
+    "mmmu_pro": 77.6,
+    "swe_bench_multimodal": 70.1
+   },
+   "median_output_tokens_per_second": 26.8,
+   "median_time_to_first_token_seconds": 2.35
+  },
+  {
+   "id": "gpt-5-medium",
+   "slug": "gpt-5-medium",
+   "name": "GPT-5 (medium)",
+   "model_creator": {
+    "name": "OpenAI"
+   },
+   "evaluations": {
+    "terminalbench_4_1": 66.1,
+    "frontiercode_aa_2_0": 55.6,
+    "artificial_analysis_engineering_index": 62.2,
+    "automationbench_aa": 62.4,
+    "artificial_analysis_strategy_ops_index": 68.1,
+    "hle_diamond": 64.4,
+    "omniscience_accuracy": 60.1,
+    "omniscience_hallucination_rate": 0.18,
+    "gdp_pdf": 62.3,
+    "mmmu_pro": 59.6,
+    "swe_bench_multimodal": 65.9
+   },
+   "median_output_tokens_per_second": 172.8,
+   "median_time_to_first_token_seconds": 1.07
+  },
+  {
+   "id": "gpt-5-high",
+   "slug": "gpt-5-high",
+   "name": "GPT-5 (high)",
+   "model_creator": {
+    "name": "OpenAI"
+   },
+   "evaluations": {
+    "terminalbench_4_1": 71.0,
+    "frontiercode_aa_2_0": 62.7,
+    "artificial_analysis_engineering_index": 64.5,
+    "artificial_analysis_strategy_ops_index": 63.1,
+    "hle_diamond": 72.9,
+    "omniscience_accuracy": 72.6,
+    "omniscience_hallucination_rate": 0.476,
+    "gdp_pdf": 64.6,
+    "mmmu_pro": 62.7,
+    "swe_bench_multimodal": 62.4
+   },
+   "median_output_tokens_per_second": 83.8,
+   "median_time_to_first_token_seconds": 6.66
+  },
+  {
+   "id": "claude-opus-5-5",
+   "slug": "claude-opus-5-5",
+   "name": "Claude Opus 5.5",
+   "model_creator": {
+    "name": "Anthropic"
+   },
+   "evaluations": {
+    "terminalbench_4_1": 85.6,
+    "frontiercode_aa_2_0": 75.7,
+    "artificial_analysis_engineering_index": 90.1,
+    "automationbench_aa": 87.3,
+    "artificial_analysis_intelligence_index": 77.3,
+    "artificial_analysis_strategy_ops_index": 80.0,
+    "hle_diamond": 91.2,
+    "omniscience_accuracy": 81.2,
+    "omniscience_hallucination_rate": 0.253,
+    "gdp_pdf": 77.2,
+    "mmmu_pro": 76.8,
+    "swe_bench_multimodal": 88.3
+   },
+   "median_output_tokens_per_second": 30.4,
+   "median_time_to_first_token_seconds": 1.04
+  },
+  {
+   "id": "claude-opus-5-5-thinking",
+   "slug": "claude-opus-5-5-thinking",
+   "name": "Claude Opus 5.5 (Reasoning)",
+   "model_creator": {
+    "name": "Anthropic"
+   },
+   "evaluations": {
+    "terminalbench_4_1": 95.2,
+    "frontiercode_aa_2_0": 93.1,
+    "artificial_analysis_engineering_index": 82.7,
+    "automationbench_aa": 95.1,
+    "artificial_analysis_intelligence_index": 100.6,
+    "artificial_analysis_strategy_ops_index": 99.4,
+    "hle_diamond": 86.5,
+    "omniscience_accuracy": 88.1,
+    "omniscience_hallucination_rate": 0.114,
+    "gdp_pdf": 87.5,
+    "mmmu_pro": 85.0,
+    "swe_bench_multimodal": 89.3
+   },
+   "median_output_tokens_per_second": 41.0,
+   "median_time_to_first_token_seconds": 4.95
+  },
+  {
+   "id": "claude-sonnet-5-5",
+   "slug": "claude-sonnet-5-5",
+   "name": "Claude Sonnet 5.5",
+   "model_creator": {
+    "name": "Anthropic"
+   },
+   "evaluations": {
+    "terminalbench_4_1": 83.7,
+    "frontiercode_aa_2_0": 77.5,
+    "artificial_analysis_engineering_index": 69.2,
+    "automationbench_aa": 71.8,
+    "artificial_analysis_strategy_ops_index": 71.6,
+    "hle_diamond": 80.6,
+    "omniscience_accuracy": 74.1,
+    "omniscience_hallucination_rate": 0.204,
+    "gdp_pdf": 81.6,
+    "mmmu_pro": 77.9,
+    "swe_bench_multimodal": 73.3
+   },
+   "median_output_tokens_per_second": 101.1,
+   "median_time_to_first_token_seconds": 0.76
+  },
+  {
+   "id": "claude-sonnet-5-5-thinking",
+   "slug": "claude-sonnet-5-5-thinking",
+   "name": "Claude Sonnet 5.5 (Reasoning)",
+   "model_creator": {
+    "name": "Anthropic"
+   },
+   "evaluations": {
+    "terminalbench_4_1": 90.2,
+    "frontiercode_aa_2_0": 84.5,
+    "artificial_analysis_engineering_index": 85.6,
+    "automationbench_aa": 89.0,
+    "artificial_analysis_intelligence_index": 86.1,
+    "artificial_analysis_strategy_ops_index": 93.4,
+    "hle_diamond": 92.3,
+    "omniscience_accuracy": 81.2,
+    "omniscience_hallucination_rate": 0.214,
+    "gdp_pdf": 91.6,
+    "mmmu_pro": 78.7,
+    "swe_bench_multimodal": 77.8
+   },
+   "median_output_tokens_per_second": 31.7,
+   "median_time_to_first_token_seconds": 2.19
+  },
+  {
+   "id": "claude-haiku-5-5",
+   "slug": "claude-haiku-5-5",
+   "name": "Claude Haiku 5.5",
+   "model_creator": {
+    "name": "Anthropic"
+   },
+   "evaluations": {
+    "terminalbench_4_1": 72.3,
+    "frontiercode_aa_2_0": 69.7,
+    "artificial_analysis_engineering_index": 61.7,
+    "automationbench_aa": 73.3,
+    "artificial_analysis_intelligence_index": 73.0,
+    "artificial_analysis_strategy_ops_index": 66.5,
+    "hle_diamond": 71.4,
+    "omniscience_accuracy": 65.7,
+    "omniscience_hallucination_rate": 0.265,
+    "gdp_pdf": 62.4,
+    "mmmu_pro": 69.8
+   },
+   "median_output_tokens_per_second": 96.9,
+   "median_time_to_first_token_seconds": 0.7
+  },
+  {
+   "id": "claude-haiku-5-5-thinking",
+   "slug": "claude-haiku-5-5-thinking",
+   "name": "Claude Haiku 5.5 (Reasoning)",
+   "model_creator": {
+    "name": "Anthropic"
+   },
+   "evaluations": {
+    "frontiercode_aa_2_0": 76.0,
+    "artificial_analysis_engineering_index": 67.3,
+    "automationbench_aa": 78.6,
+    "artificial_analysis_intelligence_index": 67.9,
+    "artificial_analysis_strategy_ops_index": 66.9,
+    "hle_diamond": 70.5,
+    "omniscience_accuracy": 72.9,
+    "omniscience_hallucination_rate": 0.388,
+    "gdp_pdf": 70.3,
+    "mmmu_pro": 80.6,
+    "swe_bench_multimodal": 77.2
+   },
+   "median_output_tokens_per_second": 25.5,
+   "median_time_to_first_token_seconds": 2.11
+  },
+  {
+   "id": "gemini-4-pro-medium",
+   "slug": "gemini-4-pro-medium",
+   "name": "Gemini 4 Pro (medium)",
+   "model_creator": {
+    "name": "Google"
+   },
+   "evaluations": {
+    "terminalbench_4_1": 75.6,
+    "frontiercode_aa_2_0": 85.4,
+    "artificial_analysis_engineering_index": 75.8,
+    "automationbench_aa": 75.5,
+    "artificial_analysis_intelligence_index": 82.2,
+    "artificial_analysis_strategy_ops_index": 84.0,
+    "hle_diamond": 79.0,
+    "omniscience_accuracy": 83.5,
+    "omniscience_hallucination_rate": 0.124,
+    "gdp_pdf": 77.1,
+    "swe_bench_multimodal": 79.8
+   },
+   "median_output_tokens_per_second": 47.9,
+   "median_time_to_first_token_seconds": 0.98
+  },
+  {
+   "id": "gemini-4-pro-high",
+   "slug": "gemini-4-pro-high",
+   "name": "Gemini 4 Pro (high)",
+   "model_creator": {
+    "name": "Google"
+   },
+   "evaluations": {
+    "terminalbench_4_1": 89.3,
+    "frontiercode_aa_2_0": 86.4,
+    "automationbench_aa": 80.2,
+    "artificial_analysis_intelligence_index": 90.3,
+    "artificial_analysis_strategy_ops_index": 88.8,
+    "hle_diamond": 81.9,
+    "omniscience_accuracy": 88.0,
+    "omniscience_hallucination_rate": 0.179,
+    "gdp_pdf": 87.3,
+    "mmmu_pro": 92.8,
+    "swe_bench_multimodal": 86.3
+   },
+   "median_output_tokens_per_second": 69.2,
+   "median_time_to_first_token_seconds": 5.62
+  },
+  {
+   "id": "gemini-4-flash",
+   "slug": "gemini-4-flash",
+   "name": "Gemini 4 Flash",
+   "model_creator": {
+    "name": "Google"
+   },
+   "evaluations": {
+    "terminalbench_4_1": 66.2,
+    "artificial_analysis_engineering_index": 62.2,
+    "automationbench_aa": 64.9,
+    "artificial_analysis_intelligence_index": 62.4,
+    "artificial_analysis_strategy_ops_index": 73.7,
+    "hle_diamond": 65.3,
+    "omniscience_accuracy": 65.4,
+    "omniscience_hallucination_rate": 0.238,
+    "gdp_pdf": 67.6,
+    "mmmu_pro": 75.0,
+    "swe_bench_multimodal": 69.1
+   },
+   "median_output_tokens_per_second": 54.8,
+   "median_time_to_first_token_seconds": 1.17
+  },
+  {
+   "id": "gemini-4-flash-high",
+   "slug": "gemini-4-flash-high",
+   "name": "Gemini 4 Flash (high)",
+   "model_creator": {
+    "name": "Google"
+   },
+   "evaluations": {
+    "terminalbench_4_1": 73.7,
+    "artificial_analysis_engineering_index": 75.6,
+    "automationbench_aa": 71.2,
+    "artificial_analysis_intelligence_index": 68.1,
+    "artificial_analysis_strategy_ops_index": 69.4,
+    "hle_diamond": 68.7,
+    "omniscience_hallucination_rate": 0.191,
+    "gdp_pdf": 77.4,
+    "mmmu_pro": 80.0,
+    "swe_bench_multimodal": 79.5
+   },
+   "median_output_tokens_per_second": 94.3,
+   "median_time_to_first_token_seconds": 3.9
+  },
+  {
+   "id": "llama-5-maverick",
+   "slug": "llama-5-maverick",
+   "name": "Llama 5 Maverick",
+   "model_creator": {
+    "name": "Meta"
+   },
+   "evaluations": {
+    "terminalbench_4_1": 53.8,
+    "frontiercode_aa_2_0": 59.9,
+    "artificial_analysis_engineering_index": 62.2,
+    "artificial_analysis_intelligence_index": 62.0,
+    "artificial_analysis_strategy_ops_index": 58.4,
+    "hle_diamond": 62.2,
+    "omniscience_accuracy": 62.1,
+    "omniscience_hallucination_rate": 0.341,
+    "gdp_pdf": 60.4,
+    "mmmu_pro": 54.8
+   },
+   "median_output_tokens_per_second": 83.3,
+   "median_time_to_first_token_seconds": 0.39
+  },
+  {
+   "id": "nova-3-pro",
+   "slug": "nova-3-pro",
+   "name": "Nova 3 Pro",
+   "model_creator": {
+    "name": "Amazon"
+   },
+   "evaluations": {
+    "terminalbench_4_1": 57.9,
+    "frontiercode_aa_2_0": 58.6,
+    "artificial_analysis_engineering_index": 50.5,
+    "automationbench_aa": 59.4,
+    "artificial_analysis_intelligence_index": 56.8,
+    "artificial_analysis_strategy_ops_index": 51.3,
+    "hle_diamond": 53.5,
+    "omniscience_accuracy": 53.6,
+    "omniscience_hallucination_rate": 0.408,
+    "gdp_pdf": 59.3,
+    "mmmu_pro": 56.4,
+    "swe_bench_multimodal": 56.2
+   },
+   "median_output_tokens_per_second": 135.8,
+   "median_time_to_first_token_seconds": 0.99
+  },
+  {
+   "id": "deepseek-v4",
+   "slug": "deepseek-v4",
+   "name": "DeepSeek V4",
+   "model_creator": {
+    "name": "DeepSeek"
+   },
+   "evaluations": {
+    "terminalbench_4_1": 64.7,
+    "frontiercode_aa_2_0": 67.3,
+    "artificial_analysis_engineering_index": 68.0,
+    "automationbench_aa": 63.7,
+    "artificial_analysis_strategy_ops_index": 73.5,
+    "hle_diamond": 73.6,
+    "omniscience_accuracy": 71.2,
+    "omniscience_hallucination_rate": 0.225,
+    "gdp_pdf": 65.3,
+    "mmmu_pro": 66.5,
+    "swe_bench_multimodal": 77.5
+   },
+   "median_output_tokens_per_second": 24.9,
+   "median_time_to_first_token_seconds": 0.71
+  },
+  {
+   "id": "deepseek-v4-thinking",
+   "slug": "deepseek-v4-thinking",
+   "name": "DeepSeek V4 (Reasoning)",
+   "model_creator": {
+    "name": "DeepSeek"
+   },
+   "evaluations": {
+    "terminalbench_4_1": 86.6,
+    "frontiercode_aa_2_0": 75.0,
+    "artificial_analysis_engineering_index": 86.2,
+    "automationbench_aa": 80.2,
+    "artificial_analysis_intelligence_index": 79.2,
+    "artificial_analysis_strategy_ops_index": 72.8,
+    "hle_diamond": 79.0,
+    "omniscience_accuracy": 82.2,
+    "omniscience_hallucination_rate": 0.159,
+    "gdp_pdf": 78.6
+   },
+   "median_output_tokens_per_second": 57.2,
+   "median_time_to_first_token_seconds": 4.23
+  },
+  {
+   "id": "glm-5",
+   "slug": "glm-5",
+   "name": "GLM 5",
+   "model_creator": {
+    "name": "Z.ai"
+   },
+   "evaluations": {
+    "terminalbench_4_1": 66.2,
+    "frontiercode_aa_2_0": 73.3,
+    "automationbench_aa": 73.3,
+    "artificial_analysis_intelligence_index": 74.5,
+    "artificial_analysis_strategy_ops_index": 74.2,
+    "hle_diamond": 66.6,
+    "omniscience_accuracy": 75.6,
+    "omniscience_hallucination_rate": 0.277,
+    "gdp_pdf": 67.4,
+    "mmmu_pro": 61.9,
+    "swe_bench_multimodal": 73.2
+   },
+   "median_output_tokens_per_second": 60.0,
+   "median_time_to_first_token_seconds": 1.14
+  },
+  {
+   "id": "glm-5-thinking",
+   "slug": "glm-5-thinking",
+   "name": "GLM 5 (Reasoning)",
+   "model_creator": {
+    "name": "Z.ai"
+   },
+   "evaluations": {
+    "terminalbench_4_1": 72.3,
+    "frontiercode_aa_2_0": 71.0,
+    "artificial_analysis_engineering_index": 83.3,
+    "automationbench_aa": 81.0,
+    "artificial_analysis_intelligence_index": 82.6,
+    "artificial_analysis_strategy_ops_index": 76.8,
+    "hle_diamond": 68.8,
+    "omniscience_accuracy": 75.2,
+    "omniscience_hallucination_rate": 0.326,
+    "gdp_pdf": 72.6,
+    "swe_bench_multimodal": 70.0
+   },
+   "median_output_tokens_per_second": 58.4,
+   "median_time_to_first_token_seconds": 3.66
+  },
+  {
+   "id": "kimi-k3",
+   "slug": "kimi-k3",
+   "name": "Kimi K3",
+   "model_creator": {
+    "name": "MoonshotAI"
+   },
+   "evaluations": {
+    "terminalbench_4_1": 79.0,
+    "frontiercode_aa_2_0": 74.2,
+    "artificial_analysis_engineering_index": 72.7,
+    "automationbench_aa": 66.8,
+    "artificial_analysis_intelligence_index": 67.4,
+    "artificial_analysis_strategy_ops_index": 71.8,
+    "hle_diamond": 78.0,
+    "omniscience_accuracy": 71.1,
+    "omniscience_hallucination_rate": 0.131,
+    "gdp_pdf": 65.6,
+    "mmmu_pro": 65.6,
+    "swe_bench_multimodal": 68.2
+   },
+   "median_output_tokens_per_second": 89.4,
+   "median_time_to_first_token_seconds": 1.1
+  },
+  {
+   "id": "kimi-k3-thinking",
+   "slug": "kimi-k3-thinking",
+   "name": "Kimi K3 (Reasoning)",
+   "model_creator": {
+    "name": "MoonshotAI"
+   },
+   "evaluations": {
+    "terminalbench_4_1": 78.3,
+    "frontiercode_aa_2_0": 80.2,
+    "artificial_analysis_engineering_index": 77.1,
+    "artificial_analysis_intelligence_index": 87.7,
+    "artificial_analysis_strategy_ops_index": 79.9,
+    "hle_diamond": 85.9,
+    "omniscience_accuracy": 76.0,
+    "omniscience_hallucination_rate": 0.161,
+    "gdp_pdf": 78.9,
+    "mmmu_pro": 85.7,
+    "swe_bench_multimodal": 71.8
+   },
+   "median_output_tokens_per_second": 18.3,
+   "median_time_to_first_token_seconds": 5.63
+  },
+  {
+   "id": "gpt-6-3-astra-low",
+   "slug": "gpt-6-3-astra-low",
+   "name": "GPT-6.3 Astra (low)",
+   "evaluations": {
+    "hle_diamond": 1
+   }
+  }
+ ]
+}

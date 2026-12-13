@@ -1,1 +1,77 @@
-# modelspin
+# AI Model Radar
+
+A static site that rates the newest frontier models from OpenAI, Anthropic, Google, Meta,
+Amazon, DeepSeek, Z.ai and Moonshot AI on a 0–5 star scale across five jobs: Coding,
+Agentic Execution, Orchestration, Research & Truth, and Frontend / Multimodal, at Medium
+and High reasoning effort. Data refreshes monthly from OpenRouter and Artificial Analysis.
+
+## How it works
+
+```
+scripts/run_pipeline.py
+  fetch_data.py      OpenRouter /models + Artificial Analysis -> filter -> match -> newest 3 per provider
+  score_models.py    normalize each metric to the roster's best, average per category, scale leader to 5.0
+  generate_notes.py  one batched call (Claude Haiku 5.5 via OpenRouter) for 1–2 sentence takeaways
+  -> validation gate -> public/data/latest.json
+```
+
+The React app (Vite) reads `public/data/latest.json` at runtime.
+
+**Scoring.** For each tier and category, every metric is divided by the best value in the
+roster (latency is inverted: best / value). A model's category score is the mean of the
+metrics it has, scaled so the category leader gets 5.0, then rounded to one decimal.
+
+- A metric no model reports this month is dropped from the category and listed under
+  `metrics_unavailable`.
+- A metric some models lack marks those cells `"partial": true` with `missing_metrics`.
+- A model with a single benchmark variant gets the same scores in both tiers and
+  `"single_tier": true` (the UI shows a "Default tier" tag).
+- Price sorts by a 3:1 input:output blend (`pricing.blended_per_m`).
+
+**Validation gate.** The pipeline exits non-zero without touching `latest.json` if there are
+fewer than `MIN_MODELS` (10) models, any non-finite number, or a model with no scores for a
+tier. If takeaway generation fails, last month's takeaways are kept.
+
+## Tuning
+
+| What | Where |
+| --- | --- |
+| Providers, exclusion patterns, models per provider, minimum roster size | `scripts/config.py` |
+| Category → benchmark mapping (with aliases for AA field names) | `scripts/config.py` `CATEGORIES` |
+| OpenRouter id → AA slug overrides for names the matcher misses | `scripts/aliases.json` |
+| Takeaway model | `NOTES_MODEL` repo variable (default `anthropic/claude-haiku-5.5`) |
+
+Every run logs the OpenRouter models it could not match to Artificial Analysis, and any
+benchmark that resolved for no model, so naming changes show up in the Actions log.
+
+## Local development
+
+```bash
+npm install
+```
+
+```bash
+python3 scripts/run_pipeline.py --fixtures scripts/fixtures --skip-notes
+```
+
+```bash
+npm run dev
+```
+
+```bash
+python3 -m unittest discover -s tests
+```
+
+Fixture runs write `"sample": true`, which shows a "Sample data" banner on the site. The
+first real workflow run replaces it.
+
+## Deploy
+
+1. **Secrets.** In GitHub, Settings → Secrets and variables → Actions, add
+   `OPENROUTER_API_KEY` and `ARTIFICIAL_ANALYSIS_API_KEY`.
+2. **First run.** Actions → Update rankings → Run workflow. The pipeline runs monthly after
+   that (06:00 UTC on the 1st) and commits `public/data/latest.json` when it changes.
+3. **Cloudflare Pages.** Workers & Pages → Create → Pages → connect this repo. Build command
+   `npm run build`, output directory `dist`. Each commit from the workflow triggers a rebuild.
+4. **Domain.** Under the Pages project's Custom domains, add your subdomain; Cloudflare
+   creates the CNAME and SSL certificate.
