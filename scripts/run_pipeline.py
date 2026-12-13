@@ -257,7 +257,7 @@ def main():
         for r in records:
             for metric in r.get(name) or {}:
                 counts[metric] = counts.get(metric, 0) + 1
-        top = sorted(counts.items(), key=lambda kv: -kv[1])[:15]
+        top = sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))[:80]
         print(f"  {name} metrics on roster: " + ", ".join(f"{m} {n}" for m, n in top))
     print("Uptime:", ", ".join(f"{r['id'].split('/')[1]}={r['uptime']}" for r in records))
     scores, coverage = score_roster(records)

@@ -42,7 +42,8 @@ metrics it has, scaled so the category leader gets 5.0, then rounded to one deci
 
 **Roster.** Per provider, the 5 models with the highest Intelligence Index among those
 released within 12 months of the newest model in the feed, so flagships aren't pushed out by
-newer small models. Each run logs the roster per provider, models left out and why, and
+newer small models. When a provider has more than 5 candidates, older versions of a family give way to
+the newest (Claude Fable 5.1 to Fable 5.2); with spare slots they stay. Each run logs the roster per provider, models left out and why, and
 recent models that matched no Artificial Analysis entry with the nearest AA names.
 
 **Validation gate.** The pipeline exits non-zero without touching `latest.json` if there are

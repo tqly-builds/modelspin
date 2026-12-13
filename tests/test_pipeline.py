@@ -91,6 +91,33 @@ class MatchTests(unittest.TestCase):
         self.assertEqual([r["or"]["id"] for r in roster], ["anthropic/opus", "anthropic/sonnet", "anthropic/haiku"])
         self.assertEqual(skipped, {"anthropic/unscored": "below top 3 for Anthropic"})
 
+    def test_superseded_versions_drop_only_when_provider_is_over_cap(self):
+        day = 86400
+        items = [self.item("anthropic/claude-fable-5.2", 300 * day, intel=65),
+                 self.item("anthropic/claude-opus-5.5", 250 * day, intel=60),
+                 self.item("anthropic/claude-fable-5.1", 200 * day, intel=58),
+                 self.item("anthropic/claude-opus-5", 150 * day, intel=55),
+                 self.item("anthropic/claude-sonnet-5.5", 260 * day, intel=50),
+                 self.item("anthropic/claude-haiku-5.5", 270 * day, intel=40)]
+        roster, skipped = select_roster(items, per_provider=5, window_days=365)
+        self.assertEqual([r["or"]["id"] for r in roster],
+                         ["anthropic/claude-fable-5.2", "anthropic/claude-opus-5.5",
+                          "anthropic/claude-sonnet-5.5", "anthropic/claude-haiku-5.5"])
+        self.assertEqual(skipped, {"anthropic/claude-fable-5.1": "superseded by anthropic/claude-fable-5.2",
+                                   "anthropic/claude-opus-5": "superseded by anthropic/claude-opus-5.5"})
+
+        glm = [self.item("z-ai/glm-5.4", 300 * day, intel=50), self.item("z-ai/glm-5.3", 250 * day, intel=45),
+               self.item("z-ai/glm-5.3-flash", 260 * day, intel=40), self.item("z-ai/glm-5.2", 200 * day, intel=42)]
+        roster, skipped = select_roster(glm, per_provider=5, window_days=365)
+        self.assertEqual(len(roster), 4)  # under the cap: older GLM versions stay
+        self.assertEqual(skipped, {})
+
+    def test_family_key_ignores_version_only(self):
+        from fetch_data import family_key
+        self.assertEqual(family_key("anthropic/claude-opus-5.5"), family_key("anthropic/claude-opus-5"))
+        self.assertNotEqual(family_key("z-ai/glm-5.3-flash"), family_key("z-ai/glm-5.4"))
+        self.assertNotEqual(family_key("google/gemini-4-neon"), family_key("google/gemini-4-carbon"))
+
     def test_roster_window_and_duplicates(self):
         day = 86400
         items = [self.item("openai/new", 1000 * day, intel=50, group="g"),

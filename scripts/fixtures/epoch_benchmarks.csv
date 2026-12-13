@@ -9,3 +9,19 @@ Gemini 4 Flash,Terminal Bench,0.47,0.02
 DeepSeek V4,Terminal Bench,0.5,0.03
 Kimi K3,Terminal Bench,0.52,0.03
 Kimi K3,Cybench,0.31,0.03
+GPT-6.3 Astra,SimpleQA Verified,0.71,0.02
+GPT-6.2,SimpleQA Verified,0.66,0.02
+Claude Opus 5.5,SimpleQA Verified,0.69,0.02
+Claude Sonnet 5.5,SimpleQA Verified,0.63,0.02
+Gemini 4 Pro,SimpleQA Verified,0.74,0.02
+Gemini 4 Flash,SimpleQA Verified,0.58,0.02
+DeepSeek V4,SimpleQA Verified,0.52,0.02
+Kimi K3,SimpleQA Verified,0.55,0.02
+GPT-6.3 Astra,APEX-Agents,0.41,0.02
+GPT-6.2,APEX-Agents,0.36,0.02
+Claude Opus 5.5,APEX-Agents,0.44,0.02
+Claude Sonnet 5.5,APEX-Agents,0.39,0.02
+Gemini 4 Pro,APEX-Agents,0.4,0.02
+Gemini 4 Flash,APEX-Agents,0.3,0.02
+DeepSeek V4,APEX-Agents,0.28,0.02
+Kimi K3,APEX-Agents,0.33,0.02
