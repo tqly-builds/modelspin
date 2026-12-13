@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T10:45:18Z",
+  "updated_at": "2026-12-13T10:55:24Z",
   "categories": {
     "coding": {
       "label": "Coding",
@@ -16,12 +16,11 @@
     "agentic": {
       "label": "Agentic Execution",
       "answers": "Can it run tools reliably without breaking JSON or looping?",
-      "metrics": [
-        "Uptime"
-      ],
+      "metrics": [],
       "metrics_unavailable": [
         "AutomationBench-AA",
-        "Agentic Index"
+        "Agentic Index",
+        "Uptime"
       ]
     },
     "orchestration": {
@@ -29,12 +28,11 @@
       "answers": "Can it plan multi-step work, hold long state, and route fast?",
       "metrics": [
         "Intelligence Index",
-        "Context Length"
-      ],
-      "metrics_unavailable": [
         "Strategy & Ops Index",
+        "Context Length",
         "TTFT"
-      ]
+      ],
+      "metrics_unavailable": []
     },
     "research": {
       "label": "Research & Truth",
@@ -46,6 +44,17 @@
         "Non-Hallucination Rate",
         "GDP.pdf"
       ]
+    },
+    "domain": {
+      "label": "Domain Expertise",
+      "answers": "How well does it handle expert questions in economics, finance, medicine and law?",
+      "metrics": [
+        "Economics Index",
+        "Finance & Accounting Index",
+        "Healthcare & Medical Index",
+        "Legal Index"
+      ],
+      "metrics_unavailable": []
     },
     "multimodal": {
       "label": "Frontend / Multimodal",
@@ -72,10 +81,10 @@
         "blended_per_m": 16.0
       },
       "speed": {
-        "tok_per_s": null,
-        "ttft_s": null
+        "tok_per_s": 57,
+        "ttft_s": 2.93
       },
-      "takeaway": "",
+      "takeaway": "Top orchestration at medium effort (5.0), with coding and domain at 4.6. Premium pricing at $8/$40 per M tokens (blended $16) and slow throughput at 57 tok/s are the main trade-offs.",
       "tier_sources": {
         "high": "high",
         "medium": "medium"
@@ -88,7 +97,7 @@
             "partial": false
           },
           "agentic": {
-            "stars": 5.0,
+            "stars": null,
             "partial": false
           },
           "orchestration": {
@@ -98,6 +107,13 @@
           "research": {
             "stars": null,
             "partial": false
+          },
+          "domain": {
+            "stars": 4.6,
+            "partial": true,
+            "missing_metrics": [
+              "Healthcare & Medical Index"
+            ]
           },
           "multimodal": {
             "stars": null,
@@ -110,16 +126,23 @@
             "partial": false
           },
           "agentic": {
-            "stars": 5.0,
+            "stars": null,
             "partial": false
           },
           "orchestration": {
-            "stars": 5.0,
+            "stars": 4.7,
             "partial": false
           },
           "research": {
             "stars": null,
             "partial": false
+          },
+          "domain": {
+            "stars": 4.6,
+            "partial": true,
+            "missing_metrics": [
+              "Healthcare & Medical Index"
+            ]
           },
           "multimodal": {
             "stars": null,
@@ -141,10 +164,10 @@
         "blended_per_m": 2.15
       },
       "speed": {
-        "tok_per_s": null,
-        "ttft_s": null
+        "tok_per_s": 100,
+        "ttft_s": 2.53
       },
-      "takeaway": "",
+      "takeaway": "Solid value at $1.40/$4.40 per M (blended $2.15) with 100 tok/s and orchestration at 4.5 on medium. Coding drops from 3.7 to 2.9 at high effort.",
       "tier_sources": {
         "high": "high",
         "medium": "base"
@@ -157,15 +180,19 @@
             "partial": false
           },
           "agentic": {
-            "stars": 5.0,
+            "stars": null,
             "partial": false
           },
           "orchestration": {
-            "stars": 4.3,
+            "stars": 4.5,
             "partial": false
           },
           "research": {
             "stars": null,
+            "partial": false
+          },
+          "domain": {
+            "stars": 4.0,
             "partial": false
           },
           "multimodal": {
@@ -179,16 +206,23 @@
             "partial": false
           },
           "agentic": {
-            "stars": 5.0,
+            "stars": null,
             "partial": false
           },
           "orchestration": {
-            "stars": 4.0,
+            "stars": 4.2,
             "partial": false
           },
           "research": {
             "stars": null,
             "partial": false
+          },
+          "domain": {
+            "stars": 3.2,
+            "partial": true,
+            "missing_metrics": [
+              "Healthcare & Medical Index"
+            ]
           },
           "multimodal": {
             "stars": null,
@@ -210,10 +244,10 @@
         "blended_per_m": 6.0
       },
       "speed": {
-        "tok_per_s": null,
-        "ttft_s": null
+        "tok_per_s": 126,
+        "ttft_s": 20.21
       },
-      "takeaway": "",
+      "takeaway": "Domain scores 5.0 at both effort levels and coding reaches 4.7-4.8. The 20.21s time-to-first-token is a major drawback, though blended pricing of $6 is moderate.",
       "tier_sources": {
         "high": "high",
         "medium": "medium"
@@ -226,15 +260,19 @@
             "partial": false
           },
           "agentic": {
-            "stars": 5.0,
+            "stars": null,
             "partial": false
           },
           "orchestration": {
-            "stars": 4.9,
+            "stars": 4.6,
             "partial": false
           },
           "research": {
             "stars": null,
+            "partial": false
+          },
+          "domain": {
+            "stars": 5.0,
             "partial": false
           },
           "multimodal": {
@@ -248,15 +286,19 @@
             "partial": false
           },
           "agentic": {
-            "stars": 5.0,
+            "stars": null,
             "partial": false
           },
           "orchestration": {
-            "stars": 5.0,
+            "stars": 4.7,
             "partial": false
           },
           "research": {
             "stars": null,
+            "partial": false
+          },
+          "domain": {
+            "stars": 5.0,
             "partial": false
           },
           "multimodal": {
@@ -279,10 +321,10 @@
         "blended_per_m": 16.0
       },
       "speed": {
-        "tok_per_s": null,
-        "ttft_s": null
+        "tok_per_s": 40,
+        "ttft_s": 3.46
       },
-      "takeaway": "",
+      "takeaway": "Orchestration peaks at 4.9 on medium effort. It has the same $8/$40 pricing as GPT-6.3 Astra but runs slower at 40 tok/s, so it offers weaker price-performance.",
       "tier_sources": {
         "high": "high",
         "medium": "medium"
@@ -295,15 +337,19 @@
             "partial": false
           },
           "agentic": {
-            "stars": 5.0,
+            "stars": null,
             "partial": false
           },
           "orchestration": {
-            "stars": 5.0,
+            "stars": 4.9,
             "partial": false
           },
           "research": {
             "stars": null,
+            "partial": false
+          },
+          "domain": {
+            "stars": 4.5,
             "partial": false
           },
           "multimodal": {
@@ -317,15 +363,19 @@
             "partial": false
           },
           "agentic": {
-            "stars": 5.0,
+            "stars": null,
             "partial": false
           },
           "orchestration": {
-            "stars": 4.9,
+            "stars": 4.6,
             "partial": false
           },
           "research": {
             "stars": null,
+            "partial": false
+          },
+          "domain": {
+            "stars": 4.5,
             "partial": false
           },
           "multimodal": {
@@ -348,10 +398,10 @@
         "blended_per_m": 4.0
       },
       "speed": {
-        "tok_per_s": null,
-        "ttft_s": null
+        "tok_per_s": 63,
+        "ttft_s": 3.57
       },
-      "takeaway": "",
+      "takeaway": "A cheaper OpenAI option at $2/$10 per M (blended $4), with orchestration at 4.7 and domain at 4.3 on medium. Coding slips from 4.3 to 4.2 at high effort.",
       "tier_sources": {
         "high": "high",
         "medium": "medium"
@@ -364,7 +414,7 @@
             "partial": false
           },
           "agentic": {
-            "stars": 5.0,
+            "stars": null,
             "partial": false
           },
           "orchestration": {
@@ -373,6 +423,10 @@
           },
           "research": {
             "stars": null,
+            "partial": false
+          },
+          "domain": {
+            "stars": 4.3,
             "partial": false
           },
           "multimodal": {
@@ -386,15 +440,19 @@
             "partial": false
           },
           "agentic": {
-            "stars": 5.0,
+            "stars": null,
             "partial": false
           },
           "orchestration": {
-            "stars": 4.7,
+            "stars": 4.4,
             "partial": false
           },
           "research": {
             "stars": null,
+            "partial": false
+          },
+          "domain": {
+            "stars": 4.2,
             "partial": false
           },
           "multimodal": {
@@ -417,10 +475,10 @@
         "blended_per_m": 3.0
       },
       "speed": {
-        "tok_per_s": null,
-        "ttft_s": null
+        "tok_per_s": 193,
+        "ttft_s": 11.49
       },
-      "takeaway": "",
+      "takeaway": "Joint-fastest throughput at 193 tok/s for a $3 blended rate. High effort lifts coding from 3.8 to 4.3, but the 11.49s time-to-first-token is a clear trade-off.",
       "tier_sources": {
         "high": "high",
         "medium": "medium"
@@ -433,15 +491,19 @@
             "partial": false
           },
           "agentic": {
-            "stars": 5.0,
+            "stars": null,
             "partial": false
           },
           "orchestration": {
-            "stars": 4.3,
+            "stars": 4.1,
             "partial": false
           },
           "research": {
             "stars": null,
+            "partial": false
+          },
+          "domain": {
+            "stars": 4.2,
             "partial": false
           },
           "multimodal": {
@@ -455,15 +517,19 @@
             "partial": false
           },
           "agentic": {
-            "stars": 5.0,
+            "stars": null,
             "partial": false
           },
           "orchestration": {
-            "stars": 4.7,
+            "stars": 4.4,
             "partial": false
           },
           "research": {
             "stars": null,
+            "partial": false
+          },
+          "domain": {
+            "stars": 4.4,
             "partial": false
           },
           "multimodal": {
@@ -486,10 +552,10 @@
         "blended_per_m": 8.0
       },
       "speed": {
-        "tok_per_s": null,
-        "ttft_s": null
+        "tok_per_s": 81,
+        "ttft_s": 21.9
       },
-      "takeaway": "",
+      "takeaway": "Coding at 4.9 and domain at 5.0 on medium effort lead the roster. Blended $8 is well above Gemini 4 Hydrogen's $3, and time-to-first-token is slow at 21.9s.",
       "tier_sources": {
         "high": "high",
         "medium": "medium"
@@ -502,15 +568,19 @@
             "partial": false
           },
           "agentic": {
-            "stars": 5.0,
+            "stars": null,
             "partial": false
           },
           "orchestration": {
-            "stars": 5.0,
+            "stars": 4.6,
             "partial": false
           },
           "research": {
             "stars": null,
+            "partial": false
+          },
+          "domain": {
+            "stars": 5.0,
             "partial": false
           },
           "multimodal": {
@@ -524,15 +594,19 @@
             "partial": false
           },
           "agentic": {
-            "stars": 5.0,
+            "stars": null,
             "partial": false
           },
           "orchestration": {
-            "stars": 4.9,
+            "stars": 4.6,
             "partial": false
           },
           "research": {
             "stars": null,
+            "partial": false
+          },
+          "domain": {
+            "stars": 4.8,
             "partial": false
           },
           "multimodal": {
@@ -555,10 +629,10 @@
         "blended_per_m": 16.0
       },
       "speed": {
-        "tok_per_s": null,
-        "ttft_s": null
+        "tok_per_s": 107,
+        "ttft_s": 10.43
       },
-      "takeaway": "",
+      "takeaway": "Coding scores 5.0 at both effort levels and domain reaches 5.0 on medium, the top results here. Premium pricing at $8/$40 per M (blended $16) is the main cost.",
       "tier_sources": {
         "high": "high",
         "medium": "medium"
@@ -571,16 +645,23 @@
             "partial": false
           },
           "agentic": {
-            "stars": 5.0,
+            "stars": null,
             "partial": false
           },
           "orchestration": {
-            "stars": 4.8,
+            "stars": 4.7,
             "partial": false
           },
           "research": {
             "stars": null,
             "partial": false
+          },
+          "domain": {
+            "stars": 5.0,
+            "partial": true,
+            "missing_metrics": [
+              "Healthcare & Medical Index"
+            ]
           },
           "multimodal": {
             "stars": null,
@@ -593,16 +674,23 @@
             "partial": false
           },
           "agentic": {
-            "stars": 5.0,
+            "stars": null,
             "partial": false
           },
           "orchestration": {
-            "stars": 4.9,
+            "stars": 4.7,
             "partial": false
           },
           "research": {
             "stars": null,
             "partial": false
+          },
+          "domain": {
+            "stars": 4.9,
+            "partial": true,
+            "missing_metrics": [
+              "Healthcare & Medical Index"
+            ]
           },
           "multimodal": {
             "stars": null,
@@ -624,10 +712,10 @@
         "blended_per_m": 2.2147
       },
       "speed": {
-        "tok_per_s": null,
-        "ttft_s": null
+        "tok_per_s": 29,
+        "ttft_s": 4.35
       },
-      "takeaway": "",
+      "takeaway": "Orchestration (4.6) and domain (4.4) are solid on medium effort. Throughput is the slowest in the roster at 29 tok/s, and blended cost is $2.21 due to $8.10 output pricing.",
       "tier_sources": {
         "high": "base",
         "medium": "base"
@@ -640,15 +728,19 @@
             "partial": false
           },
           "agentic": {
-            "stars": 5.0,
+            "stars": null,
             "partial": false
           },
           "orchestration": {
-            "stars": 4.5,
+            "stars": 4.6,
             "partial": false
           },
           "research": {
             "stars": null,
+            "partial": false
+          },
+          "domain": {
+            "stars": 4.4,
             "partial": false
           },
           "multimodal": {
@@ -662,15 +754,19 @@
             "partial": false
           },
           "agentic": {
-            "stars": 5.0,
+            "stars": null,
             "partial": false
           },
           "orchestration": {
-            "stars": 4.4,
+            "stars": 4.5,
             "partial": false
           },
           "research": {
             "stars": null,
+            "partial": false
+          },
+          "domain": {
+            "stars": 4.1,
             "partial": false
           },
           "multimodal": {
@@ -693,10 +789,10 @@
         "blended_per_m": 0.0845
       },
       "speed": {
-        "tok_per_s": null,
-        "ttft_s": null
+        "tok_per_s": 193,
+        "ttft_s": 0.92
       },
-      "takeaway": "",
+      "takeaway": "Cheapest here at $0.026/$0.26 per M (blended $0.0845), with the fastest time-to-first-token",
       "tier_sources": {
         "high": "high",
         "medium": "base"
@@ -709,16 +805,23 @@
             "partial": false
           },
           "agentic": {
-            "stars": 5.0,
+            "stars": null,
             "partial": false
           },
           "orchestration": {
-            "stars": 3.3,
+            "stars": 4.6,
             "partial": false
           },
           "research": {
             "stars": null,
             "partial": false
+          },
+          "domain": {
+            "stars": 2.8,
+            "partial": true,
+            "missing_metrics": [
+              "Healthcare & Medical Index"
+            ]
           },
           "multimodal": {
             "stars": null,
@@ -731,16 +834,23 @@
             "partial": false
           },
           "agentic": {
-            "stars": 5.0,
+            "stars": null,
             "partial": false
           },
           "orchestration": {
-            "stars": 3.7,
+            "stars": 5.0,
             "partial": false
           },
           "research": {
             "stars": null,
             "partial": false
+          },
+          "domain": {
+            "stars": 2.8,
+            "partial": true,
+            "missing_metrics": [
+              "Healthcare & Medical Index"
+            ]
           },
           "multimodal": {
             "stars": null,
@@ -762,8 +872,8 @@
         "blended_per_m": 0.2
       },
       "speed": {
-        "tok_per_s": null,
-        "ttft_s": null
+        "tok_per_s": 218,
+        "ttft_s": 9.54
       },
       "takeaway": "",
       "tier_sources": {
@@ -778,15 +888,19 @@
             "partial": false
           },
           "agentic": {
-            "stars": 5.0,
+            "stars": null,
             "partial": false
           },
           "orchestration": {
-            "stars": 3.5,
+            "stars": 3.1,
             "partial": false
           },
           "research": {
             "stars": null,
+            "partial": false
+          },
+          "domain": {
+            "stars": 2.8,
             "partial": false
           },
           "multimodal": {
@@ -800,15 +914,19 @@
             "partial": false
           },
           "agentic": {
-            "stars": 5.0,
+            "stars": null,
             "partial": false
           },
           "orchestration": {
-            "stars": 3.6,
+            "stars": 3.2,
             "partial": false
           },
           "research": {
             "stars": null,
+            "partial": false
+          },
+          "domain": {
+            "stars": 2.8,
             "partial": false
           },
           "multimodal": {
@@ -831,8 +949,8 @@
         "blended_per_m": 4.0
       },
       "speed": {
-        "tok_per_s": null,
-        "ttft_s": null
+        "tok_per_s": 139,
+        "ttft_s": 4.71
       },
       "takeaway": "",
       "tier_sources": {
@@ -847,15 +965,19 @@
             "partial": false
           },
           "agentic": {
-            "stars": 5.0,
+            "stars": null,
             "partial": false
           },
           "orchestration": {
-            "stars": 3.7,
+            "stars": 3.8,
             "partial": false
           },
           "research": {
             "stars": null,
+            "partial": false
+          },
+          "domain": {
+            "stars": 3.4,
             "partial": false
           },
           "multimodal": {
@@ -869,15 +991,19 @@
             "partial": false
           },
           "agentic": {
-            "stars": 5.0,
+            "stars": null,
             "partial": false
           },
           "orchestration": {
-            "stars": 4.0,
+            "stars": 3.9,
             "partial": false
           },
           "research": {
             "stars": null,
+            "partial": false
+          },
+          "domain": {
+            "stars": 3.5,
             "partial": false
           },
           "multimodal": {
@@ -900,8 +1026,8 @@
         "blended_per_m": 0.1155
       },
       "speed": {
-        "tok_per_s": null,
-        "ttft_s": null
+        "tok_per_s": 60,
+        "ttft_s": 2.29
       },
       "takeaway": "",
       "tier_sources": {
@@ -916,15 +1042,19 @@
             "partial": false
           },
           "agentic": {
-            "stars": 5.0,
+            "stars": null,
             "partial": false
           },
           "orchestration": {
-            "stars": 3.7,
+            "stars": 4.0,
             "partial": false
           },
           "research": {
             "stars": null,
+            "partial": false
+          },
+          "domain": {
+            "stars": 3.1,
             "partial": false
           },
           "multimodal": {
@@ -938,15 +1068,19 @@
             "partial": false
           },
           "agentic": {
-            "stars": 5.0,
+            "stars": null,
             "partial": false
           },
           "orchestration": {
-            "stars": 3.6,
+            "stars": 4.0,
             "partial": false
           },
           "research": {
             "stars": null,
+            "partial": false
+          },
+          "domain": {
+            "stars": 2.9,
             "partial": false
           },
           "multimodal": {
@@ -969,8 +1103,8 @@
         "blended_per_m": 0.4023
       },
       "speed": {
-        "tok_per_s": null,
-        "ttft_s": null
+        "tok_per_s": 86,
+        "ttft_s": 1.9
       },
       "takeaway": "",
       "tier_sources": {
@@ -985,15 +1119,19 @@
             "partial": false
           },
           "agentic": {
-            "stars": 5.0,
+            "stars": null,
             "partial": false
           },
           "orchestration": {
-            "stars": 3.9,
+            "stars": 4.3,
             "partial": false
           },
           "research": {
             "stars": null,
+            "partial": false
+          },
+          "domain": {
+            "stars": 3.3,
             "partial": false
           },
           "multimodal": {
@@ -1007,15 +1145,19 @@
             "partial": false
           },
           "agentic": {
-            "stars": 5.0,
+            "stars": null,
             "partial": false
           },
           "orchestration": {
-            "stars": 3.8,
+            "stars": 4.3,
             "partial": false
           },
           "research": {
             "stars": null,
+            "partial": false
+          },
+          "domain": {
+            "stars": 3.1,
             "partial": false
           },
           "multimodal": {
@@ -1038,8 +1180,8 @@
         "blended_per_m": 1.0442
       },
       "speed": {
-        "tok_per_s": null,
-        "ttft_s": null
+        "tok_per_s": 94,
+        "ttft_s": 2.18
       },
       "takeaway": "",
       "tier_sources": {
@@ -1054,16 +1196,23 @@
             "partial": false
           },
           "agentic": {
-            "stars": 5.0,
+            "stars": null,
             "partial": false
           },
           "orchestration": {
-            "stars": 3.5,
+            "stars": 3.8,
             "partial": false
           },
           "research": {
             "stars": null,
             "partial": false
+          },
+          "domain": {
+            "stars": 2.4,
+            "partial": true,
+            "missing_metrics": [
+              "Healthcare & Medical Index"
+            ]
           },
           "multimodal": {
             "stars": null,
@@ -1076,16 +1225,23 @@
             "partial": false
           },
           "agentic": {
-            "stars": 5.0,
+            "stars": null,
             "partial": false
           },
           "orchestration": {
-            "stars": 3.3,
+            "stars": 3.5,
             "partial": false
           },
           "research": {
             "stars": null,
             "partial": false
+          },
+          "domain": {
+            "stars": 2.1,
+            "partial": true,
+            "missing_metrics": [
+              "Healthcare & Medical Index"
+            ]
           },
           "multimodal": {
             "stars": null,
