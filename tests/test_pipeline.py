@@ -27,6 +27,9 @@ class MatchTests(unittest.TestCase):
         self.assertEqual(base_key("claude-sonnet-4.5"), base_key("claude-4-5-sonnet-thinking"))
         self.assertEqual(base_key("gpt5"), base_key("gpt-5-high"))
         self.assertNotEqual(base_key("gpt-5"), base_key("gpt-5-mini"))
+        # Repeated version digits must survive: Opus 5.5 is not Opus 5.
+        self.assertNotEqual(base_key("claude-opus-5.5"), base_key("claude-opus-5"))
+        self.assertEqual(base_key("claude-opus-5.5"), base_key("claude-5-5-opus"))
 
     def test_variant_classification(self):
         self.assertEqual(aa_variant({"slug": "gpt-5-medium"}), "medium")
