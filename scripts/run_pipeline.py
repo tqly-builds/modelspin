@@ -16,8 +16,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from config import CATEGORIES, MIN_MODELS, NOTES_MODEL_DEFAULT, TIERS  # noqa: E402
 from fetch_data import (fetch_aa_models, flatten_aa, fetch_openrouter_models, fetch_uptime,  # noqa: E402
-                        filter_openrouter, match_models, provider_for, select_roster)
-from generate_notes import generate_notes  # noqa: E402
+                        filter_openrouter, has_scores, match_models, provider_for, select_roster)
+from generate_notes import generate_notes, suggest_aliases  # noqa: E402
 from score_models import score_roster  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -114,12 +114,19 @@ def build_record(item, uptime_for):
     }
 
 
+def active_categories(coverage, categories=CATEGORIES):
+    """Category keys to publish: stand-ins drop out once the category they replace has data."""
+    return [key for key, cat in categories.items()
+            if not (cat.get("only_if_empty") and coverage[cat["only_if_empty"]]["used"])]
+
+
 def build_output(records, scores, coverage, previous, sample):
     old_notes = {m["id"]: m.get("takeaway", "") for m in (previous or {}).get("models", [])}
+    published = active_categories(coverage)
     categories = {
         key: {"label": cat["label"], "answers": cat["answers"],
               "metrics": coverage[key]["used"], "metrics_unavailable": coverage[key]["missing"]}
-        for key, cat in CATEGORIES.items()
+        for key, cat in CATEGORIES.items() if key in published
     }
     models = []
     for r in records:
@@ -136,7 +143,8 @@ def build_output(records, scores, coverage, previous, sample):
             "tier_sources": r["tier_sources"],
             # One AA entry serves both tiers: the UI tags these "Default tier".
             "single_tier": r["aa"].get("medium") is r["aa"].get("high"),
-            "tiers": scores[r["id"]],
+            "tiers": {tier: {k: v for k, v in cells.items() if k in published}
+                      for tier, cells in scores[r["id"]].items()},
         })
     out = {"updated_at": None, "categories": categories, "models": models}
     if sample:
@@ -165,6 +173,11 @@ def main():
         print(f"AA record fields: {', '.join(sorted(sample))}")
         nested = {k: sorted(v) for k, v in sample.items() if isinstance(v, dict) and k != "evaluations"}
         print(f"AA nested fields: {nested}")
+        with_speed = sum(1 for a in aa_models if a.get("median_output_tokens_per_second") is not None)
+        print(f"AA records with speed data: {with_speed}/{len(aa_models)}")
+        v3 = next((a["performance_v3"] for a in aa_models if a.get("performance_v3")), None)
+        if v3 is not None:
+            print(f"AA performance_v3 sample: {json.dumps(v3)[:600]}")
     candidates = filter_openrouter(or_models)
     matched = match_models(candidates, aa_models, aliases)
     roster = select_roster(matched)
@@ -177,6 +190,7 @@ def main():
         sys.exit("roster is empty; refusing to overwrite latest.json")
 
     records = [build_record(item, uptime_for) for item in roster]
+    print("Uptime:", ", ".join(f"{r['id'].split('/')[1]}={r['uptime']}" for r in records))
     scores, coverage = score_roster(records)
     for key, cov in coverage.items():
         if cov["missing"]:
@@ -185,8 +199,24 @@ def main():
     output = build_output(records, scores, coverage, previous, sample=bool(args.fixtures))
 
     or_key = os.environ.get("OPENROUTER_API_KEY")
+    # An unset repo variable reaches the workflow as "", so fall back on empty too.
+    notes_model = os.environ.get("NOTES_MODEL") or NOTES_MODEL_DEFAULT
+    if not args.skip_notes and or_key and unmatched:
+        # Log-only: suggestions are for a human to review, never applied here.
+        newest = sorted((m for m in candidates if m["id"] in set(unmatched)),
+                        key=lambda m: m.get("created", 0), reverse=True)[:40]
+        try:
+            pairs = suggest_aliases([m["id"] for m in newest], [a for a in aa_models if has_scores(a)],
+                                    or_key, notes_model)
+            if pairs:
+                print("Suggested aliases (review before adding to scripts/aliases.json):")
+                print(json.dumps(pairs, indent=2, sort_keys=True))
+            else:
+                print("No alias suggestions.")
+        except Exception as e:
+            print(f"  alias suggestion failed: {e}", file=sys.stderr)
+
     if not args.skip_notes and or_key:
-        notes_model = os.environ.get("NOTES_MODEL", NOTES_MODEL_DEFAULT)
         try:
             notes = generate_notes(output["models"], or_key, notes_model)
             for m in output["models"]:

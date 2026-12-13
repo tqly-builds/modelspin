@@ -19,9 +19,40 @@ def fetch_openrouter_models(api_key=None):
     return request_json(f"{OPENROUTER_BASE}/models", headers)["data"]
 
 
+SPEED_FIELDS = {
+    # top-level field: substring identifying it inside performance_v3
+    "median_output_tokens_per_second": "output_tokens_per_second",
+    "median_time_to_first_token_seconds": "time_to_first_token",
+}
+
+
+def _collect(node, needle, found):
+    """Numbers under keys containing `needle` (skipping 'answer' token variants)."""
+    if isinstance(node, dict):
+        for k, v in node.items():
+            if needle in k and "answer" not in k and isinstance(v, (int, float)) and not isinstance(v, bool):
+                found.append(v)
+            else:
+                _collect(v, needle, found)
+    elif isinstance(node, list):
+        for v in node:
+            _collect(v, needle, found)
+    return found
+
+
 def flatten_aa(record):
-    """Lift `performance` speed fields to the top level, where scoring reads them."""
-    return {**record, **(record.get("performance") or {})}
+    """Lift speed fields to the top level, where scoring reads them.
+
+    Uses `performance` when populated, otherwise the median of matching values
+    found anywhere in `performance_v3` (AA's newer, per-provider structure).
+    """
+    flat = {**record, **{k: v for k, v in (record.get("performance") or {}).items() if v is not None}}
+    for field, needle in SPEED_FIELDS.items():
+        if flat.get(field) is None and record.get("performance_v3"):
+            values = sorted(_collect(record["performance_v3"], needle, []))
+            if values:
+                flat[field] = values[len(values) // 2]
+    return flat
 
 
 def fetch_aa_pages(url, api_key, max_pages=20):
@@ -58,7 +89,10 @@ def fetch_uptime(model_id, api_key=None):
         print(f"  uptime unavailable for {model_id}: {e}", file=sys.stderr)
         return None
     values = [ep.get("uptime_last_30m") for ep in endpoints if ep.get("uptime_last_30m") is not None]
-    return max(values) if values else None
+    if not values:
+        return None
+    best = max(values)
+    return best * 100 if best <= 1 else best  # accept 0-1 fractions as well as percentages
 
 
 # ---------------------------------------------------------------- filtering

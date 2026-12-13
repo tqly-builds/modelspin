@@ -19,7 +19,9 @@ PROVIDERS = {
 }
 
 # Substrings (matched case-insensitively against the OpenRouter id) that drop a model.
-EXCLUDE_PATTERNS = ["(batch)", ":free", "safeguard", "realtime", "embed", "transcribe", "-latest"]
+# Any ":variant" route (:free, :batch, :tee, :thinking, ...) is also dropped; the
+# base model id is what gets ranked.
+EXCLUDE_PATTERNS = ["(batch)", ":", "safeguard", "realtime", "embed", "transcribe", "-latest"]
 
 MAX_PER_PROVIDER = 3
 # Validation gate: refuse to write latest.json with fewer models than this.
@@ -58,7 +60,8 @@ CATEGORIES = {
         "metrics": [
             {"label": "Intelligence Index", "source": "aa_eval", "aliases": ["artificial_analysis_intelligence_index"]},
             {"label": "Strategy & Ops Index", "source": "aa_eval",
-             "aliases": ["artificial_analysis_strategy_ops_index", "strategy_ops_index", "strategy_and_ops_index"]},
+             "aliases": ["artificial_analysis_strategy_and_ops_index", "artificial_analysis_strategy_ops_index",
+                         "strategy_and_ops_index", "strategy_ops_index"]},
             {"label": "Context Length", "source": "openrouter", "aliases": ["context_length"]},
             {"label": "TTFT", "source": "aa", "inverse": True,
              "aliases": ["median_time_to_first_token_seconds"]},
@@ -75,6 +78,22 @@ CATEGORIES = {
                          {"key": "omniscience_hallucination_rate", "transform": "one_minus"},
                          {"key": "hallucination_rate", "transform": "one_minus"}]},
             {"label": "GDP.pdf", "source": "aa_eval", "aliases": ["gdp_pdf", "gdppdf"]},
+        ],
+    },
+    # Stand-in for Research & Truth on the free AA tier, which has no research
+    # benchmarks but does score these domain indices. Published only while
+    # "research" has no data (see only_if_empty), so a paid key swaps it back.
+    "domain": {
+        "label": "Domain Expertise",
+        "answers": "How well does it handle expert questions in economics, finance, medicine and law?",
+        "only_if_empty": "research",
+        "metrics": [
+            {"label": "Economics Index", "source": "aa_eval", "aliases": ["artificial_analysis_economics_index"]},
+            {"label": "Finance & Accounting Index", "source": "aa_eval",
+             "aliases": ["artificial_analysis_finance_and_accounting_index"]},
+            {"label": "Healthcare & Medical Index", "source": "aa_eval",
+             "aliases": ["artificial_analysis_healthcare_and_medical_index"]},
+            {"label": "Legal Index", "source": "aa_eval", "aliases": ["artificial_analysis_legal_index"]},
         ],
     },
     "multimodal": {

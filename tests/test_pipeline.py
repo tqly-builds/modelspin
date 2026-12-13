@@ -5,7 +5,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
 from fetch_data import aa_variant, flatten_aa, base_key, filter_openrouter, match_models, select_roster  # noqa: E402
-from run_pipeline import blended, validate  # noqa: E402
+from run_pipeline import active_categories, blended, validate  # noqa: E402
 from score_models import lookup, normalize, score_roster  # noqa: E402
 
 
@@ -54,6 +54,19 @@ class MatchTests(unittest.TestCase):
         rec = flatten_aa({"slug": "x", "performance": {"median_time_to_first_token_seconds": 0.5}})
         self.assertEqual(rec["median_time_to_first_token_seconds"], 0.5)
 
+    def test_flatten_reads_performance_v3_when_performance_is_empty(self):
+        rec = flatten_aa({"performance": {"median_output_tokens_per_second": None},
+                          "performance_v3": {"providers": [
+                              {"median_output_tokens_per_second": 50, "median_time_to_first_token_seconds": 2.0,
+                               "median_time_to_first_answer_token_seconds": 9.0},
+                              {"median_output_tokens_per_second": 90}]}})
+        self.assertEqual(rec["median_output_tokens_per_second"], 90)
+        self.assertEqual(rec["median_time_to_first_token_seconds"], 2.0)
+
+    def test_variant_routes_are_excluded(self):
+        ids = ["openai/gpt-x:batch", "openai/gpt-x:tee", "openai/gpt-x"]
+        self.assertEqual([m["id"] for m in filter_openrouter([or_model(i) for i in ids])], ["openai/gpt-x"])
+
     def test_roster_newest_per_provider(self):
         items = [{"or": or_model(f"openai/m{i}", created=i), "group": i, "aa": {}, "tier_sources": {}}
                  for i in range(5)]
@@ -73,7 +86,7 @@ class ScoreTests(unittest.TestCase):
 
     def test_normalize_floor_spreads_clustered_values(self):
         self.assertEqual(normalize({"a": 100.0, "b": 99.0, "c": 90.0}, floor=95), {"a": 1.0, "b": 0.8, "c": 0.0})
-        self.assertEqual(normalize({"a": 99.0, "b": 99.0}, floor=95), {"a": 1.0, "b": 1.0})
+        self.assertEqual(normalize({"a": 99.0, "b": 99.0}, floor=95), {})
 
     def test_stars_relative_to_leader_and_partial(self):
         cats = {"c": {"label": "C", "answers": "", "metrics": [
@@ -94,6 +107,18 @@ class ScoreTests(unittest.TestCase):
 
 
 
+class AliasSuggestionTests(unittest.TestCase):
+    def test_drops_invented_slugs_and_unknown_ids(self):
+        import generate_notes
+        original = generate_notes._ask
+        generate_notes._ask = lambda *a, **k: {"openai/x": "gpt-x", "openai/y": "made-up", "openai/z": "gpt-x"}
+        try:
+            got = generate_notes.suggest_aliases(["openai/x", "openai/y"], [{"slug": "gpt-x"}], "k", "m")
+        finally:
+            generate_notes._ask = original
+        self.assertEqual(got, {"openai/x": "gpt-x"})
+
+
 class GateTests(unittest.TestCase):
     def snapshot(self, n=2, stars=4.0):
         cell = {"stars": stars, "partial": False}
@@ -108,6 +133,13 @@ class GateTests(unittest.TestCase):
         self.assertTrue(any("only 1" in p for p in validate(self.snapshot(1), 2)))
         self.assertTrue(any("non-finite" in p for p in validate(self.snapshot(stars=float("nan")), 2)))
         self.assertTrue(any("no scores" in p for p in validate(self.snapshot(stars=None), 2)))
+
+    def test_stand_in_category_only_when_target_empty(self):
+        cats = {"research": {}, "domain": {"only_if_empty": "research"}}
+        empty = {"research": {"used": []}, "domain": {"used": ["Legal Index"]}}
+        full = {"research": {"used": ["HLE-Diamond"]}, "domain": {"used": ["Legal Index"]}}
+        self.assertEqual(active_categories(empty, cats), ["research", "domain"])
+        self.assertEqual(active_categories(full, cats), ["research"])
 
     def test_blended_price(self):
         self.assertEqual(blended({"input_per_m": 2, "output_per_m": 10}), 4.0)
