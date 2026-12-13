@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T12:07:03Z",
+  "updated_at": "2026-12-13T12:13:39Z",
   "categories": {
     "coding": {
       "label": "Coding",
@@ -19,6 +19,7 @@
       "label": "Agentic & IF",
       "answers": "Can it follow complex instructions and run tools reliably without looping?",
       "metrics": [
+        "APEX-Agents (Epoch AI)",
         "\u03c4-bench (OpenRouter)"
       ],
       "metrics_unavailable": [
@@ -36,6 +37,7 @@
         "Intelligence Index",
         "Strategy & Ops Index",
         "Epoch Capabilities Index",
+        "ARC-AGI-2 (Epoch AI)",
         "Context Length"
       ],
       "metrics_unavailable": [
@@ -46,7 +48,10 @@
       "label": "Research & Truth",
       "answers": "Can I trust its answers on hard, niche questions?",
       "metrics": [
-        "GPQA Diamond (OpenRouter)"
+        "GPQA Diamond (Epoch AI)",
+        "SimpleQA Verified (Epoch AI)",
+        "CritPt (Epoch AI)",
+        "FrontierMath Tiers 1-3 (Epoch AI)"
       ],
       "metrics_unavailable": [
         "HLE-Diamond",
@@ -97,7 +102,7 @@
         "tok_per_s": 126,
         "ttft_s": 20.21
       },
-      "takeaway": "Scores 5.0 on domain and high-effort orchestration, with coding at 4.7-4.8, and runs at 126 tok/s. Its $6 blended price is well under the $16 premium tier, but 20.21s TTFT ranks among the slowest.",
+      "takeaway": "Ties for top medium orchestration and domain scores (5.0) at $6 blended, but its 20.21s time-to-first-token is slow for the roster. Coding (4.7) and research (4.6) trail the leaders.",
       "tier_sources": {
         "high": "high",
         "medium": "medium"
@@ -110,22 +115,19 @@
             "partial": false
           },
           "agentic": {
-            "stars": null,
+            "stars": 4.9,
             "partial": true,
             "missing_metrics": [
               "\u03c4-bench (OpenRouter)"
             ]
           },
           "orchestration": {
-            "stars": 4.9,
+            "stars": 5.0,
             "partial": false
           },
           "research": {
-            "stars": null,
-            "partial": true,
-            "missing_metrics": [
-              "GPQA Diamond (OpenRouter)"
-            ]
+            "stars": 4.6,
+            "partial": false
           },
           "domain": {
             "stars": 5.0,
@@ -142,7 +144,7 @@
             "partial": false
           },
           "agentic": {
-            "stars": null,
+            "stars": 4.9,
             "partial": true,
             "missing_metrics": [
               "\u03c4-bench (OpenRouter)"
@@ -153,11 +155,8 @@
             "partial": false
           },
           "research": {
-            "stars": null,
-            "partial": true,
-            "missing_metrics": [
-              "GPQA Diamond (OpenRouter)"
-            ]
+            "stars": 4.6,
+            "partial": false
           },
           "domain": {
             "stars": 5.0,
@@ -186,7 +185,7 @@
         "tok_per_s": 107,
         "ttft_s": 10.43
       },
-      "takeaway": "Ties for top coding and orchestration at 5.0 (medium), with research at 4.9. However, $16 blended is premium, agentic lags at 4.3, and 107 tok/s with 10.43s TTFT is middling.",
+      "takeaway": "Posts 5.0 medium scores in coding, research, orchestration and domain, but its $16 blended price ties for the roster's highest, with $40 output per million. Agentic trails at 4.5.",
       "tier_sources": {
         "high": "high",
         "medium": "medium"
@@ -199,7 +198,7 @@
             "partial": false
           },
           "agentic": {
-            "stars": 4.3,
+            "stars": 4.5,
             "partial": false
           },
           "orchestration": {
@@ -207,7 +206,7 @@
             "partial": false
           },
           "research": {
-            "stars": 4.9,
+            "stars": 5.0,
             "partial": false
           },
           "domain": {
@@ -228,7 +227,7 @@
             "partial": false
           },
           "agentic": {
-            "stars": 4.3,
+            "stars": 4.5,
             "partial": false
           },
           "orchestration": {
@@ -236,7 +235,7 @@
             "partial": false
           },
           "research": {
-            "stars": 4.9,
+            "stars": 5.0,
             "partial": false
           },
           "domain": {
@@ -269,7 +268,7 @@
         "tok_per_s": 57,
         "ttft_s": 2.93
       },
-      "takeaway": "Orchestration hits 5.0 at medium, but coding and domain sit at 4.6 and $16 blended is premium. A 2.93s TTFT is fast, though 57 tok/s trails the roster's 330 tok/s leader.",
+      "takeaway": "At $16 blended, it matches the roster's priciest tier, yet medium coding (4.6) and domain (4.6) trail the leaders. Its 2.93s time-to-first-token and 1.05M context are strengths.",
       "tier_sources": {
         "high": "high",
         "medium": "medium"
@@ -285,156 +284,77 @@
             "stars": null,
             "partial": true,
             "missing_metrics": [
-              "\u03c4-bench (OpenRouter)"
-            ]
-          },
-          "orchestration": {
-            "stars": 5.0,
-            "partial": true,
-            "missing_metrics": [
-              "Epoch Capabilities Index"
-            ]
-          },
-          "research": {
-            "stars": null,
-            "partial": true,
-            "missing_metrics": [
-              "GPQA Diamond (OpenRouter)"
-            ]
-          },
-          "domain": {
-            "stars": 4.6,
-            "partial": true,
-            "missing_metrics": [
-              "Healthcare & Medical Index"
-            ]
-          },
-          "multimodal": {
-            "stars": null,
-            "partial": false
-          }
-        },
-        "high": {
-          "coding": {
-            "stars": 4.6,
-            "partial": false
-          },
-          "agentic": {
-            "stars": null,
-            "partial": true,
-            "missing_metrics": [
-              "\u03c4-bench (OpenRouter)"
-            ]
-          },
-          "orchestration": {
-            "stars": 5.0,
-            "partial": true,
-            "missing_metrics": [
-              "Epoch Capabilities Index"
-            ]
-          },
-          "research": {
-            "stars": null,
-            "partial": true,
-            "missing_metrics": [
-              "GPQA Diamond (OpenRouter)"
-            ]
-          },
-          "domain": {
-            "stars": 4.6,
-            "partial": true,
-            "missing_metrics": [
-              "Healthcare & Medical Index"
-            ]
-          },
-          "multimodal": {
-            "stars": null,
-            "partial": false
-          }
-        }
-      }
-    },
-    {
-      "id": "openai/gpt-6.2-astra",
-      "provider": "OpenAI",
-      "name": "GPT-6.2 Astra",
-      "released_at": "2026-11-17",
-      "context_length": 1050000,
-      "pricing": {
-        "input_per_m": 8.0,
-        "output_per_m": 40.0,
-        "cache_read_per_m": 0.4,
-        "blended_per_m": 16.0
-      },
-      "speed": {
-        "tok_per_s": 40,
-        "ttft_s": 3.46
-      },
-      "takeaway": "Orchestration reaches 5.0 at medium, with coding at 4.6 and domain at 4.5. Its $16 blended price and 40 tok/s throughput, among the roster's slowest, are notable drawbacks. TTFT of 3.46s is quick.",
-      "tier_sources": {
-        "high": "high",
-        "medium": "medium"
-      },
-      "single_tier": false,
-      "tiers": {
-        "medium": {
-          "coding": {
-            "stars": 4.6,
-            "partial": false
-          },
-          "agentic": {
-            "stars": null,
-            "partial": true,
-            "missing_metrics": [
-              "\u03c4-bench (OpenRouter)"
-            ]
-          },
-          "orchestration": {
-            "stars": 5.0,
-            "partial": false
-          },
-          "research": {
-            "stars": null,
-            "partial": true,
-            "missing_metrics": [
-              "GPQA Diamond (OpenRouter)"
-            ]
-          },
-          "domain": {
-            "stars": 4.5,
-            "partial": false
-          },
-          "multimodal": {
-            "stars": null,
-            "partial": false
-          }
-        },
-        "high": {
-          "coding": {
-            "stars": 4.6,
-            "partial": false
-          },
-          "agentic": {
-            "stars": null,
-            "partial": true,
-            "missing_metrics": [
+              "APEX-Agents (Epoch AI)",
               "\u03c4-bench (OpenRouter)"
             ]
           },
           "orchestration": {
             "stars": 4.9,
-            "partial": false
+            "partial": true,
+            "missing_metrics": [
+              "Epoch Capabilities Index",
+              "ARC-AGI-2 (Epoch AI)"
+            ]
           },
           "research": {
             "stars": null,
             "partial": true,
             "missing_metrics": [
-              "GPQA Diamond (OpenRouter)"
+              "GPQA Diamond (Epoch AI)",
+              "SimpleQA Verified (Epoch AI)",
+              "CritPt (Epoch AI)",
+              "FrontierMath Tiers 1-3 (Epoch AI)"
             ]
           },
           "domain": {
-            "stars": 4.5,
+            "stars": 4.6,
+            "partial": true,
+            "missing_metrics": [
+              "Healthcare & Medical Index"
+            ]
+          },
+          "multimodal": {
+            "stars": null,
             "partial": false
+          }
+        },
+        "high": {
+          "coding": {
+            "stars": 4.6,
+            "partial": false
+          },
+          "agentic": {
+            "stars": null,
+            "partial": true,
+            "missing_metrics": [
+              "APEX-Agents (Epoch AI)",
+              "\u03c4-bench (OpenRouter)"
+            ]
+          },
+          "orchestration": {
+            "stars": 4.9,
+            "partial": true,
+            "missing_metrics": [
+              "Epoch Capabilities Index",
+              "ARC-AGI-2 (Epoch AI)"
+            ]
+          },
+          "research": {
+            "stars": null,
+            "partial": true,
+            "missing_metrics": [
+              "GPQA Diamond (Epoch AI)",
+              "SimpleQA Verified (Epoch AI)",
+              "CritPt (Epoch AI)",
+              "FrontierMath Tiers 1-3 (Epoch AI)"
+            ]
+          },
+          "domain": {
+            "stars": 4.6,
+            "partial": true,
+            "missing_metrics": [
+              "Healthcare & Medical Index"
+            ]
           },
           "multimodal": {
             "stars": null,
@@ -459,7 +379,7 @@
         "tok_per_s": 81,
         "ttft_s": 21.9
       },
-      "takeaway": "Medium-tier orchestration and domain both score 5.0, with coding at 4.9, at $8 blended, half of Fable 5.2's $16. Trade-off: 21.9s TTFT is the roster's second-slowest, though 81 tok/s is solid.",
+      "takeaway": "Matches 5.0 medium scores in agentic, orchestration and domain at $8 blended, half Fable's price. Its 21.9s time-to-first-token is the slowest in the roster.",
       "tier_sources": {
         "high": "high",
         "medium": "medium"
@@ -472,7 +392,7 @@
             "partial": false
           },
           "agentic": {
-            "stars": null,
+            "stars": 5.0,
             "partial": true,
             "missing_metrics": [
               "\u03c4-bench (OpenRouter)"
@@ -483,11 +403,8 @@
             "partial": false
           },
           "research": {
-            "stars": null,
-            "partial": true,
-            "missing_metrics": [
-              "GPQA Diamond (OpenRouter)"
-            ]
+            "stars": 4.7,
+            "partial": false
           },
           "domain": {
             "stars": 5.0,
@@ -504,7 +421,7 @@
             "partial": false
           },
           "agentic": {
-            "stars": null,
+            "stars": 5.0,
             "partial": true,
             "missing_metrics": [
               "\u03c4-bench (OpenRouter)"
@@ -515,11 +432,8 @@
             "partial": false
           },
           "research": {
-            "stars": null,
-            "partial": true,
-            "missing_metrics": [
-              "GPQA Diamond (OpenRouter)"
-            ]
+            "stars": 4.7,
+            "partial": false
           },
           "domain": {
             "stars": 4.8,
@@ -548,7 +462,7 @@
         "tok_per_s": 63,
         "ttft_s": 3.57
       },
-      "takeaway": "Priced at $2 input and $10 output ($4 blended) against the roster's $20 top-end, with 63 tok/s and 3.57s TTFT. Medium orchestration 4.8 and domain 4.3 are solid, but coding (4.3 medium, 4.2 high) trails leaders.",
+      "takeaway": "Medium scores of 4.0\u20134.7 at $4 blended make it a budget-friendly option. Its 3.57s time-to-first-token and 1.05M context add value, but agentic (4.0) and coding (4.3) lag the top.",
       "tier_sources": {
         "high": "high",
         "medium": "medium"
@@ -561,22 +475,19 @@
             "partial": false
           },
           "agentic": {
-            "stars": null,
+            "stars": 4.0,
             "partial": true,
             "missing_metrics": [
               "\u03c4-bench (OpenRouter)"
             ]
           },
           "orchestration": {
-            "stars": 4.8,
+            "stars": 4.7,
             "partial": false
           },
           "research": {
-            "stars": null,
-            "partial": true,
-            "missing_metrics": [
-              "GPQA Diamond (OpenRouter)"
-            ]
+            "stars": 4.6,
+            "partial": false
           },
           "domain": {
             "stars": 4.3,
@@ -593,7 +504,7 @@
             "partial": false
           },
           "agentic": {
-            "stars": null,
+            "stars": 4.0,
             "partial": true,
             "missing_metrics": [
               "\u03c4-bench (OpenRouter)"
@@ -604,91 +515,11 @@
             "partial": false
           },
           "research": {
-            "stars": null,
-            "partial": true,
-            "missing_metrics": [
-              "GPQA Diamond (OpenRouter)"
-            ]
+            "stars": 4.6,
+            "partial": false
           },
           "domain": {
             "stars": 4.2,
-            "partial": false
-          },
-          "multimodal": {
-            "stars": null,
-            "partial": false
-          }
-        }
-      }
-    },
-    {
-      "id": "openai/gpt-6-astra",
-      "provider": "OpenAI",
-      "name": "GPT-6 Astra",
-      "released_at": "2026-09-04",
-      "context_length": 1050000,
-      "pricing": {
-        "input_per_m": 10.0,
-        "output_per_m": 50.0,
-        "cache_read_per_m": 1.0,
-        "blended_per_m": 20.0
-      },
-      "speed": {
-        "tok_per_s": 50,
-        "ttft_s": 5.33
-      },
-      "takeaway": "Research at 4.9 medium is near the top, but $20 blended with $50 output is among the roster's priciest. Speed of 50 tok/s and 5.33s TTFT trail, and coding at 4.4 medium is mid-pack.",
-      "tier_sources": {
-        "high": "high",
-        "medium": "medium"
-      },
-      "single_tier": false,
-      "tiers": {
-        "medium": {
-          "coding": {
-            "stars": 4.4,
-            "partial": false
-          },
-          "agentic": {
-            "stars": 4.3,
-            "partial": false
-          },
-          "orchestration": {
-            "stars": 4.8,
-            "partial": false
-          },
-          "research": {
-            "stars": 4.9,
-            "partial": false
-          },
-          "domain": {
-            "stars": 4.5,
-            "partial": false
-          },
-          "multimodal": {
-            "stars": null,
-            "partial": false
-          }
-        },
-        "high": {
-          "coding": {
-            "stars": 4.3,
-            "partial": false
-          },
-          "agentic": {
-            "stars": 4.3,
-            "partial": false
-          },
-          "orchestration": {
-            "stars": 4.7,
-            "partial": false
-          },
-          "research": {
-            "stars": 4.9,
-            "partial": false
-          },
-          "domain": {
-            "stars": 4.4,
             "partial": false
           },
           "multimodal": {
@@ -714,7 +545,7 @@
         "tok_per_s": 193,
         "ttft_s": 11.49
       },
-      "takeaway": "Second-fastest at 193 tok/s and $3.00 blended, well below most of the roster's pricing. Coding (3.8 medium, 4.3 high) and orchestration (4.4 medium, 4.6 high) trail leaders, and 11.49s TTFT is slow.",
+      "takeaway": "Tied for third-fastest at 193 tok/s with $3.00 blended, but its 11.49s TTFT is slow next to DeepSeek's 0.92s. Medium coding at 3.8 stars trails the 5.0 leaders.",
       "tier_sources": {
         "high": "high",
         "medium": "medium"
@@ -727,22 +558,19 @@
             "partial": false
           },
           "agentic": {
-            "stars": null,
+            "stars": 4.6,
             "partial": true,
             "missing_metrics": [
               "\u03c4-bench (OpenRouter)"
             ]
           },
           "orchestration": {
-            "stars": 4.4,
+            "stars": 4.5,
             "partial": false
           },
           "research": {
-            "stars": null,
-            "partial": true,
-            "missing_metrics": [
-              "GPQA Diamond (OpenRouter)"
-            ]
+            "stars": 4.5,
+            "partial": false
           },
           "domain": {
             "stars": 4.2,
@@ -759,22 +587,19 @@
             "partial": false
           },
           "agentic": {
-            "stars": null,
+            "stars": 4.6,
             "partial": true,
             "missing_metrics": [
               "\u03c4-bench (OpenRouter)"
             ]
           },
           "orchestration": {
-            "stars": 4.6,
+            "stars": 4.7,
             "partial": false
           },
           "research": {
-            "stars": null,
-            "partial": true,
-            "missing_metrics": [
-              "GPQA Diamond (OpenRouter)"
-            ]
+            "stars": 4.5,
+            "partial": false
           },
           "domain": {
             "stars": 4.4,
@@ -803,7 +628,7 @@
         "tok_per_s": 106,
         "ttft_s": 13.11
       },
-      "takeaway": "Mid-priced at $8 blended with 106 tok/s output, but 13.11s time-to-first-token is slow. Agentic and research both reach 4.7 medium, while coding at 4.2 medium and 4.1 high trails.",
+      "takeaway": "No category tops 4.7 stars, while $8.00 blended, 106 tok/s and 13.11s TTFT are costly. Its 1,000,000 context is below the 1,050,000 GPT-6 models.",
       "tier_sources": {
         "high": "high",
         "medium": "medium"
@@ -816,15 +641,15 @@
             "partial": false
           },
           "agentic": {
-            "stars": 4.7,
-            "partial": false
-          },
-          "orchestration": {
             "stars": 4.6,
             "partial": false
           },
-          "research": {
+          "orchestration": {
             "stars": 4.7,
+            "partial": false
+          },
+          "research": {
+            "stars": 4.6,
             "partial": false
           },
           "domain": {
@@ -842,15 +667,15 @@
             "partial": false
           },
           "agentic": {
-            "stars": 4.7,
-            "partial": false
-          },
-          "orchestration": {
             "stars": 4.6,
             "partial": false
           },
-          "research": {
+          "orchestration": {
             "stars": 4.7,
+            "partial": false
+          },
+          "research": {
+            "stars": 4.6,
             "partial": false
           },
           "domain": {
@@ -880,7 +705,7 @@
         "tok_per_s": 61,
         "ttft_s": 10.89
       },
-      "takeaway": "Research hits the roster-top 5.0 at medium and agentic 4.9, at $8 blended. Coding at 4.1 and domain at 4.3 lag, and 61 tok/s with 10.89s TTFT trails most of the roster on speed.",
+      "takeaway": "Agentic at 4.9 stars is a standout, near the 5.0 roster top. But $8.00 blended buys only 61 tok/s and 10.89s TTFT, and medium coding at 4.1 trails.",
       "tier_sources": {
         "high": "high",
         "medium": "medium"
@@ -897,11 +722,11 @@
             "partial": false
           },
           "orchestration": {
-            "stars": 4.6,
+            "stars": 4.7,
             "partial": false
           },
           "research": {
-            "stars": 5.0,
+            "stars": 4.5,
             "partial": false
           },
           "domain": {
@@ -930,88 +755,11 @@
             "partial": false
           },
           "research": {
-            "stars": 5.0,
+            "stars": 4.5,
             "partial": false
           },
           "domain": {
             "stars": 4.3,
-            "partial": false
-          },
-          "multimodal": {
-            "stars": null,
-            "partial": false
-          }
-        }
-      }
-    },
-    {
-      "id": "openai/gpt-6.1-sol",
-      "provider": "OpenAI",
-      "name": "GPT-6.1 Sol",
-      "released_at": "2026-09-29",
-      "context_length": 1050000,
-      "pricing": {
-        "input_per_m": 2.0,
-        "output_per_m": 10.0,
-        "cache_read_per_m": 0.1,
-        "blended_per_m": 4.0
-      },
-      "speed": {
-        "tok_per_s": 43,
-        "ttft_s": 7.13
-      },
-      "takeaway": "Research scores 4.9 (medium) at $4 blended per M with a 1.05M context. Trade-offs: 43 tok/s, 7.13s TTFT, and coding at 4.0 (medium) versus the roster's 5.0 best.",
-      "tier_sources": {
-        "high": "high",
-        "medium": "medium"
-      },
-      "single_tier": false,
-      "tiers": {
-        "medium": {
-          "coding": {
-            "stars": 4.0,
-            "partial": false
-          },
-          "agentic": {
-            "stars": 4.4,
-            "partial": false
-          },
-          "orchestration": {
-            "stars": 4.6,
-            "partial": false
-          },
-          "research": {
-            "stars": 4.9,
-            "partial": false
-          },
-          "domain": {
-            "stars": 4.2,
-            "partial": false
-          },
-          "multimodal": {
-            "stars": null,
-            "partial": false
-          }
-        },
-        "high": {
-          "coding": {
-            "stars": 3.9,
-            "partial": false
-          },
-          "agentic": {
-            "stars": 4.4,
-            "partial": false
-          },
-          "orchestration": {
-            "stars": 4.5,
-            "partial": false
-          },
-          "research": {
-            "stars": 4.9,
-            "partial": false
-          },
-          "domain": {
-            "stars": 4.1,
             "partial": false
           },
           "multimodal": {
@@ -1037,7 +785,7 @@
         "tok_per_s": 29,
         "ttft_s": 4.35
       },
-      "takeaway": "Cheap at $2.21 blended per M, with research 4.9 and agentic 4.8 (medium). Slowest in the roster at 29 tok/s, and coding is weak at 3.9 (medium) and 3.6 (high).",
+      "takeaway": "At 29 tok/s it has the roster's slowest throughput, though $2.21 blended and 4.4 medium domain stars offer decent value. High-effort coding drops to 3.6 stars.",
       "tier_sources": {
         "high": "base",
         "medium": "base"
@@ -1050,15 +798,18 @@
             "partial": false
           },
           "agentic": {
-            "stars": 4.8,
+            "stars": 4.3,
             "partial": false
           },
           "orchestration": {
             "stars": 4.6,
-            "partial": false
+            "partial": true,
+            "missing_metrics": [
+              "ARC-AGI-2 (Epoch AI)"
+            ]
           },
           "research": {
-            "stars": 4.9,
+            "stars": 4.1,
             "partial": false
           },
           "domain": {
@@ -1076,15 +827,18 @@
             "partial": false
           },
           "agentic": {
-            "stars": 4.8,
+            "stars": 4.3,
             "partial": false
           },
           "orchestration": {
             "stars": 4.4,
-            "partial": false
+            "partial": true,
+            "missing_metrics": [
+              "ARC-AGI-2 (Epoch AI)"
+            ]
           },
           "research": {
-            "stars": 4.9,
+            "stars": 4.1,
             "partial": false
           },
           "domain": {
@@ -1099,22 +853,22 @@
       }
     },
     {
-      "id": "anthropic/claude-fable-5.1",
-      "provider": "Anthropic",
-      "name": "Claude Fable 5.1",
-      "released_at": "2026-09-01",
-      "context_length": 1000000,
+      "id": "openai/gpt-6.1-terra",
+      "provider": "OpenAI",
+      "name": "GPT-6.1 Terra",
+      "released_at": "2026-10-26",
+      "context_length": 1050000,
       "pricing": {
-        "input_per_m": 10.0,
-        "output_per_m": 50.0,
-        "cache_read_per_m": 0.25,
-        "blended_per_m": 20.0
+        "input_per_m": 1.0,
+        "output_per_m": 5.0,
+        "cache_read_per_m": 0.05,
+        "blended_per_m": 2.0
       },
       "speed": {
-        "tok_per_s": 84,
-        "ttft_s": 9.61
+        "tok_per_s": 61,
+        "ttft_s": 5.12
       },
-      "takeaway": "Agentic hits 5.0 at both medium and high, but $20 blended per M ties the roster's highest price. Coding is only 3.8 (medium) and throughput is 84 tok/s with a 9.61s TTFT.",
+      "takeaway": "At $2.00 blended, it is mid-priced, with medium research at 4.4 stars its strongest category. Medium coding at 3.3 and domain at 3.5 are weak, and TTFT is 5.12s.",
       "tier_sources": {
         "high": "high",
         "medium": "medium"
@@ -1123,102 +877,31 @@
       "tiers": {
         "medium": {
           "coding": {
-            "stars": 3.8,
+            "stars": 3.3,
             "partial": false
           },
           "agentic": {
-            "stars": 5.0,
-            "partial": false
-          },
-          "orchestration": {
-            "stars": 4.4,
-            "partial": false
-          },
-          "research": {
-            "stars": 4.7,
-            "partial": false
-          },
-          "domain": {
-            "stars": 4.1,
-            "partial": false
-          },
-          "multimodal": {
-            "stars": null,
-            "partial": false
-          }
-        },
-        "high": {
-          "coding": {
-            "stars": 3.9,
-            "partial": false
-          },
-          "agentic": {
-            "stars": 5.0,
-            "partial": false
-          },
-          "orchestration": {
-            "stars": 4.4,
-            "partial": false
-          },
-          "research": {
-            "stars": 4.7,
-            "partial": false
-          },
-          "domain": {
-            "stars": 4.0,
-            "partial": false
-          },
-          "multimodal": {
-            "stars": null,
-            "partial": false
-          }
-        }
-      }
-    },
-    {
-      "id": "anthropic/claude-opus-5",
-      "provider": "Anthropic",
-      "name": "Claude Opus 5",
-      "released_at": "2026-07-24",
-      "context_length": 1000000,
-      "pricing": {
-        "input_per_m": 5.0,
-        "output_per_m": 25.0,
-        "cache_read_per_m": 0.5,
-        "blended_per_m": 10.0
-      },
-      "speed": {
-        "tok_per_s": 74,
-        "ttft_s": 42.34
-      },
-      "takeaway": "Agentic scores 4.9 at medium and high for $10 blended per M. However, its 42.34s TTFT is the roster's slowest, coding is 3.9 (medium), and throughput is 74 tok/s.",
-      "tier_sources": {
-        "high": "base",
-        "medium": "base"
-      },
-      "single_tier": true,
-      "tiers": {
-        "medium": {
-          "coding": {
-            "stars": 3.9,
-            "partial": false
-          },
-          "agentic": {
-            "stars": 4.9,
-            "partial": false
-          },
-          "orchestration": {
-            "stars": 4.4,
-            "partial": false
-          },
-          "research": {
-            "stars": 4.6,
-            "partial": false
-          },
-          "domain": {
             "stars": 4.2,
             "partial": false
           },
+          "orchestration": {
+            "stars": 4.2,
+            "partial": true,
+            "missing_metrics": [
+              "ARC-AGI-2 (Epoch AI)"
+            ]
+          },
+          "research": {
+            "stars": 4.4,
+            "partial": false
+          },
+          "domain": {
+            "stars": 3.5,
+            "partial": true,
+            "missing_metrics": [
+              "Healthcare & Medical Index"
+            ]
+          },
           "multimodal": {
             "stars": null,
             "partial": false
@@ -1226,24 +909,30 @@
         },
         "high": {
           "coding": {
-            "stars": 3.6,
+            "stars": 3.4,
             "partial": false
           },
           "agentic": {
-            "stars": 4.9,
+            "stars": 4.2,
             "partial": false
           },
           "orchestration": {
-            "stars": 4.3,
-            "partial": false
+            "stars": 4.2,
+            "partial": true,
+            "missing_metrics": [
+              "ARC-AGI-2 (Epoch AI)"
+            ]
           },
           "research": {
-            "stars": 4.6,
+            "stars": 4.4,
             "partial": false
           },
           "domain": {
-            "stars": 3.9,
-            "partial": false
+            "stars": 3.4,
+            "partial": true,
+            "missing_metrics": [
+              "Healthcare & Medical Index"
+            ]
           },
           "multimodal": {
             "stars": null,
@@ -1268,7 +957,7 @@
         "tok_per_s": 100,
         "ttft_s": 2.53
       },
-      "takeaway": "Fast at 100 tok/s with a 2.53s TTFT for $2.15 blended per M. Orchestration is 4.3 (medium), but coding falls from 3.7 at medium to 2.9 at high.",
+      "takeaway": "Medium-effort coding (3.7) and domain (4.0) lead, but high-effort coding falls to 2.9 and research stays at 3.5. At $2.15 blended, 100 tok/s and 2.53s TTFT, it's a mid-priced, balanced trade-off.",
       "tier_sources": {
         "high": "high",
         "medium": "base"
@@ -1284,19 +973,20 @@
             "stars": null,
             "partial": true,
             "missing_metrics": [
+              "APEX-Agents (Epoch AI)",
               "\u03c4-bench (OpenRouter)"
             ]
           },
           "orchestration": {
             "stars": 4.3,
-            "partial": false
-          },
-          "research": {
-            "stars": null,
             "partial": true,
             "missing_metrics": [
-              "GPQA Diamond (OpenRouter)"
+              "ARC-AGI-2 (Epoch AI)"
             ]
+          },
+          "research": {
+            "stars": 3.5,
+            "partial": false
           },
           "domain": {
             "stars": 4.0,
@@ -1316,19 +1006,20 @@
             "stars": null,
             "partial": true,
             "missing_metrics": [
+              "APEX-Agents (Epoch AI)",
               "\u03c4-bench (OpenRouter)"
             ]
           },
           "orchestration": {
             "stars": 4.0,
-            "partial": false
-          },
-          "research": {
-            "stars": null,
             "partial": true,
             "missing_metrics": [
-              "GPQA Diamond (OpenRouter)"
+              "ARC-AGI-2 (Epoch AI)"
             ]
+          },
+          "research": {
+            "stars": 3.5,
+            "partial": false
           },
           "domain": {
             "stars": 3.2,
@@ -1360,7 +1051,7 @@
         "tok_per_s": 139,
         "ttft_s": 4.71
       },
-      "takeaway": "Agentic matches the roster-best 5.0 at both effort levels, and research is 4.8. Coding is weak at 2.8 medium and 3.3 high, and domain trails at 3.4. Blended $4.00/M, 139 tok/s.",
+      "takeaway": "Agentic is its standout at 4.7 at both effort levels, while coding is weakest at 2.8 medium and 3.3 high. Blended $4.00 and 139 tok/s are solid, but its 4.71s TTFT trails the 0.92s fastest.",
       "tier_sources": {
         "high": "high",
         "medium": "medium"
@@ -1373,15 +1064,15 @@
             "partial": false
           },
           "agentic": {
-            "stars": 5.0,
+            "stars": 4.7,
             "partial": false
           },
           "orchestration": {
-            "stars": 4.0,
+            "stars": 4.1,
             "partial": false
           },
           "research": {
-            "stars": 4.8,
+            "stars": 4.1,
             "partial": false
           },
           "domain": {
@@ -1399,7 +1090,7 @@
             "partial": false
           },
           "agentic": {
-            "stars": 5.0,
+            "stars": 4.7,
             "partial": false
           },
           "orchestration": {
@@ -1407,7 +1098,7 @@
             "partial": false
           },
           "research": {
-            "stars": 4.8,
+            "stars": 4.1,
             "partial": false
           },
           "domain": {
@@ -1437,7 +1128,7 @@
         "tok_per_s": 330,
         "ttft_s": 14.66
       },
-      "takeaway": "Fastest throughput in the roster at 330 tok/s, with $1.50 blended pricing, but TTFT is slow at 14.66s. Orchestration (4.2) and domain (3.8) are its best ratings, while coding trails at 3.3 medium and 3.1 high.",
+      "takeaway": "Fastest in the roster at 330 tok/s with $1.50 blended pricing, and domain at 3.8 medium is its best score. Trade-offs are coding (3.3 medium, 3.1 high) and a slow 14.66s TTFT.",
       "tier_sources": {
         "high": "base",
         "medium": "base"
@@ -1453,6 +1144,7 @@
             "stars": null,
             "partial": true,
             "missing_metrics": [
+              "APEX-Agents (Epoch AI)",
               "\u03c4-bench (OpenRouter)"
             ]
           },
@@ -1460,14 +1152,18 @@
             "stars": 4.2,
             "partial": true,
             "missing_metrics": [
-              "Epoch Capabilities Index"
+              "Epoch Capabilities Index",
+              "ARC-AGI-2 (Epoch AI)"
             ]
           },
           "research": {
             "stars": null,
             "partial": true,
             "missing_metrics": [
-              "GPQA Diamond (OpenRouter)"
+              "GPQA Diamond (Epoch AI)",
+              "SimpleQA Verified (Epoch AI)",
+              "CritPt (Epoch AI)",
+              "FrontierMath Tiers 1-3 (Epoch AI)"
             ]
           },
           "domain": {
@@ -1488,6 +1184,7 @@
             "stars": null,
             "partial": true,
             "missing_metrics": [
+              "APEX-Agents (Epoch AI)",
               "\u03c4-bench (OpenRouter)"
             ]
           },
@@ -1495,14 +1192,18 @@
             "stars": 4.1,
             "partial": true,
             "missing_metrics": [
-              "Epoch Capabilities Index"
+              "Epoch Capabilities Index",
+              "ARC-AGI-2 (Epoch AI)"
             ]
           },
           "research": {
             "stars": null,
             "partial": true,
             "missing_metrics": [
-              "GPQA Diamond (OpenRouter)"
+              "GPQA Diamond (Epoch AI)",
+              "SimpleQA Verified (Epoch AI)",
+              "CritPt (Epoch AI)",
+              "FrontierMath Tiers 1-3 (Epoch AI)"
             ]
           },
           "domain": {
@@ -1532,7 +1233,7 @@
         "tok_per_s": 86,
         "ttft_s": 1.9
       },
-      "takeaway": "Low cost at $0.40 blended with a 1.9s TTFT, and agentic is 4.8 at both effort levels. Coding is weak at 2.9 medium and 2.7 high, domain trails at 3.3, and throughput is 86 tok/s.",
+      "takeaway": "Agentic at 4.1 is its best category, while coding is weakest at 2.9 medium and 2.7 high. At $0.40 blended, it's the fourth-cheapest in the roster, and its 1.9s TTFT is second-lowest.",
       "tier_sources": {
         "high": "base",
         "medium": "base"
@@ -1545,15 +1246,18 @@
             "partial": false
           },
           "agentic": {
-            "stars": 4.8,
+            "stars": 4.1,
             "partial": false
           },
           "orchestration": {
-            "stars": 4.0,
-            "partial": false
+            "stars": 3.9,
+            "partial": true,
+            "missing_metrics": [
+              "ARC-AGI-2 (Epoch AI)"
+            ]
           },
           "research": {
-            "stars": 4.4,
+            "stars": 3.4,
             "partial": false
           },
           "domain": {
@@ -1571,15 +1275,18 @@
             "partial": false
           },
           "agentic": {
-            "stars": 4.8,
+            "stars": 4.1,
             "partial": false
           },
           "orchestration": {
             "stars": 3.8,
-            "partial": false
+            "partial": true,
+            "missing_metrics": [
+              "ARC-AGI-2 (Epoch AI)"
+            ]
           },
           "research": {
-            "stars": 4.4,
+            "stars": 3.4,
             "partial": false
           },
           "domain": {
@@ -1609,7 +1316,7 @@
         "tok_per_s": 112,
         "ttft_s": 13.9
       },
-      "takeaway": "Research hits the roster-best 5.0 at both effort levels, with agentic at 4.5. Coding (2.8) and domain (3.4 medium) lag, and TTFT is slow at 13.9s. Blended $1.50/M at 112 tok/s.",
+      "takeaway": "Agentic (4.2) is its top score, with orchestration at 4.1 and research at 4.0 medium; coding stays at 2.8 at both efforts. At $1.50 blended and 112 tok/s, its 13.9s TTFT is a notable drawback.",
       "tier_sources": {
         "high": "high",
         "medium": "medium"
@@ -1622,15 +1329,15 @@
             "partial": false
           },
           "agentic": {
-            "stars": 4.5,
+            "stars": 4.2,
             "partial": false
           },
           "orchestration": {
-            "stars": 3.9,
+            "stars": 4.1,
             "partial": false
           },
           "research": {
-            "stars": 5.0,
+            "stars": 4.0,
             "partial": false
           },
           "domain": {
@@ -1648,19 +1355,96 @@
             "partial": false
           },
           "agentic": {
-            "stars": 4.5,
+            "stars": 4.2,
             "partial": false
           },
           "orchestration": {
-            "stars": 3.8,
+            "stars": 4.0,
             "partial": false
           },
           "research": {
-            "stars": 5.0,
+            "stars": 4.0,
             "partial": false
           },
           "domain": {
             "stars": 3.2,
+            "partial": false
+          },
+          "multimodal": {
+            "stars": null,
+            "partial": false
+          }
+        }
+      }
+    },
+    {
+      "id": "anthropic/claude-haiku-5.5",
+      "provider": "Anthropic",
+      "name": "Claude Haiku 5.5",
+      "released_at": "2026-10-07",
+      "context_length": 1000000,
+      "pricing": {
+        "input_per_m": 0.1,
+        "output_per_m": 0.5,
+        "cache_read_per_m": 0.01,
+        "blended_per_m": 0.2
+      },
+      "speed": {
+        "tok_per_s": 218,
+        "ttft_s": 9.54
+      },
+      "takeaway": "Second-fastest throughput at 218 tok/s and agentic at 4.0 (medium). Coding tops out at 2.5 stars and TTFT is 9.54s. Blended $0.20/M is third-cheapest in the roster.",
+      "tier_sources": {
+        "high": "high",
+        "medium": "medium"
+      },
+      "single_tier": false,
+      "tiers": {
+        "medium": {
+          "coding": {
+            "stars": 2.5,
+            "partial": false
+          },
+          "agentic": {
+            "stars": 4.0,
+            "partial": false
+          },
+          "orchestration": {
+            "stars": 3.5,
+            "partial": false
+          },
+          "research": {
+            "stars": 3.4,
+            "partial": false
+          },
+          "domain": {
+            "stars": 2.8,
+            "partial": false
+          },
+          "multimodal": {
+            "stars": null,
+            "partial": false
+          }
+        },
+        "high": {
+          "coding": {
+            "stars": 2.6,
+            "partial": false
+          },
+          "agentic": {
+            "stars": 4.0,
+            "partial": false
+          },
+          "orchestration": {
+            "stars": 3.5,
+            "partial": false
+          },
+          "research": {
+            "stars": 3.4,
+            "partial": false
+          },
+          "domain": {
+            "stars": 2.8,
             "partial": false
           },
           "multimodal": {
@@ -1686,7 +1470,7 @@
         "tok_per_s": 193,
         "ttft_s": 0.92
       },
-      "takeaway": "Cheapest in the roster at $0.085 blended, with the lowest TTFT at 0.92s and 193 tok/s. Coding is the weakest in the roster at medium effort (1.9), while agentic is 4.6 and research 4.7.",
+      "takeaway": "Cheapest in the roster at $0.0845 blended per M, with the fastest time-to-first-token at 0.92s. Agentic scores 4.4 (medium), but coding at 1.9 and domain at 2.8 are the weak spots.",
       "tier_sources": {
         "high": "high",
         "medium": "base"
@@ -1699,15 +1483,15 @@
             "partial": false
           },
           "agentic": {
-            "stars": 4.6,
+            "stars": 4.4,
             "partial": false
           },
           "orchestration": {
-            "stars": 3.6,
+            "stars": 3.7,
             "partial": false
           },
           "research": {
-            "stars": 4.7,
+            "stars": 3.5,
             "partial": false
           },
           "domain": {
@@ -1728,15 +1512,15 @@
             "partial": false
           },
           "agentic": {
-            "stars": 4.6,
+            "stars": 4.4,
             "partial": false
           },
           "orchestration": {
-            "stars": 3.8,
+            "stars": 3.9,
             "partial": false
           },
           "research": {
-            "stars": 4.7,
+            "stars": 3.5,
             "partial": false
           },
           "domain": {
@@ -1769,7 +1553,7 @@
         "tok_per_s": 60,
         "ttft_s": 2.29
       },
-      "takeaway": "Second-cheapest blended price in the roster at $0.1155/M, with agentic at 4.8 stars (medium and high) against a 5.0 roster best. Coding is the weak spot at 2.6 medium and 2.4 high.",
+      "takeaway": "Second-cheapest blended price at $0.1155/M, with agentic at 4.0 and orchestration at 3.7 (medium). Trade-offs are 60 tok/s throughput, coding at 2.6, and a 2.29s TTFT.",
       "tier_sources": {
         "high": "base",
         "medium": "base"
@@ -1782,16 +1566,19 @@
             "partial": false
           },
           "agentic": {
-            "stars": 4.8,
+            "stars": 4.0,
             "partial": false
           },
           "orchestration": {
-            "stars": 3.8,
+            "stars": 3.7,
             "partial": false
           },
           "research": {
-            "stars": 4.3,
-            "partial": false
+            "stars": 3.4,
+            "partial": true,
+            "missing_metrics": [
+              "SimpleQA Verified (Epoch AI)"
+            ]
           },
           "domain": {
             "stars": 3.1,
@@ -1808,7 +1595,7 @@
             "partial": false
           },
           "agentic": {
-            "stars": 4.8,
+            "stars": 4.0,
             "partial": false
           },
           "orchestration": {
@@ -1816,8 +1603,11 @@
             "partial": false
           },
           "research": {
-            "stars": 4.3,
-            "partial": false
+            "stars": 3.4,
+            "partial": true,
+            "missing_metrics": [
+              "SimpleQA Verified (Epoch AI)"
+            ]
           },
           "domain": {
             "stars": 2.9,
@@ -1846,7 +1636,7 @@
         "tok_per_s": 94,
         "ttft_s": 2.18
       },
-      "takeaway": "Agentic scores 4.9 at both medium and high, near the 5.0 roster best, at about $1.04/M blended. Coding (2.3 medium, 2.1 high) and domain (2.4 medium, 2.1 high) are clear weaknesses.",
+      "takeaway": "Blended $1.04/M with medium scores of 3.9 agentic, 3.5 orchestration and 3.5 research. Coding (2.3) and domain (2.4) are weak for the price, and throughput is 94 tok/s.",
       "tier_sources": {
         "high": "high",
         "medium": "base"
@@ -1859,15 +1649,15 @@
             "partial": false
           },
           "agentic": {
-            "stars": 4.9,
+            "stars": 3.9,
             "partial": false
           },
           "orchestration": {
-            "stars": 3.6,
+            "stars": 3.5,
             "partial": false
           },
           "research": {
-            "stars": 4.6,
+            "stars": 3.5,
             "partial": false
           },
           "domain": {
@@ -1888,7 +1678,7 @@
             "partial": false
           },
           "agentic": {
-            "stars": 4.9,
+            "stars": 3.9,
             "partial": false
           },
           "orchestration": {
@@ -1896,7 +1686,7 @@
             "partial": false
           },
           "research": {
-            "stars": 4.6,
+            "stars": 3.5,
             "partial": false
           },
           "domain": {
@@ -1905,6 +1695,83 @@
             "missing_metrics": [
               "Healthcare & Medical Index"
             ]
+          },
+          "multimodal": {
+            "stars": null,
+            "partial": false
+          }
+        }
+      }
+    },
+    {
+      "id": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "name": "GPT-6 Luna",
+      "released_at": "2026-09-22",
+      "context_length": 1050000,
+      "pricing": {
+        "input_per_m": 0.1,
+        "output_per_m": 0.5,
+        "cache_read_per_m": 0.01,
+        "blended_per_m": 0.2
+      },
+      "speed": {
+        "tok_per_s": 134,
+        "ttft_s": 4.19
+      },
+      "takeaway": "Blended $0.20/M at 134 tok/s, with research (3.7) as its best medium score. Coding (1.9), domain (2.2) and a 4.19s TTFT are the main trade-offs.",
+      "tier_sources": {
+        "high": "high",
+        "medium": "medium"
+      },
+      "single_tier": false,
+      "tiers": {
+        "medium": {
+          "coding": {
+            "stars": 1.9,
+            "partial": false
+          },
+          "agentic": {
+            "stars": 3.5,
+            "partial": false
+          },
+          "orchestration": {
+            "stars": 3.3,
+            "partial": false
+          },
+          "research": {
+            "stars": 3.7,
+            "partial": false
+          },
+          "domain": {
+            "stars": 2.2,
+            "partial": false
+          },
+          "multimodal": {
+            "stars": null,
+            "partial": false
+          }
+        },
+        "high": {
+          "coding": {
+            "stars": 1.9,
+            "partial": false
+          },
+          "agentic": {
+            "stars": 3.5,
+            "partial": false
+          },
+          "orchestration": {
+            "stars": 3.4,
+            "partial": false
+          },
+          "research": {
+            "stars": 3.7,
+            "partial": false
+          },
+          "domain": {
+            "stars": 2.3,
+            "partial": false
           },
           "multimodal": {
             "stars": null,
@@ -1929,7 +1796,7 @@
         "tok_per_s": 67,
         "ttft_s": 2
       },
-      "takeaway": "Agentic and research both score 4.4 at medium and high, below the 5.0 roster best for agentic. Domain is weak at 2.6 medium and 2.4 high, and coding has no score. Blended $1.07/M, 67 tok/s, 2s TTFT.",
+      "takeaway": "Agentic is its best category at 3.6 stars, but domain drops to 2.6 (medium) and 2.4 (high), and coding has no score. At $1.07 blended per M it costs more than GLM 5.3 Flash, with 67 tok/s and 2s TTFT.",
       "tier_sources": {
         "high": "base",
         "medium": "base"
@@ -1945,19 +1812,22 @@
             ]
           },
           "agentic": {
-            "stars": 4.4,
+            "stars": 3.6,
             "partial": false
           },
           "orchestration": {
-            "stars": 3.8,
+            "stars": 3.1,
             "partial": true,
             "missing_metrics": [
               "Intelligence Index"
             ]
           },
           "research": {
-            "stars": 4.4,
-            "partial": false
+            "stars": 3.2,
+            "partial": true,
+            "missing_metrics": [
+              "CritPt (Epoch AI)"
+            ]
           },
           "domain": {
             "stars": 2.6,
@@ -1977,19 +1847,22 @@
             ]
           },
           "agentic": {
-            "stars": 4.4,
+            "stars": 3.6,
             "partial": false
           },
           "orchestration": {
-            "stars": 3.7,
+            "stars": 3.1,
             "partial": true,
             "missing_metrics": [
               "Intelligence Index"
             ]
           },
           "research": {
-            "stars": 4.4,
-            "partial": false
+            "stars": 3.2,
+            "partial": true,
+            "missing_metrics": [
+              "CritPt (Epoch AI)"
+            ]
           },
           "domain": {
             "stars": 2.4,
