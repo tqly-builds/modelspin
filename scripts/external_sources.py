@@ -19,10 +19,16 @@ def _snake(text):
     return re.sub(r"[^a-z0-9]+", "_", text.lower()).strip("_")
 
 
+# Run-config noise in leaderboard names: "-high-effort", "-thinking-auto",
+# "-64k" thinking budgets, and a trailing MMDD snapshot like "-1017".
+_NOISE_RE = re.compile(r"(?:^|[-_\s])(?:effort|auto|\d+k)(?=$|[-_\s])|[-_]\d{4}$")
+
+
 def _model_key(raw_name):
-    """Normalize a model name to base_key, stripping provider prefix and YYYY-MM-DD dates."""
-    name = raw_name.split("/", 1)[-1]
+    """Normalize a model name to base_key, stripping provider prefix, dates and run-config noise."""
+    name = raw_name.split("/", 1)[-1].split(":", 1)[0].lower()
     name = _ISO_DATE_RE.sub("", name)
+    name = _NOISE_RE.sub("", name)
     return base_key(name)
 
 

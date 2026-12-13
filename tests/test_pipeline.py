@@ -139,6 +139,29 @@ class ExternalSourceTests(unittest.TestCase):
         self.assertEqual(scores["anthropic/claude-z"]["high"]["domain"]["stars"], 2.5)
 
 
+class CoverageAndNamingTests(unittest.TestCase):
+    def test_sparse_metric_is_dropped_not_boosting_few_models(self):
+        cats = {"c": {"label": "C", "answers": "", "metrics": [
+            {"label": "Common", "source": "aa_eval", "aliases": ["x"]},
+            {"label": "Rare", "source": "aa_eval", "aliases": ["y"]},
+        ]}}
+        recs = [{"id": f"m{i}", "aa": {"medium": {"evaluations": {"x": 50 + i, **({"y": 90} if i == 0 else {})}},
+                                       "high": {}}} for i in range(4)]
+        scores, cov = score_roster(recs, cats, min_coverage=0.5)
+        self.assertEqual(cov["c"]["used"], ["Common"])
+        self.assertEqual(cov["c"]["sparse"], {"Rare": 1})
+        self.assertFalse(scores["m1"]["medium"]["c"]["partial"])  # no badge for a dropped metric
+        self.assertEqual(scores["m3"]["medium"]["c"]["stars"], 5.0)
+
+    def test_external_names_ignore_run_config_noise(self):
+        from external_sources import _model_key
+        self.assertEqual(_model_key("deepseek-ai/DeepSeek-V4.1-Flash"), _model_key("deepseek/deepseek-v4.1-flash-1017"))
+        self.assertEqual(_model_key("claude-opus-4-5-20251101-thinking-64k-high-effort"),
+                         _model_key("anthropic/claude-opus-4.5"))
+        self.assertEqual(_model_key("amazon/nova-pro-v1:0"), _model_key("amazon/nova-pro-v1"))
+        self.assertNotEqual(_model_key("openai/gpt-6-sol"), _model_key("openai/gpt-6.2-sol"))
+
+
 class ScoreTests(unittest.TestCase):
     def test_lookup_exact_prefix_and_transform(self):
         d = {"terminalbench_4_1": 50, "hle": 10, "hallucination_rate": 0.25}
@@ -169,7 +192,7 @@ class ScoreTests(unittest.TestCase):
         self.assertEqual(scores["a"]["medium"]["c"], {"stars": 5.0, "partial": False})
         self.assertEqual(scores["b"]["medium"]["c"], {"stars": 2.5, "partial": True, "missing_metrics": ["Y"]})
         self.assertEqual(scores["a"]["high"]["c"], {"stars": None, "partial": False})
-        self.assertEqual(cov["c"], {"used": ["X", "Y"], "missing": ["Z"]})
+        self.assertEqual(cov["c"], {"used": ["X", "Y"], "missing": ["Z"], "sparse": {}})
 
 
 class AliasSuggestionTests(unittest.TestCase):
