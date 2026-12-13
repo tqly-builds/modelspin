@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-13T10:40:31Z",
+  "updated_at": "2026-12-13T10:42:33Z",
   "categories": {
     "coding": {
       "label": "Coding",
       "answers": "Can it write, debug, and ship real repo changes?",
       "metrics": [
-        "Terminal-Bench 4.1",
-        "FrontierCode-AA 2.0",
         "Engineering Index"
       ],
       "metrics_unavailable": [
+        "Terminal-Bench 4.1",
+        "FrontierCode-AA 2.0",
         "Coding Index"
       ]
     },
@@ -17,10 +17,10 @@
       "label": "Agentic Execution",
       "answers": "Can it run tools reliably without breaking JSON or looping?",
       "metrics": [
-        "AutomationBench-AA",
         "Uptime"
       ],
       "metrics_unavailable": [
+        "AutomationBench-AA",
         "Agentic Index"
       ]
     },
@@ -29,31 +29,31 @@
       "answers": "Can it plan multi-step work, hold long state, and route fast?",
       "metrics": [
         "Intelligence Index",
-        "Strategy & Ops Index",
-        "Context Length",
-        "TTFT"
+        "Context Length"
       ],
-      "metrics_unavailable": []
+      "metrics_unavailable": [
+        "Strategy & Ops Index",
+        "TTFT"
+      ]
     },
     "research": {
       "label": "Research & Truth",
       "answers": "Can I trust its answers on hard, niche questions?",
-      "metrics": [
+      "metrics": [],
+      "metrics_unavailable": [
         "HLE-Diamond",
         "Omniscience Accuracy",
         "Non-Hallucination Rate",
         "GDP.pdf"
-      ],
-      "metrics_unavailable": []
+      ]
     },
     "multimodal": {
       "label": "Frontend / Multimodal",
       "answers": "Can it read screenshots, PDFs, and build UI?",
-      "metrics": [
-        "MMMU-Pro",
-        "SWE-bench Multimodal"
-      ],
+      "metrics": [],
       "metrics_unavailable": [
+        "MMMU-Pro",
+        "SWE-bench Multimodal",
         "Design Arena Elo"
       ]
     }
@@ -63,8 +63,8 @@
       "id": "openai/gpt-6.3-astra",
       "provider": "OpenAI",
       "name": "GPT-6.3 Astra",
-      "released_at": "2025-11-24",
-      "context_length": 1100000,
+      "released_at": "2026-12-11",
+      "context_length": 1050000,
       "pricing": {
         "input_per_m": 8.0,
         "output_per_m": 40.0,
@@ -72,8 +72,8 @@
         "blended_per_m": 16.0
       },
       "speed": {
-        "tok_per_s": 31.6,
-        "ttft_s": 0.41
+        "tok_per_s": null,
+        "ttft_s": null
       },
       "takeaway": "",
       "tier_sources": {
@@ -84,11 +84,11 @@
       "tiers": {
         "medium": {
           "coding": {
-            "stars": 4.9,
+            "stars": 4.6,
             "partial": false
           },
           "agentic": {
-            "stars": 4.6,
+            "stars": 5.0,
             "partial": false
           },
           "orchestration": {
@@ -96,131 +96,53 @@
             "partial": false
           },
           "research": {
-            "stars": 4.9,
+            "stars": null,
             "partial": false
           },
           "multimodal": {
-            "stars": 4.7,
+            "stars": null,
             "partial": false
           }
         },
         "high": {
           "coding": {
-            "stars": 5.0,
-            "partial": false
-          },
-          "agentic": {
             "stars": 4.6,
             "partial": false
           },
-          "orchestration": {
-            "stars": 3.8,
-            "partial": true,
-            "missing_metrics": [
-              "Intelligence Index"
-            ]
-          },
-          "research": {
+          "agentic": {
             "stars": 5.0,
             "partial": false
           },
-          "multimodal": {
+          "orchestration": {
             "stars": 5.0,
+            "partial": false
+          },
+          "research": {
+            "stars": null,
+            "partial": false
+          },
+          "multimodal": {
+            "stars": null,
             "partial": false
           }
         }
       }
     },
     {
-      "id": "google/gemini-4-pro",
-      "provider": "Google",
-      "name": "Gemini 4 Pro",
-      "released_at": "2025-11-18",
-      "context_length": 2000000,
+      "id": "z-ai/glm-5.4",
+      "provider": "Z.ai",
+      "name": "GLM 5.4",
+      "released_at": "2026-12-02",
+      "context_length": 1048576,
       "pricing": {
-        "input_per_m": 2.5,
-        "output_per_m": 15.0,
-        "cache_read_per_m": 0.25,
-        "blended_per_m": 5.625
+        "input_per_m": 1.4,
+        "output_per_m": 4.4,
+        "cache_read_per_m": 0.26,
+        "blended_per_m": 2.15
       },
       "speed": {
-        "tok_per_s": 47.9,
-        "ttft_s": 0.98
-      },
-      "takeaway": "",
-      "tier_sources": {
-        "high": "high",
-        "medium": "medium"
-      },
-      "single_tier": false,
-      "tiers": {
-        "medium": {
-          "coding": {
-            "stars": 4.7,
-            "partial": false
-          },
-          "agentic": {
-            "stars": 4.7,
-            "partial": false
-          },
-          "orchestration": {
-            "stars": 5.0,
-            "partial": false
-          },
-          "research": {
-            "stars": 5.0,
-            "partial": false
-          },
-          "multimodal": {
-            "stars": 4.6,
-            "partial": true,
-            "missing_metrics": [
-              "MMMU-Pro"
-            ]
-          }
-        },
-        "high": {
-          "coding": {
-            "stars": 4.7,
-            "partial": true,
-            "missing_metrics": [
-              "Engineering Index"
-            ]
-          },
-          "agentic": {
-            "stars": 4.6,
-            "partial": false
-          },
-          "orchestration": {
-            "stars": 5.0,
-            "partial": false
-          },
-          "research": {
-            "stars": 4.8,
-            "partial": false
-          },
-          "multimodal": {
-            "stars": 4.7,
-            "partial": false
-          }
-        }
-      }
-    },
-    {
-      "id": "anthropic/claude-opus-5.5",
-      "provider": "Anthropic",
-      "name": "Claude Opus 5.5",
-      "released_at": "2025-11-13",
-      "context_length": 1000000,
-      "pricing": {
-        "input_per_m": 5.0,
-        "output_per_m": 25.0,
-        "cache_read_per_m": 0.5,
-        "blended_per_m": 10.0
-      },
-      "speed": {
-        "tok_per_s": 30.4,
-        "ttft_s": 1.04
+        "tok_per_s": null,
+        "ttft_s": null
       },
       "takeaway": "",
       "tier_sources": {
@@ -231,6 +153,426 @@
       "tiers": {
         "medium": {
           "coding": {
+            "stars": 3.7,
+            "partial": false
+          },
+          "agentic": {
+            "stars": 5.0,
+            "partial": false
+          },
+          "orchestration": {
+            "stars": 4.3,
+            "partial": false
+          },
+          "research": {
+            "stars": null,
+            "partial": false
+          },
+          "multimodal": {
+            "stars": null,
+            "partial": false
+          }
+        },
+        "high": {
+          "coding": {
+            "stars": null,
+            "partial": true,
+            "missing_metrics": [
+              "Engineering Index"
+            ]
+          },
+          "agentic": {
+            "stars": 5.0,
+            "partial": false
+          },
+          "orchestration": {
+            "stars": 5.0,
+            "partial": true,
+            "missing_metrics": [
+              "Intelligence Index"
+            ]
+          },
+          "research": {
+            "stars": null,
+            "partial": false
+          },
+          "multimodal": {
+            "stars": null,
+            "partial": false
+          }
+        }
+      }
+    },
+    {
+      "id": "google/gemini-4-neon",
+      "provider": "Google",
+      "name": "Gemini 4 Neon",
+      "released_at": "2026-11-18",
+      "context_length": 1048576,
+      "pricing": {
+        "input_per_m": 3.0,
+        "output_per_m": 15.0,
+        "cache_read_per_m": 0.15,
+        "blended_per_m": 6.0
+      },
+      "speed": {
+        "tok_per_s": null,
+        "ttft_s": null
+      },
+      "takeaway": "",
+      "tier_sources": {
+        "high": "high",
+        "medium": "medium"
+      },
+      "single_tier": false,
+      "tiers": {
+        "medium": {
+          "coding": {
+            "stars": 4.7,
+            "partial": false
+          },
+          "agentic": {
+            "stars": 5.0,
+            "partial": false
+          },
+          "orchestration": {
+            "stars": 4.9,
+            "partial": false
+          },
+          "research": {
+            "stars": null,
+            "partial": false
+          },
+          "multimodal": {
+            "stars": null,
+            "partial": false
+          }
+        },
+        "high": {
+          "coding": {
+            "stars": 4.8,
+            "partial": false
+          },
+          "agentic": {
+            "stars": 5.0,
+            "partial": false
+          },
+          "orchestration": {
+            "stars": 5.0,
+            "partial": false
+          },
+          "research": {
+            "stars": null,
+            "partial": false
+          },
+          "multimodal": {
+            "stars": null,
+            "partial": false
+          }
+        }
+      }
+    },
+    {
+      "id": "openai/gpt-6.2-astra",
+      "provider": "OpenAI",
+      "name": "GPT-6.2 Astra",
+      "released_at": "2026-11-17",
+      "context_length": 1050000,
+      "pricing": {
+        "input_per_m": 8.0,
+        "output_per_m": 40.0,
+        "cache_read_per_m": 0.4,
+        "blended_per_m": 16.0
+      },
+      "speed": {
+        "tok_per_s": null,
+        "ttft_s": null
+      },
+      "takeaway": "",
+      "tier_sources": {
+        "high": "high",
+        "medium": "medium"
+      },
+      "single_tier": false,
+      "tiers": {
+        "medium": {
+          "coding": {
+            "stars": 4.6,
+            "partial": false
+          },
+          "agentic": {
+            "stars": 5.0,
+            "partial": false
+          },
+          "orchestration": {
+            "stars": 5.0,
+            "partial": false
+          },
+          "research": {
+            "stars": null,
+            "partial": false
+          },
+          "multimodal": {
+            "stars": null,
+            "partial": false
+          }
+        },
+        "high": {
+          "coding": {
+            "stars": 4.6,
+            "partial": false
+          },
+          "agentic": {
+            "stars": 5.0,
+            "partial": false
+          },
+          "orchestration": {
+            "stars": 4.9,
+            "partial": false
+          },
+          "research": {
+            "stars": null,
+            "partial": false
+          },
+          "multimodal": {
+            "stars": null,
+            "partial": false
+          }
+        }
+      }
+    },
+    {
+      "id": "openai/gpt-6.2-sol",
+      "provider": "OpenAI",
+      "name": "GPT-6.2 Sol",
+      "released_at": "2026-11-17",
+      "context_length": 1050000,
+      "pricing": {
+        "input_per_m": 2.0,
+        "output_per_m": 10.0,
+        "cache_read_per_m": 0.1,
+        "blended_per_m": 4.0
+      },
+      "speed": {
+        "tok_per_s": null,
+        "ttft_s": null
+      },
+      "takeaway": "",
+      "tier_sources": {
+        "high": "high",
+        "medium": "medium"
+      },
+      "single_tier": false,
+      "tiers": {
+        "medium": {
+          "coding": {
+            "stars": 4.3,
+            "partial": false
+          },
+          "agentic": {
+            "stars": 5.0,
+            "partial": false
+          },
+          "orchestration": {
+            "stars": 4.7,
+            "partial": false
+          },
+          "research": {
+            "stars": null,
+            "partial": false
+          },
+          "multimodal": {
+            "stars": null,
+            "partial": false
+          }
+        },
+        "high": {
+          "coding": {
+            "stars": 4.2,
+            "partial": false
+          },
+          "agentic": {
+            "stars": 5.0,
+            "partial": false
+          },
+          "orchestration": {
+            "stars": 4.7,
+            "partial": false
+          },
+          "research": {
+            "stars": null,
+            "partial": false
+          },
+          "multimodal": {
+            "stars": null,
+            "partial": false
+          }
+        }
+      }
+    },
+    {
+      "id": "google/gemini-4-hydrogen",
+      "provider": "Google",
+      "name": "Gemini 4 Hydrogen",
+      "released_at": "2026-11-12",
+      "context_length": 1048576,
+      "pricing": {
+        "input_per_m": 1.5,
+        "output_per_m": 7.5,
+        "cache_read_per_m": 0.075,
+        "blended_per_m": 3.0
+      },
+      "speed": {
+        "tok_per_s": null,
+        "ttft_s": null
+      },
+      "takeaway": "",
+      "tier_sources": {
+        "high": "high",
+        "medium": "medium"
+      },
+      "single_tier": false,
+      "tiers": {
+        "medium": {
+          "coding": {
+            "stars": 3.8,
+            "partial": false
+          },
+          "agentic": {
+            "stars": 5.0,
+            "partial": false
+          },
+          "orchestration": {
+            "stars": 4.3,
+            "partial": false
+          },
+          "research": {
+            "stars": null,
+            "partial": false
+          },
+          "multimodal": {
+            "stars": null,
+            "partial": false
+          }
+        },
+        "high": {
+          "coding": {
+            "stars": 4.3,
+            "partial": false
+          },
+          "agentic": {
+            "stars": 5.0,
+            "partial": false
+          },
+          "orchestration": {
+            "stars": 4.7,
+            "partial": false
+          },
+          "research": {
+            "stars": null,
+            "partial": false
+          },
+          "multimodal": {
+            "stars": null,
+            "partial": false
+          }
+        }
+      }
+    },
+    {
+      "id": "google/gemini-4-carbon",
+      "provider": "Google",
+      "name": "Gemini 4 Carbon",
+      "released_at": "2026-11-10",
+      "context_length": 1048576,
+      "pricing": {
+        "input_per_m": 4.0,
+        "output_per_m": 20.0,
+        "cache_read_per_m": 0.2,
+        "blended_per_m": 8.0
+      },
+      "speed": {
+        "tok_per_s": null,
+        "ttft_s": null
+      },
+      "takeaway": "",
+      "tier_sources": {
+        "high": "high",
+        "medium": "medium"
+      },
+      "single_tier": false,
+      "tiers": {
+        "medium": {
+          "coding": {
+            "stars": 4.9,
+            "partial": false
+          },
+          "agentic": {
+            "stars": 5.0,
+            "partial": false
+          },
+          "orchestration": {
+            "stars": 5.0,
+            "partial": false
+          },
+          "research": {
+            "stars": null,
+            "partial": false
+          },
+          "multimodal": {
+            "stars": null,
+            "partial": false
+          }
+        },
+        "high": {
+          "coding": {
+            "stars": 4.6,
+            "partial": false
+          },
+          "agentic": {
+            "stars": 5.0,
+            "partial": false
+          },
+          "orchestration": {
+            "stars": 4.9,
+            "partial": false
+          },
+          "research": {
+            "stars": null,
+            "partial": false
+          },
+          "multimodal": {
+            "stars": null,
+            "partial": false
+          }
+        }
+      }
+    },
+    {
+      "id": "anthropic/claude-fable-5.2",
+      "provider": "Anthropic",
+      "name": "Claude Fable 5.2",
+      "released_at": "2026-11-09",
+      "context_length": 1000000,
+      "pricing": {
+        "input_per_m": 8.0,
+        "output_per_m": 40.0,
+        "cache_read_per_m": 0.2,
+        "blended_per_m": 16.0
+      },
+      "speed": {
+        "tok_per_s": null,
+        "ttft_s": null
+      },
+      "takeaway": "",
+      "tier_sources": {
+        "high": "high",
+        "medium": "medium"
+      },
+      "single_tier": false,
+      "tiers": {
+        "medium": {
+          "coding": {
             "stars": 5.0,
             "partial": false
           },
@@ -239,21 +581,68 @@
             "partial": false
           },
           "orchestration": {
-            "stars": 4.1,
+            "stars": 4.8,
             "partial": false
           },
           "research": {
-            "stars": 4.9,
+            "stars": null,
             "partial": false
           },
           "multimodal": {
-            "stars": 5.0,
+            "stars": null,
             "partial": false
           }
         },
         "high": {
           "coding": {
+            "stars": 5.0,
+            "partial": false
+          },
+          "agentic": {
+            "stars": 5.0,
+            "partial": false
+          },
+          "orchestration": {
             "stars": 4.9,
+            "partial": false
+          },
+          "research": {
+            "stars": null,
+            "partial": false
+          },
+          "multimodal": {
+            "stars": null,
+            "partial": false
+          }
+        }
+      }
+    },
+    {
+      "id": "moonshotai/kimi-k3.1-pro",
+      "provider": "Moonshot AI",
+      "name": "Kimi K3.1 Pro",
+      "released_at": "2026-10-23",
+      "context_length": 1048576,
+      "pricing": {
+        "input_per_m": 0.253,
+        "output_per_m": 8.1,
+        "cache_read_per_m": 0.18,
+        "blended_per_m": 2.2147
+      },
+      "speed": {
+        "tok_per_s": null,
+        "ttft_s": null
+      },
+      "takeaway": "",
+      "tier_sources": {
+        "high": "base",
+        "medium": "base"
+      },
+      "single_tier": true,
+      "tiers": {
+        "medium": {
+          "coding": {
+            "stars": 3.9,
             "partial": false
           },
           "agentic": {
@@ -265,31 +654,53 @@
             "partial": false
           },
           "research": {
-            "stars": 4.9,
+            "stars": null,
             "partial": false
           },
           "multimodal": {
-            "stars": 4.6,
+            "stars": null,
+            "partial": false
+          }
+        },
+        "high": {
+          "coding": {
+            "stars": 3.6,
+            "partial": false
+          },
+          "agentic": {
+            "stars": 5.0,
+            "partial": false
+          },
+          "orchestration": {
+            "stars": 4.4,
+            "partial": false
+          },
+          "research": {
+            "stars": null,
+            "partial": false
+          },
+          "multimodal": {
+            "stars": null,
             "partial": false
           }
         }
       }
     },
     {
-      "id": "anthropic/claude-sonnet-5.5",
-      "provider": "Anthropic",
-      "name": "Claude Sonnet 5.5",
-      "released_at": "2025-11-01",
-      "context_length": 1000000,
+      "id": "deepseek/deepseek-v4.1-flash-1017",
+      "provider": "DeepSeek",
+      "name": "DeepSeek V4.1 Flash 1017",
+      "released_at": "2026-10-17",
+      "context_length": 1048576,
       "pricing": {
-        "input_per_m": 3.0,
-        "output_per_m": 15.0,
-        "cache_read_per_m": 0.3,
-        "blended_per_m": 6.0
+        "input_per_m": 0.026,
+        "output_per_m": 0.26,
+        "cache_read_per_m": 0.0013,
+        "blended_per_m": 0.0845
       },
       "speed": {
-        "tok_per_s": 101.1,
-        "ttft_s": 0.76
+        "tok_per_s": null,
+        "ttft_s": null
       },
       "takeaway": "",
       "tier_sources": {
@@ -300,48 +711,45 @@
       "tiers": {
         "medium": {
           "coding": {
-            "stars": 4.6,
+            "stars": 1.9,
             "partial": false
           },
           "agentic": {
-            "stars": 4.6,
+            "stars": 5.0,
             "partial": false
           },
           "orchestration": {
-            "stars": 3.6,
-            "partial": true,
-            "missing_metrics": [
-              "Intelligence Index"
-            ]
+            "stars": 3.3,
+            "partial": false
           },
           "research": {
-            "stars": 4.8,
+            "stars": null,
             "partial": false
           },
           "multimodal": {
-            "stars": 4.6,
+            "stars": null,
             "partial": false
           }
         },
         "high": {
           "coding": {
-            "stars": 4.7,
+            "stars": 2.4,
             "partial": false
           },
           "agentic": {
-            "stars": 4.8,
+            "stars": 5.0,
             "partial": false
           },
           "orchestration": {
-            "stars": 4.3,
+            "stars": 3.7,
             "partial": false
           },
           "research": {
-            "stars": 4.8,
+            "stars": null,
             "partial": false
           },
           "multimodal": {
-            "stars": 4.1,
+            "stars": null,
             "partial": false
           }
         }
@@ -351,72 +759,354 @@
       "id": "anthropic/claude-haiku-5.5",
       "provider": "Anthropic",
       "name": "Claude Haiku 5.5",
-      "released_at": "2025-10-20",
-      "context_length": 200000,
+      "released_at": "2026-10-07",
+      "context_length": 1000000,
       "pricing": {
-        "input_per_m": 1.0,
-        "output_per_m": 5.0,
-        "cache_read_per_m": 0.1,
-        "blended_per_m": 2.0
+        "input_per_m": 0.1,
+        "output_per_m": 0.5,
+        "cache_read_per_m": 0.01,
+        "blended_per_m": 0.2
       },
       "speed": {
-        "tok_per_s": 96.9,
-        "ttft_s": 0.7
+        "tok_per_s": null,
+        "ttft_s": null
       },
       "takeaway": "",
       "tier_sources": {
         "high": "high",
-        "medium": "base"
+        "medium": "medium"
       },
       "single_tier": false,
       "tiers": {
         "medium": {
           "coding": {
-            "stars": 4.1,
+            "stars": 2.5,
             "partial": false
           },
           "agentic": {
-            "stars": 4.6,
+            "stars": 5.0,
             "partial": false
           },
           "orchestration": {
-            "stars": 3.4,
+            "stars": 3.5,
             "partial": false
           },
           "research": {
-            "stars": 4.2,
+            "stars": null,
             "partial": false
           },
           "multimodal": {
-            "stars": 4.5,
-            "partial": true,
-            "missing_metrics": [
-              "SWE-bench Multimodal"
-            ]
+            "stars": null,
+            "partial": false
           }
         },
         "high": {
           "coding": {
-            "stars": 4.0,
-            "partial": true,
-            "missing_metrics": [
-              "Terminal-Bench 4.1"
-            ]
+            "stars": 2.6,
+            "partial": false
           },
           "agentic": {
-            "stars": 4.6,
+            "stars": 5.0,
             "partial": false
           },
           "orchestration": {
-            "stars": 2.9,
+            "stars": 3.6,
             "partial": false
           },
           "research": {
-            "stars": 3.9,
+            "stars": null,
             "partial": false
           },
           "multimodal": {
-            "stars": 4.2,
+            "stars": null,
+            "partial": false
+          }
+        }
+      }
+    },
+    {
+      "id": "anthropic/claude-sonnet-5.5",
+      "provider": "Anthropic",
+      "name": "Claude Sonnet 5.5",
+      "released_at": "2026-09-28",
+      "context_length": 1000000,
+      "pricing": {
+        "input_per_m": 2.0,
+        "output_per_m": 10.0,
+        "cache_read_per_m": 0.1,
+        "blended_per_m": 4.0
+      },
+      "speed": {
+        "tok_per_s": null,
+        "ttft_s": null
+      },
+      "takeaway": "",
+      "tier_sources": {
+        "high": "high",
+        "medium": "medium"
+      },
+      "single_tier": false,
+      "tiers": {
+        "medium": {
+          "coding": {
+            "stars": 2.8,
+            "partial": false
+          },
+          "agentic": {
+            "stars": 5.0,
+            "partial": false
+          },
+          "orchestration": {
+            "stars": 3.7,
+            "partial": false
+          },
+          "research": {
+            "stars": null,
+            "partial": false
+          },
+          "multimodal": {
+            "stars": null,
+            "partial": false
+          }
+        },
+        "high": {
+          "coding": {
+            "stars": 3.3,
+            "partial": false
+          },
+          "agentic": {
+            "stars": 5.0,
+            "partial": false
+          },
+          "orchestration": {
+            "stars": 4.0,
+            "partial": false
+          },
+          "research": {
+            "stars": null,
+            "partial": false
+          },
+          "multimodal": {
+            "stars": null,
+            "partial": false
+          }
+        }
+      }
+    },
+    {
+      "id": "deepseek/deepseek-v4.1-flash",
+      "provider": "DeepSeek",
+      "name": "DeepSeek V4.1 Flash",
+      "released_at": "2026-09-10",
+      "context_length": 1048576,
+      "pricing": {
+        "input_per_m": 0.0498,
+        "output_per_m": 0.1992,
+        "cache_read_per_m": 0.001,
+        "blended_per_m": 0.0871
+      },
+      "speed": {
+        "tok_per_s": null,
+        "ttft_s": null
+      },
+      "takeaway": "",
+      "tier_sources": {
+        "high": "base",
+        "medium": "base"
+      },
+      "single_tier": true,
+      "tiers": {
+        "medium": {
+          "coding": {
+            "stars": null,
+            "partial": true,
+            "missing_metrics": [
+              "Engineering Index"
+            ]
+          },
+          "agentic": {
+            "stars": 5.0,
+            "partial": false
+          },
+          "orchestration": {
+            "stars": 5.0,
+            "partial": true,
+            "missing_metrics": [
+              "Intelligence Index"
+            ]
+          },
+          "research": {
+            "stars": null,
+            "partial": false
+          },
+          "multimodal": {
+            "stars": null,
+            "partial": false
+          }
+        },
+        "high": {
+          "coding": {
+            "stars": null,
+            "partial": true,
+            "missing_metrics": [
+              "Engineering Index"
+            ]
+          },
+          "agentic": {
+            "stars": 5.0,
+            "partial": false
+          },
+          "orchestration": {
+            "stars": 5.0,
+            "partial": true,
+            "missing_metrics": [
+              "Intelligence Index"
+            ]
+          },
+          "research": {
+            "stars": null,
+            "partial": false
+          },
+          "multimodal": {
+            "stars": null,
+            "partial": false
+          }
+        }
+      }
+    },
+    {
+      "id": "z-ai/glm-5.3-flash",
+      "provider": "Z.ai",
+      "name": "GLM 5.3 Flash",
+      "released_at": "2026-08-26",
+      "context_length": 1048576,
+      "pricing": {
+        "input_per_m": 0.074,
+        "output_per_m": 0.24,
+        "cache_read_per_m": 0.02,
+        "blended_per_m": 0.1155
+      },
+      "speed": {
+        "tok_per_s": null,
+        "ttft_s": null
+      },
+      "takeaway": "",
+      "tier_sources": {
+        "high": "base",
+        "medium": "base"
+      },
+      "single_tier": true,
+      "tiers": {
+        "medium": {
+          "coding": {
+            "stars": 2.6,
+            "partial": false
+          },
+          "agentic": {
+            "stars": 5.0,
+            "partial": false
+          },
+          "orchestration": {
+            "stars": 3.7,
+            "partial": false
+          },
+          "research": {
+            "stars": null,
+            "partial": false
+          },
+          "multimodal": {
+            "stars": null,
+            "partial": false
+          }
+        },
+        "high": {
+          "coding": {
+            "stars": 2.4,
+            "partial": false
+          },
+          "agentic": {
+            "stars": 5.0,
+            "partial": false
+          },
+          "orchestration": {
+            "stars": 3.6,
+            "partial": false
+          },
+          "research": {
+            "stars": null,
+            "partial": false
+          },
+          "multimodal": {
+            "stars": null,
+            "partial": false
+          }
+        }
+      }
+    },
+    {
+      "id": "z-ai/glm-5.3",
+      "provider": "Z.ai",
+      "name": "GLM 5.3",
+      "released_at": "2026-08-18",
+      "context_length": 1048576,
+      "pricing": {
+        "input_per_m": 0.0697,
+        "output_per_m": 1.4,
+        "cache_read_per_m": 0.0689,
+        "blended_per_m": 0.4023
+      },
+      "speed": {
+        "tok_per_s": null,
+        "ttft_s": null
+      },
+      "takeaway": "",
+      "tier_sources": {
+        "high": "base",
+        "medium": "base"
+      },
+      "single_tier": true,
+      "tiers": {
+        "medium": {
+          "coding": {
+            "stars": 2.9,
+            "partial": false
+          },
+          "agentic": {
+            "stars": 5.0,
+            "partial": false
+          },
+          "orchestration": {
+            "stars": 3.9,
+            "partial": false
+          },
+          "research": {
+            "stars": null,
+            "partial": false
+          },
+          "multimodal": {
+            "stars": null,
+            "partial": false
+          }
+        },
+        "high": {
+          "coding": {
+            "stars": 2.7,
+            "partial": false
+          },
+          "agentic": {
+            "stars": 5.0,
+            "partial": false
+          },
+          "orchestration": {
+            "stars": 3.8,
+            "partial": false
+          },
+          "research": {
+            "stars": null,
+            "partial": false
+          },
+          "multimodal": {
+            "stars": null,
             "partial": false
           }
         }
@@ -426,468 +1116,98 @@
       "id": "moonshotai/kimi-k3",
       "provider": "Moonshot AI",
       "name": "Kimi K3",
-      "released_at": "2025-10-15",
-      "context_length": 256000,
+      "released_at": "2026-07-16",
+      "context_length": 1048576,
       "pricing": {
-        "input_per_m": 0.6,
-        "output_per_m": 2.5,
+        "input_per_m": 1.5,
+        "output_per_m": 7.5,
         "cache_read_per_m": 0.15,
-        "blended_per_m": 1.075
+        "blended_per_m": 3.0
       },
       "speed": {
-        "tok_per_s": 89.4,
-        "ttft_s": 1.1
+        "tok_per_s": null,
+        "ttft_s": null
       },
       "takeaway": "",
       "tier_sources": {
-        "high": "high",
+        "high": "base",
         "medium": "base"
       },
-      "single_tier": false,
+      "single_tier": true,
       "tiers": {
         "medium": {
           "coding": {
-            "stars": 4.5,
-            "partial": false
-          },
-          "agentic": {
-            "stars": 4.4,
-            "partial": false
-          },
-          "orchestration": {
-            "stars": 3.2,
-            "partial": false
-          },
-          "research": {
-            "stars": 4.6,
-            "partial": false
-          },
-          "multimodal": {
-            "stars": 4.1,
-            "partial": false
-          }
-        },
-        "high": {
-          "coding": {
-            "stars": 4.3,
-            "partial": false
-          },
-          "agentic": {
-            "stars": 4.9,
-            "partial": true,
-            "missing_metrics": [
-              "AutomationBench-AA"
-            ]
-          },
-          "orchestration": {
-            "stars": 3.3,
-            "partial": false
-          },
-          "research": {
-            "stars": 4.6,
-            "partial": false
-          },
-          "multimodal": {
-            "stars": 4.2,
-            "partial": false
-          }
-        }
-      }
-    },
-    {
-      "id": "google/gemini-4-flash",
-      "provider": "Google",
-      "name": "Gemini 4 Flash",
-      "released_at": "2025-10-09",
-      "context_length": 1000000,
-      "pricing": {
-        "input_per_m": 0.3,
-        "output_per_m": 2.5,
-        "cache_read_per_m": 0.03,
-        "blended_per_m": 0.85
-      },
-      "speed": {
-        "tok_per_s": 54.8,
-        "ttft_s": 1.17
-      },
-      "takeaway": "",
-      "tier_sources": {
-        "high": "high",
-        "medium": "base"
-      },
-      "single_tier": false,
-      "tiers": {
-        "medium": {
-          "coding": {
-            "stars": 3.8,
-            "partial": true,
-            "missing_metrics": [
-              "FrontierCode-AA 2.0"
-            ]
-          },
-          "agentic": {
-            "stars": 4.3,
-            "partial": false
-          },
-          "orchestration": {
-            "stars": 3.6,
-            "partial": false
-          },
-          "research": {
-            "stars": 4.2,
-            "partial": false
-          },
-          "multimodal": {
-            "stars": 4.4,
-            "partial": false
-          }
-        },
-        "high": {
-          "coding": {
-            "stars": 4.1,
-            "partial": true,
-            "missing_metrics": [
-              "FrontierCode-AA 2.0"
-            ]
-          },
-          "agentic": {
-            "stars": 4.4,
-            "partial": false
-          },
-          "orchestration": {
-            "stars": 3.5,
-            "partial": false
-          },
-          "research": {
-            "stars": 4.2,
-            "partial": true,
-            "missing_metrics": [
-              "Omniscience Accuracy"
-            ]
-          },
-          "multimodal": {
-            "stars": 4.2,
-            "partial": false
-          }
-        }
-      }
-    },
-    {
-      "id": "deepseek/deepseek-v4",
-      "provider": "DeepSeek",
-      "name": "DeepSeek V4",
-      "released_at": "2025-09-27",
-      "context_length": 256000,
-      "pricing": {
-        "input_per_m": 0.3,
-        "output_per_m": 1.2,
-        "cache_read_per_m": 0.03,
-        "blended_per_m": 0.525
-      },
-      "speed": {
-        "tok_per_s": 24.9,
-        "ttft_s": 0.71
-      },
-      "takeaway": "",
-      "tier_sources": {
-        "high": "high",
-        "medium": "base"
-      },
-      "single_tier": false,
-      "tiers": {
-        "medium": {
-          "coding": {
-            "stars": 4.0,
-            "partial": false
-          },
-          "agentic": {
-            "stars": 4.3,
-            "partial": false
-          },
-          "orchestration": {
-            "stars": 3.0,
-            "partial": true,
-            "missing_metrics": [
-              "Intelligence Index"
-            ]
-          },
-          "research": {
-            "stars": 4.4,
-            "partial": false
-          },
-          "multimodal": {
-            "stars": 4.4,
-            "partial": false
-          }
-        },
-        "high": {
-          "coding": {
-            "stars": 4.5,
-            "partial": false
-          },
-          "agentic": {
-            "stars": 4.6,
-            "partial": false
-          },
-          "orchestration": {
-            "stars": 3.0,
-            "partial": false
-          },
-          "research": {
-            "stars": 4.5,
-            "partial": false
-          },
-          "multimodal": {
             "stars": null,
-            "partial": true,
-            "missing_metrics": [
-              "MMMU-Pro",
-              "SWE-bench Multimodal"
-            ]
-          }
-        }
-      }
-    },
-    {
-      "id": "z-ai/glm-5",
-      "provider": "Z.ai",
-      "name": "GLM 5",
-      "released_at": "2025-09-22",
-      "context_length": 200000,
-      "pricing": {
-        "input_per_m": 0.6,
-        "output_per_m": 2.2,
-        "cache_read_per_m": 0.11,
-        "blended_per_m": 1.0
-      },
-      "speed": {
-        "tok_per_s": 60.0,
-        "ttft_s": 1.14
-      },
-      "takeaway": "",
-      "tier_sources": {
-        "high": "high",
-        "medium": "base"
-      },
-      "single_tier": false,
-      "tiers": {
-        "medium": {
-          "coding": {
-            "stars": 4.2,
             "partial": true,
             "missing_metrics": [
               "Engineering Index"
             ]
           },
           "agentic": {
-            "stars": 4.6,
+            "stars": 5.0,
             "partial": false
           },
           "orchestration": {
-            "stars": 3.3,
-            "partial": false
+            "stars": 5.0,
+            "partial": true,
+            "missing_metrics": [
+              "Intelligence Index"
+            ]
           },
           "research": {
-            "stars": 4.3,
+            "stars": null,
             "partial": false
           },
           "multimodal": {
-            "stars": 4.1,
+            "stars": null,
             "partial": false
           }
         },
         "high": {
           "coding": {
-            "stars": 4.1,
-            "partial": false
-          },
-          "agentic": {
-            "stars": 4.6,
-            "partial": false
-          },
-          "orchestration": {
-            "stars": 3.1,
-            "partial": false
-          },
-          "research": {
-            "stars": 4.0,
-            "partial": false
-          },
-          "multimodal": {
-            "stars": 3.6,
+            "stars": null,
             "partial": true,
             "missing_metrics": [
-              "MMMU-Pro"
+              "Engineering Index"
             ]
-          }
-        }
-      }
-    },
-    {
-      "id": "openai/gpt-6.2",
-      "provider": "OpenAI",
-      "name": "GPT-6.2",
-      "released_at": "2025-09-16",
-      "context_length": 400000,
-      "pricing": {
-        "input_per_m": 4.0,
-        "output_per_m": 20.0,
-        "cache_read_per_m": 0.2,
-        "blended_per_m": 8.0
-      },
-      "speed": {
-        "tok_per_s": 129.2,
-        "ttft_s": 1.04
-      },
-      "takeaway": "",
-      "tier_sources": {
-        "high": "high",
-        "medium": "medium"
-      },
-      "single_tier": false,
-      "tiers": {
-        "medium": {
-          "coding": {
-            "stars": 4.4,
-            "partial": false
           },
           "agentic": {
-            "stars": 4.9,
+            "stars": 5.0,
             "partial": false
           },
           "orchestration": {
-            "stars": 3.7,
-            "partial": false
-          },
-          "research": {
-            "stars": 4.8,
-            "partial": false
-          },
-          "multimodal": {
-            "stars": 4.6,
+            "stars": 5.0,
             "partial": true,
             "missing_metrics": [
-              "MMMU-Pro"
+              "Intelligence Index"
             ]
-          }
-        },
-        "high": {
-          "coding": {
-            "stars": 4.3,
-            "partial": false
-          },
-          "agentic": {
-            "stars": 4.5,
-            "partial": false
-          },
-          "orchestration": {
-            "stars": 3.4,
-            "partial": false
           },
           "research": {
-            "stars": 4.5,
+            "stars": null,
             "partial": false
           },
           "multimodal": {
-            "stars": 4.6,
+            "stars": null,
             "partial": false
           }
         }
       }
     },
     {
-      "id": "openai/gpt-6.2-mini",
-      "provider": "OpenAI",
-      "name": "GPT-6.2 Mini",
-      "released_at": "2025-09-04",
-      "context_length": 400000,
+      "id": "moonshotai/kimi-k2.7-code",
+      "provider": "Moonshot AI",
+      "name": "Kimi K2.7 Code",
+      "released_at": "2026-06-12",
+      "context_length": 262144,
       "pricing": {
-        "input_per_m": 0.5,
-        "output_per_m": 2.0,
-        "cache_read_per_m": 0.05,
-        "blended_per_m": 0.875
+        "input_per_m": 0.63,
+        "output_per_m": 3.5,
+        "cache_read_per_m": 0.15,
+        "blended_per_m": 1.3475
       },
       "speed": {
-        "tok_per_s": 114.3,
-        "ttft_s": 0.36
-      },
-      "takeaway": "",
-      "tier_sources": {
-        "high": "high",
-        "medium": "medium"
-      },
-      "single_tier": false,
-      "tiers": {
-        "medium": {
-          "coding": {
-            "stars": 3.7,
-            "partial": false
-          },
-          "agentic": {
-            "stars": 4.3,
-            "partial": false
-          },
-          "orchestration": {
-            "stars": 4.2,
-            "partial": false
-          },
-          "research": {
-            "stars": 4.0,
-            "partial": true,
-            "missing_metrics": [
-              "Omniscience Accuracy"
-            ]
-          },
-          "multimodal": {
-            "stars": 3.8,
-            "partial": false
-          }
-        },
-        "high": {
-          "coding": {
-            "stars": 3.6,
-            "partial": true,
-            "missing_metrics": [
-              "Terminal-Bench 4.1"
-            ]
-          },
-          "agentic": {
-            "stars": 4.9,
-            "partial": true,
-            "missing_metrics": [
-              "AutomationBench-AA"
-            ]
-          },
-          "orchestration": {
-            "stars": 2.9,
-            "partial": false
-          },
-          "research": {
-            "stars": 3.9,
-            "partial": false
-          },
-          "multimodal": {
-            "stars": 3.9,
-            "partial": false
-          }
-        }
-      }
-    },
-    {
-      "id": "amazon/nova-3-pro",
-      "provider": "Amazon",
-      "name": "Nova 3 Pro",
-      "released_at": "2025-08-24",
-      "context_length": 300000,
-      "pricing": {
-        "input_per_m": 0.8,
-        "output_per_m": 3.2,
-        "cache_read_per_m": 0.2,
-        "blended_per_m": 1.4
-      },
-      "speed": {
-        "tok_per_s": 135.8,
-        "ttft_s": 0.99
+        "tok_per_s": null,
+        "ttft_s": null
       },
       "takeaway": "",
       "tier_sources": {
@@ -898,65 +1218,146 @@
       "tiers": {
         "medium": {
           "coding": {
-            "stars": 3.3,
-            "partial": false
+            "stars": null,
+            "partial": true,
+            "missing_metrics": [
+              "Engineering Index"
+            ]
           },
           "agentic": {
-            "stars": 4.2,
+            "stars": 5.0,
             "partial": false
           },
           "orchestration": {
-            "stars": 2.7,
-            "partial": false
+            "stars": 1.2,
+            "partial": true,
+            "missing_metrics": [
+              "Intelligence Index"
+            ]
           },
           "research": {
-            "stars": 3.5,
+            "stars": null,
             "partial": false
           },
           "multimodal": {
-            "stars": 3.4,
+            "stars": null,
             "partial": false
           }
         },
         "high": {
           "coding": {
-            "stars": 3.0,
-            "partial": false
+            "stars": null,
+            "partial": true,
+            "missing_metrics": [
+              "Engineering Index"
+            ]
           },
           "agentic": {
-            "stars": 4.1,
+            "stars": 5.0,
             "partial": false
           },
           "orchestration": {
-            "stars": 2.8,
-            "partial": false
+            "stars": 1.2,
+            "partial": true,
+            "missing_metrics": [
+              "Intelligence Index"
+            ]
           },
           "research": {
-            "stars": 3.2,
+            "stars": null,
             "partial": false
           },
           "multimodal": {
-            "stars": 3.0,
+            "stars": null,
             "partial": false
           }
         }
       }
     },
     {
-      "id": "meta-llama/llama-5-maverick",
+      "id": "deepseek/deepseek-v4-pro",
+      "provider": "DeepSeek",
+      "name": "DeepSeek V4 Pro 0423",
+      "released_at": "2026-04-24",
+      "context_length": 1048576,
+      "pricing": {
+        "input_per_m": 0.89,
+        "output_per_m": 1.5069,
+        "cache_read_per_m": 0.2,
+        "blended_per_m": 1.0442
+      },
+      "speed": {
+        "tok_per_s": null,
+        "ttft_s": null
+      },
+      "takeaway": "",
+      "tier_sources": {
+        "high": "high",
+        "medium": "base"
+      },
+      "single_tier": false,
+      "tiers": {
+        "medium": {
+          "coding": {
+            "stars": 2.3,
+            "partial": false
+          },
+          "agentic": {
+            "stars": 5.0,
+            "partial": false
+          },
+          "orchestration": {
+            "stars": 3.5,
+            "partial": false
+          },
+          "research": {
+            "stars": null,
+            "partial": false
+          },
+          "multimodal": {
+            "stars": null,
+            "partial": false
+          }
+        },
+        "high": {
+          "coding": {
+            "stars": 2.1,
+            "partial": false
+          },
+          "agentic": {
+            "stars": 5.0,
+            "partial": false
+          },
+          "orchestration": {
+            "stars": 3.3,
+            "partial": false
+          },
+          "research": {
+            "stars": null,
+            "partial": false
+          },
+          "multimodal": {
+            "stars": null,
+            "partial": false
+          }
+        }
+      }
+    },
+    {
+      "id": "meta-llama/llama-4-maverick",
       "provider": "Meta",
-      "name": "Llama 5 Maverick",
-      "released_at": "2025-08-12",
-      "context_length": 1000000,
+      "name": "Llama 4 Maverick",
+      "released_at": "2025-04-05",
+      "context_length": 524288,
       "pricing": {
-        "input_per_m": 0.25,
-        "output_per_m": 0.9,
-        "cache_read_per_m": null,
-        "blended_per_m": 0.4125
+        "input_per_m": 0.35,
+        "output_per_m": 1.0,
+        "cache_read_per_m": 0.17,
+        "blended_per_m": 0.5125
       },
       "speed": {
-        "tok_per_s": 83.3,
-        "ttft_s": 0.39
+        "tok_per_s": null,
+        "ttft_s": null
       },
       "takeaway": "",
       "tier_sources": {
@@ -967,62 +1368,223 @@
       "tiers": {
         "medium": {
           "coding": {
-            "stars": 3.5,
-            "partial": false
-          },
-          "agentic": {
-            "stars": 4.9,
+            "stars": null,
             "partial": true,
             "missing_metrics": [
-              "AutomationBench-AA"
+              "Engineering Index"
             ]
           },
-          "orchestration": {
-            "stars": 4.3,
+          "agentic": {
+            "stars": 5.0,
             "partial": false
           },
+          "orchestration": {
+            "stars": 2.5,
+            "partial": true,
+            "missing_metrics": [
+              "Intelligence Index"
+            ]
+          },
           "research": {
-            "stars": 3.8,
+            "stars": null,
             "partial": false
           },
           "multimodal": {
-            "stars": 3.5,
-            "partial": true,
-            "missing_metrics": [
-              "SWE-bench Multimodal"
-            ]
+            "stars": null,
+            "partial": false
           }
         },
         "high": {
           "coding": {
-            "stars": 3.2,
-            "partial": false
-          },
-          "agentic": {
-            "stars": 4.9,
+            "stars": null,
             "partial": true,
             "missing_metrics": [
-              "AutomationBench-AA"
+              "Engineering Index"
             ]
           },
-          "orchestration": {
-            "stars": 4.7,
+          "agentic": {
+            "stars": 5.0,
             "partial": false
           },
+          "orchestration": {
+            "stars": 2.5,
+            "partial": true,
+            "missing_metrics": [
+              "Intelligence Index"
+            ]
+          },
           "research": {
-            "stars": 3.5,
+            "stars": null,
             "partial": false
           },
           "multimodal": {
-            "stars": 3.0,
+            "stars": null,
+            "partial": false
+          }
+        }
+      }
+    },
+    {
+      "id": "meta-llama/llama-4-scout",
+      "provider": "Meta",
+      "name": "Llama 4 Scout",
+      "released_at": "2025-04-05",
+      "context_length": 327680,
+      "pricing": {
+        "input_per_m": 0.1,
+        "output_per_m": 0.3,
+        "cache_read_per_m": null,
+        "blended_per_m": 0.15
+      },
+      "speed": {
+        "tok_per_s": null,
+        "ttft_s": null
+      },
+      "takeaway": "",
+      "tier_sources": {
+        "high": "base",
+        "medium": "base"
+      },
+      "single_tier": true,
+      "tiers": {
+        "medium": {
+          "coding": {
+            "stars": null,
             "partial": true,
             "missing_metrics": [
-              "SWE-bench Multimodal"
+              "Engineering Index"
             ]
+          },
+          "agentic": {
+            "stars": 5.0,
+            "partial": false
+          },
+          "orchestration": {
+            "stars": 1.6,
+            "partial": true,
+            "missing_metrics": [
+              "Intelligence Index"
+            ]
+          },
+          "research": {
+            "stars": null,
+            "partial": false
+          },
+          "multimodal": {
+            "stars": null,
+            "partial": false
+          }
+        },
+        "high": {
+          "coding": {
+            "stars": null,
+            "partial": true,
+            "missing_metrics": [
+              "Engineering Index"
+            ]
+          },
+          "agentic": {
+            "stars": 5.0,
+            "partial": false
+          },
+          "orchestration": {
+            "stars": 1.6,
+            "partial": true,
+            "missing_metrics": [
+              "Intelligence Index"
+            ]
+          },
+          "research": {
+            "stars": null,
+            "partial": false
+          },
+          "multimodal": {
+            "stars": null,
+            "partial": false
+          }
+        }
+      }
+    },
+    {
+      "id": "meta-llama/llama-3.3-70b-instruct",
+      "provider": "Meta",
+      "name": "Llama 3.3 70B Instruct",
+      "released_at": "2024-12-06",
+      "context_length": 131072,
+      "pricing": {
+        "input_per_m": 0.59,
+        "output_per_m": 0.79,
+        "cache_read_per_m": 0.295,
+        "blended_per_m": 0.64
+      },
+      "speed": {
+        "tok_per_s": null,
+        "ttft_s": null
+      },
+      "takeaway": "",
+      "tier_sources": {
+        "high": "base",
+        "medium": "base"
+      },
+      "single_tier": true,
+      "tiers": {
+        "medium": {
+          "coding": {
+            "stars": null,
+            "partial": true,
+            "missing_metrics": [
+              "Engineering Index"
+            ]
+          },
+          "agentic": {
+            "stars": 5.0,
+            "partial": false
+          },
+          "orchestration": {
+            "stars": 0.6,
+            "partial": true,
+            "missing_metrics": [
+              "Intelligence Index"
+            ]
+          },
+          "research": {
+            "stars": null,
+            "partial": false
+          },
+          "multimodal": {
+            "stars": null,
+            "partial": false
+          }
+        },
+        "high": {
+          "coding": {
+            "stars": null,
+            "partial": true,
+            "missing_metrics": [
+              "Engineering Index"
+            ]
+          },
+          "agentic": {
+            "stars": 5.0,
+            "partial": false
+          },
+          "orchestration": {
+            "stars": 0.6,
+            "partial": true,
+            "missing_metrics": [
+              "Intelligence Index"
+            ]
+          },
+          "research": {
+            "stars": null,
+            "partial": false
+          },
+          "multimodal": {
+            "stars": null,
+            "partial": false
           }
         }
       }
     }
-  ],
-  "sample": true
+  ]
 }
