@@ -78,14 +78,18 @@ def load_inputs(args):
     if args.fixtures:
         fx = Path(args.fixtures)
         or_models = json.loads((fx / "openrouter_models.json").read_text())["data"]
-        aa_models = json.loads((fx / "aa_models.json").read_text())["data"]
+        aa_body = json.loads((fx / "aa_models.json").read_text())
+        aa_models = aa_body["data"]
+        aa_meta = {"tier": aa_body.get("tier"),
+                   "intelligence_index_version": aa_body.get("intelligence_index_version")}
         uptime = json.loads((fx / "uptime.json").read_text()) if (fx / "uptime.json").exists() else {}
-        return or_models, [flatten_aa(a) for a in aa_models], uptime.get
+        return or_models, [flatten_aa(a) for a in aa_models], aa_meta, uptime.get
     or_key = os.environ.get("OPENROUTER_API_KEY")
     aa_key = os.environ.get("ARTIFICIAL_ANALYSIS_API_KEY")
     if not aa_key:
         sys.exit("ARTIFICIAL_ANALYSIS_API_KEY is not set")
-    return (fetch_openrouter_models(or_key), fetch_aa_models(aa_key),
+    aa_models, aa_meta = fetch_aa_models(aa_key)
+    return (fetch_openrouter_models(or_key), aa_models, aa_meta,
             lambda model_id: fetch_uptime(model_id, or_key))
 
 
@@ -120,7 +124,7 @@ def active_categories(coverage, categories=CATEGORIES):
             if not (cat.get("only_if_empty") and coverage[cat["only_if_empty"]]["used"])]
 
 
-def build_output(records, scores, coverage, previous, sample):
+def build_output(records, scores, coverage, previous, sample, aa_meta=None):
     old_notes = {m["id"]: m.get("takeaway", "") for m in (previous or {}).get("models", [])}
     published = active_categories(coverage)
     categories = {
@@ -147,6 +151,9 @@ def build_output(records, scores, coverage, previous, sample):
                       for tier, cells in scores[r["id"]].items()},
         })
     out = {"updated_at": None, "categories": categories, "models": models}
+    if aa_meta and aa_meta.get("intelligence_index_version"):
+        # Scores are only comparable within one major index version.
+        out["sources"] = {"artificial_analysis": aa_meta}
     if sample:
         out["sample"] = True
     return out
@@ -164,7 +171,7 @@ def main():
     previous = json.loads(out_path.read_text()) if out_path.exists() else None
     aliases = json.loads(ALIASES_FILE.read_text()) if ALIASES_FILE.exists() else {}
 
-    or_models, aa_models, uptime_for = load_inputs(args)
+    or_models, aa_models, aa_meta, uptime_for = load_inputs(args)
     eval_keys = sorted({k for aa in aa_models for k, v in (aa.get("evaluations") or {}).items()
                         if v is not None})
     print(f"AA evaluation keys with data: {', '.join(eval_keys) or '(none)'}")
@@ -196,7 +203,7 @@ def main():
         if cov["missing"]:
             print(f"  {key}: no data for {', '.join(cov['missing'])}")
 
-    output = build_output(records, scores, coverage, previous, sample=bool(args.fixtures))
+    output = build_output(records, scores, coverage, previous, sample=bool(args.fixtures), aa_meta=aa_meta)
 
     or_key = os.environ.get("OPENROUTER_API_KEY")
     # An unset repo variable reaches the workflow as "", so fall back on empty too.

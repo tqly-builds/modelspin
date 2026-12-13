@@ -41,42 +41,46 @@ def _collect(node, needle, found):
 
 
 def flatten_aa(record):
-    """Lift speed fields to the top level, where scoring reads them.
+    """Lift speed fields from `performance_v3` to the top level, where scoring reads them.
 
-    Uses `performance` when populated, otherwise the median of matching values
-    found anywhere in `performance_v3` (AA's newer, per-provider structure).
+    Since 2026-12-10 AA serves speed only in performance_v3; the old
+    `performance` fields are always null and are ignored. Takes the median of
+    matching values, in case performance_v3 nests per-provider figures.
     """
-    flat = {**record, **{k: v for k, v in (record.get("performance") or {}).items() if v is not None}}
+    flat = dict(record)
     for field, needle in SPEED_FIELDS.items():
-        if flat.get(field) is None and record.get("performance_v3"):
-            values = sorted(_collect(record["performance_v3"], needle, []))
-            if values:
-                flat[field] = values[len(values) // 2]
+        values = sorted(_collect(record.get("performance_v3") or {}, needle, []))
+        flat[field] = values[len(values) // 2] if values else None
     return flat
 
 
 def fetch_aa_pages(url, api_key, max_pages=20):
-    models = []
+    """Return (models, meta). The free tier allows 100 requests a day; one run uses ~5."""
+    models, meta = [], {}
     for page in range(1, max_pages + 1):
         body = request_json(f"{url}?page={page}", {"x-api-key": api_key})
+        if page == 1:
+            meta = {"tier": body.get("tier"),
+                    "intelligence_index_version": body.get("intelligence_index_version")}
         models += body.get("data", [])
         if not (body.get("pagination") or {}).get("has_more"):
             break
-    return models
+    return models, meta
 
 
 def fetch_aa_models(api_key):
     for url in AA_MODELS_URLS:
         try:
-            models = fetch_aa_pages(url, api_key)
+            models, meta = fetch_aa_pages(url, api_key)
         except urllib.error.HTTPError as e:
             if e.code in (401, 403) and url != AA_MODELS_URLS[-1]:
                 print(f"  {url} refused ({e.code}); trying the next AA endpoint", file=sys.stderr)
                 continue
             raise
-        print(f"Artificial Analysis: {len(models)} models from {url}")
-        return [flatten_aa(m) for m in models]
-    return []
+        print(f"Artificial Analysis: {len(models)} models from {url} "
+              f"(tier {meta.get('tier')}, Intelligence Index v{meta.get('intelligence_index_version')})")
+        return [flatten_aa(m) for m in models], meta
+    return [], {}
 
 
 def fetch_uptime(model_id, api_key=None):

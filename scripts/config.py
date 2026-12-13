@@ -28,6 +28,8 @@ MAX_PER_PROVIDER = 3
 MIN_MODELS = 10
 TIERS = ("medium", "high")
 
+# AA no longer publishes a Coding Index or Agentic Index (always null), so
+# they are not mapped.
 # source: "aa_eval" -> AA evaluations dict, "aa" -> AA top-level field,
 #         "openrouter" -> field on the roster record built from OpenRouter.
 # inverse: lower is better (normalized as min / value).
@@ -42,7 +44,6 @@ CATEGORIES = {
             {"label": "FrontierCode-AA 2.0", "source": "aa_eval", "aliases": ["frontiercode"]},
             {"label": "Engineering Index", "source": "aa_eval",
              "aliases": ["artificial_analysis_engineering_index", "engineering_index"]},
-            {"label": "Coding Index", "source": "aa_eval", "aliases": ["artificial_analysis_coding_index"]},
         ],
     },
     "agentic": {
@@ -50,7 +51,6 @@ CATEGORIES = {
         "answers": "Can it run tools reliably without breaking JSON or looping?",
         "metrics": [
             {"label": "AutomationBench-AA", "source": "aa_eval", "aliases": ["automationbench", "automation_bench"]},
-            {"label": "Agentic Index", "source": "aa_eval", "aliases": ["artificial_analysis_agentic_index"]},
             {"label": "Uptime", "source": "openrouter", "aliases": ["uptime"], "floor": 95},
         ],
     },

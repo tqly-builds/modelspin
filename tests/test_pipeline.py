@@ -50,9 +50,14 @@ class MatchTests(unittest.TestCase):
                          {"openai/odd-name": "gpt-q"})
         self.assertEqual(m[0]["aa"]["medium"]["slug"], "gpt-q")
 
-    def test_flatten_moves_performance_up(self):
-        rec = flatten_aa({"slug": "x", "performance": {"median_time_to_first_token_seconds": 0.5}})
-        self.assertEqual(rec["median_time_to_first_token_seconds"], 0.5)
+    def test_flatten_reads_performance_v3_and_ignores_deprecated_performance(self):
+        rec = flatten_aa({"slug": "x",
+                          "performance": {"median_time_to_first_token_seconds": 99.0},
+                          "performance_v3": {"mean_output_tokens_per_second": 173,
+                                             "mean_time_to_first_token_seconds": 9.68,
+                                             "mean_time_to_first_answer_token_seconds": 12.0}})
+        self.assertEqual(rec["median_output_tokens_per_second"], 173)
+        self.assertEqual(rec["median_time_to_first_token_seconds"], 9.68)
 
     def test_flatten_reads_performance_v3_when_performance_is_empty(self):
         rec = flatten_aa({"performance": {"median_output_tokens_per_second": None},

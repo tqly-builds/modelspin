@@ -17,6 +17,7 @@ outside knowledge, do not invent benchmarks, and do not mention "partial" flags.
 
 Write takeaways ONLY for these ids: {ids}
 The full roster is included so comparisons ("cheapest", "fastest") are roster-wide.
+Compare against the whole roster only; never refer to "these" few models or a subset.
 
 Reply with a single JSON object mapping each of those ids to its takeaway string,
 and nothing else.
