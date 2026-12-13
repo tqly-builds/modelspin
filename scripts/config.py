@@ -27,6 +27,11 @@ EXCLUDE_PATTERNS = ["(batch)", ":", "safeguard", "realtime", "embed", "transcrib
 MAX_PER_PROVIDER = 3
 # Validation gate: refuse to write latest.json with fewer models than this.
 MIN_MODELS = 10
+# A metric counts toward stars only when at least this share of the roster has
+# it. Ratio-to-best scoring on a metric only 1-2 models report hands those
+# models an outsized boost and marks everyone else partial; third-party
+# leaderboards often lag new releases.
+MIN_METRIC_COVERAGE = 0.5
 TIERS = ("medium", "high")
 
 # AA no longer publishes a Coding Index or Agentic Index (always null), so
@@ -129,7 +134,8 @@ AA_MODELS_URLS = [
     "https://artificialanalysis.ai/api/v2/language/models",
     "https://artificialanalysis.ai/api/v2/language/models/free",
 ]
-LIVEBENCH_CONTENTS_URL = "https://api.github.com/repos/LiveBench/livebench.github.io/contents"
-LIVEBENCH_RAW_BASE = "https://raw.githubusercontent.com/LiveBench/livebench.github.io/main"
+# LiveBench publishes table_/categories_ files under public/, not the repo root.
+LIVEBENCH_CONTENTS_URL = "https://api.github.com/repos/LiveBench/livebench.github.io/contents/public"
+LIVEBENCH_RAW_BASE = "https://raw.githubusercontent.com/LiveBench/livebench.github.io/main/public"
 VECTARA_README_URL = "https://raw.githubusercontent.com/vectara/hallucination-leaderboard/main/README.md"
 NOTES_MODEL_DEFAULT = "anthropic/claude-haiku-5.5"

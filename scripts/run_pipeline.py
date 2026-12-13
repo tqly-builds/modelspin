@@ -231,8 +231,13 @@ def main():
     print("Uptime:", ", ".join(f"{r['id'].split('/')[1]}={r['uptime']}" for r in records))
     scores, coverage = score_roster(records)
     for key, cov in coverage.items():
-        if cov["missing"]:
-            print(f"  {key}: no data for {', '.join(cov['missing'])}")
+        sparse = cov.get("sparse", {})
+        absent = [m for m in cov["missing"] if m not in sparse]
+        if absent:
+            print(f"  {key}: no data for {', '.join(absent)}")
+        if sparse:
+            detail = ", ".join(f"{m} ({n}/{len(records)})" for m, n in sparse.items())
+            print(f"  {key}: too few models to score: {detail}")
 
     extra_sources = {"livebench": lb_meta, "vectara": vec_meta}
     output = build_output(records, scores, coverage, previous, sample=bool(args.fixtures),

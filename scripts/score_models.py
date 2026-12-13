@@ -1,7 +1,8 @@
 """Deterministic 0-5 star scoring, relative to the active roster."""
+import math
 import re
 
-from config import CATEGORIES, TIERS
+from config import CATEGORIES, MIN_METRIC_COVERAGE, TIERS
 
 
 def _norm_key(key):
@@ -72,18 +73,21 @@ def normalize(values, inverse=False, floor=None):
     return {k: v / best for k, v in present.items()}
 
 
-def score_roster(records, categories=CATEGORIES):
+def score_roster(records, categories=CATEGORIES, min_coverage=MIN_METRIC_COVERAGE):
     """records: [{"id", "aa": {tier: aa_entry}, <openrouter/external fields>}].
 
     Returns (scores, coverage):
       scores[model_id][tier][category] = {"stars": float|None, "partial": bool,
                                           "missing_metrics": [labels]  (only when partial)}
-      coverage[category] = {"used": [labels], "missing": [labels]}
-    A metric nobody in the roster reports is dropped from the category; a
+      coverage[category] = {"used": [labels], "missing": [labels],
+                            "sparse": {label: models_with_data}}
+    A metric fewer than `min_coverage` of the roster reports is dropped from
+    the category (listed in "missing", and in "sparse" if anyone had it); a
     metric some models lack marks those models partial.
     """
+    min_count = max(1, math.ceil(min_coverage * len(records)))
     scores = {r["id"]: {t: {} for t in TIERS} for r in records}
-    coverage = {c: {"used": set(), "missing": set()} for c in categories}
+    coverage = {c: {"used": set(), "missing": set(), "sparse": {}} for c in categories}
 
     for tier in TIERS:
         for cat_key, cat in categories.items():
@@ -91,9 +95,12 @@ def score_roster(records, categories=CATEGORIES):
             for metric in cat["metrics"]:
                 raw = {r["id"]: metric_value(metric, r, tier) for r in records}
                 norm = normalize(raw, metric.get("inverse", False), metric.get("floor"))
-                if norm:
+                if norm and len(norm) >= min_count:
                     normalized.append((metric["label"], norm))
                     coverage[cat_key]["used"].add(metric["label"])
+                elif norm:
+                    sparse = coverage[cat_key]["sparse"]
+                    sparse[metric["label"]] = max(sparse.get(metric["label"], 0), len(norm))
             averages, missing = {}, {}
             for r in records:
                 vals = [n[r["id"]] for _, n in normalized if r["id"] in n]
@@ -113,5 +120,6 @@ def score_roster(records, categories=CATEGORIES):
         labels = [m["label"] for m in cat["metrics"]]
         used = coverage[cat_key]["used"]
         coverage[cat_key] = {"used": [l for l in labels if l in used],
-                             "missing": [l for l in labels if l not in used]}
+                             "missing": [l for l in labels if l not in used],
+                             "sparse": {l: n for l, n in coverage[cat_key]["sparse"].items() if l not in used}}
     return scores, coverage
