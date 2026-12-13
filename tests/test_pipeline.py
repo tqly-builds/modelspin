@@ -4,7 +4,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
-from fetch_data import aa_variant, base_key, filter_openrouter, match_models, select_roster  # noqa: E402
+from fetch_data import aa_variant, flatten_aa, base_key, filter_openrouter, match_models, select_roster  # noqa: E402
 from run_pipeline import blended, validate  # noqa: E402
 from score_models import lookup, normalize, score_roster  # noqa: E402
 
@@ -44,6 +44,10 @@ class MatchTests(unittest.TestCase):
     def test_alias_override(self):
         m = match_models([or_model("openai/odd-name")], [{"slug": "gpt-q"}], {"openai/odd-name": "gpt-q"})
         self.assertEqual(m[0]["aa"]["medium"]["slug"], "gpt-q")
+
+    def test_flatten_moves_performance_up(self):
+        rec = flatten_aa({"slug": "x", "performance": {"median_time_to_first_token_seconds": 0.5}})
+        self.assertEqual(rec["median_time_to_first_token_seconds"], 0.5)
 
     def test_roster_newest_per_provider(self):
         items = [{"or": or_model(f"openai/m{i}", created=i), "group": i, "aa": {}, "tier_sources": {}}

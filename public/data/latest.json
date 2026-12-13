@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T10:31:36Z",
+  "updated_at": "2026-12-13T10:40:31Z",
   "categories": {
     "coding": {
       "label": "Coding",
@@ -9,7 +9,9 @@
         "FrontierCode-AA 2.0",
         "Engineering Index"
       ],
-      "metrics_unavailable": []
+      "metrics_unavailable": [
+        "Coding Index"
+      ]
     },
     "agentic": {
       "label": "Agentic Execution",
@@ -18,7 +20,9 @@
         "AutomationBench-AA",
         "Uptime"
       ],
-      "metrics_unavailable": []
+      "metrics_unavailable": [
+        "Agentic Index"
+      ]
     },
     "orchestration": {
       "label": "Orchestration",

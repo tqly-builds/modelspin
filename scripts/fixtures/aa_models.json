@@ -1,4 +1,11 @@
 {
+ "tier": "fixture",
+ "pagination": {
+  "page": 1,
+  "page_size": 200,
+  "total_pages": 1,
+  "has_more": false
+ },
  "data": [
   {
    "id": "gpt-6-3-astra-medium",
@@ -21,8 +28,10 @@
     "mmmu_pro": 75.9,
     "swe_bench_multimodal": 80.2
    },
-   "median_output_tokens_per_second": 31.6,
-   "median_time_to_first_token_seconds": 0.41
+   "performance": {
+    "median_output_tokens_per_second": 31.6,
+    "median_time_to_first_token_seconds": 0.41
+   }
   },
   {
    "id": "gpt-6-3-astra-high",
@@ -44,8 +53,10 @@
     "mmmu_pro": 91.7,
     "swe_bench_multimodal": 97.4
    },
-   "median_output_tokens_per_second": 60.9,
-   "median_time_to_first_token_seconds": 3.35
+   "performance": {
+    "median_output_tokens_per_second": 60.9,
+    "median_time_to_first_token_seconds": 3.35
+   }
   },
   {
    "id": "gpt-6-2-medium",
@@ -67,8 +78,10 @@
     "gdp_pdf": 80.4,
     "swe_bench_multimodal": 80.2
    },
-   "median_output_tokens_per_second": 129.2,
-   "median_time_to_first_token_seconds": 1.04
+   "performance": {
+    "median_output_tokens_per_second": 129.2,
+    "median_time_to_first_token_seconds": 1.04
+   }
   },
   {
    "id": "gpt-6-2-high",
@@ -91,8 +104,10 @@
     "mmmu_pro": 82.1,
     "swe_bench_multimodal": 90.4
    },
-   "median_output_tokens_per_second": 87.8,
-   "median_time_to_first_token_seconds": 2.61
+   "performance": {
+    "median_output_tokens_per_second": 87.8,
+    "median_time_to_first_token_seconds": 2.61
+   }
   },
   {
    "id": "gpt-6-2-mini-medium",
@@ -114,8 +129,10 @@
     "mmmu_pro": 63.9,
     "swe_bench_multimodal": 59.9
    },
-   "median_output_tokens_per_second": 114.3,
-   "median_time_to_first_token_seconds": 0.36
+   "performance": {
+    "median_output_tokens_per_second": 114.3,
+    "median_time_to_first_token_seconds": 0.36
+   }
   },
   {
    "id": "gpt-6-2-mini-high",
@@ -136,8 +153,10 @@
     "mmmu_pro": 77.6,
     "swe_bench_multimodal": 70.1
    },
-   "median_output_tokens_per_second": 26.8,
-   "median_time_to_first_token_seconds": 2.35
+   "performance": {
+    "median_output_tokens_per_second": 26.8,
+    "median_time_to_first_token_seconds": 2.35
+   }
   },
   {
    "id": "gpt-5-medium",
@@ -159,8 +178,10 @@
     "mmmu_pro": 59.6,
     "swe_bench_multimodal": 65.9
    },
-   "median_output_tokens_per_second": 172.8,
-   "median_time_to_first_token_seconds": 1.07
+   "performance": {
+    "median_output_tokens_per_second": 172.8,
+    "median_time_to_first_token_seconds": 1.07
+   }
   },
   {
    "id": "gpt-5-high",
@@ -181,8 +202,10 @@
     "mmmu_pro": 62.7,
     "swe_bench_multimodal": 62.4
    },
-   "median_output_tokens_per_second": 83.8,
-   "median_time_to_first_token_seconds": 6.66
+   "performance": {
+    "median_output_tokens_per_second": 83.8,
+    "median_time_to_first_token_seconds": 6.66
+   }
   },
   {
    "id": "claude-opus-5-5",
@@ -205,8 +228,10 @@
     "mmmu_pro": 76.8,
     "swe_bench_multimodal": 88.3
    },
-   "median_output_tokens_per_second": 30.4,
-   "median_time_to_first_token_seconds": 1.04
+   "performance": {
+    "median_output_tokens_per_second": 30.4,
+    "median_time_to_first_token_seconds": 1.04
+   }
   },
   {
    "id": "claude-opus-5-5-thinking",
@@ -229,8 +254,10 @@
     "mmmu_pro": 85.0,
     "swe_bench_multimodal": 89.3
    },
-   "median_output_tokens_per_second": 41.0,
-   "median_time_to_first_token_seconds": 4.95
+   "performance": {
+    "median_output_tokens_per_second": 41.0,
+    "median_time_to_first_token_seconds": 4.95
+   }
   },
   {
    "id": "claude-sonnet-5-5",
@@ -252,8 +279,10 @@
     "mmmu_pro": 77.9,
     "swe_bench_multimodal": 73.3
    },
-   "median_output_tokens_per_second": 101.1,
-   "median_time_to_first_token_seconds": 0.76
+   "performance": {
+    "median_output_tokens_per_second": 101.1,
+    "median_time_to_first_token_seconds": 0.76
+   }
   },
   {
    "id": "claude-sonnet-5-5-thinking",
@@ -276,8 +305,10 @@
     "mmmu_pro": 78.7,
     "swe_bench_multimodal": 77.8
    },
-   "median_output_tokens_per_second": 31.7,
-   "median_time_to_first_token_seconds": 2.19
+   "performance": {
+    "median_output_tokens_per_second": 31.7,
+    "median_time_to_first_token_seconds": 2.19
+   }
   },
   {
    "id": "claude-haiku-5-5",
@@ -299,8 +330,10 @@
     "gdp_pdf": 62.4,
     "mmmu_pro": 69.8
    },
-   "median_output_tokens_per_second": 96.9,
-   "median_time_to_first_token_seconds": 0.7
+   "performance": {
+    "median_output_tokens_per_second": 96.9,
+    "median_time_to_first_token_seconds": 0.7
+   }
   },
   {
    "id": "claude-haiku-5-5-thinking",
@@ -322,8 +355,10 @@
     "mmmu_pro": 80.6,
     "swe_bench_multimodal": 77.2
    },
-   "median_output_tokens_per_second": 25.5,
-   "median_time_to_first_token_seconds": 2.11
+   "performance": {
+    "median_output_tokens_per_second": 25.5,
+    "median_time_to_first_token_seconds": 2.11
+   }
   },
   {
    "id": "gemini-4-pro-medium",
@@ -345,8 +380,10 @@
     "gdp_pdf": 77.1,
     "swe_bench_multimodal": 79.8
    },
-   "median_output_tokens_per_second": 47.9,
-   "median_time_to_first_token_seconds": 0.98
+   "performance": {
+    "median_output_tokens_per_second": 47.9,
+    "median_time_to_first_token_seconds": 0.98
+   }
   },
   {
    "id": "gemini-4-pro-high",
@@ -368,8 +405,10 @@
     "mmmu_pro": 92.8,
     "swe_bench_multimodal": 86.3
    },
-   "median_output_tokens_per_second": 69.2,
-   "median_time_to_first_token_seconds": 5.62
+   "performance": {
+    "median_output_tokens_per_second": 69.2,
+    "median_time_to_first_token_seconds": 5.62
+   }
   },
   {
    "id": "gemini-4-flash",
@@ -391,8 +430,10 @@
     "mmmu_pro": 75.0,
     "swe_bench_multimodal": 69.1
    },
-   "median_output_tokens_per_second": 54.8,
-   "median_time_to_first_token_seconds": 1.17
+   "performance": {
+    "median_output_tokens_per_second": 54.8,
+    "median_time_to_first_token_seconds": 1.17
+   }
   },
   {
    "id": "gemini-4-flash-high",
@@ -413,8 +454,10 @@
     "mmmu_pro": 80.0,
     "swe_bench_multimodal": 79.5
    },
-   "median_output_tokens_per_second": 94.3,
-   "median_time_to_first_token_seconds": 3.9
+   "performance": {
+    "median_output_tokens_per_second": 94.3,
+    "median_time_to_first_token_seconds": 3.9
+   }
   },
   {
    "id": "llama-5-maverick",
@@ -435,8 +478,10 @@
     "gdp_pdf": 60.4,
     "mmmu_pro": 54.8
    },
-   "median_output_tokens_per_second": 83.3,
-   "median_time_to_first_token_seconds": 0.39
+   "performance": {
+    "median_output_tokens_per_second": 83.3,
+    "median_time_to_first_token_seconds": 0.39
+   }
   },
   {
    "id": "nova-3-pro",
@@ -459,8 +504,10 @@
     "mmmu_pro": 56.4,
     "swe_bench_multimodal": 56.2
    },
-   "median_output_tokens_per_second": 135.8,
-   "median_time_to_first_token_seconds": 0.99
+   "performance": {
+    "median_output_tokens_per_second": 135.8,
+    "median_time_to_first_token_seconds": 0.99
+   }
   },
   {
    "id": "deepseek-v4",
@@ -482,8 +529,10 @@
     "mmmu_pro": 66.5,
     "swe_bench_multimodal": 77.5
    },
-   "median_output_tokens_per_second": 24.9,
-   "median_time_to_first_token_seconds": 0.71
+   "performance": {
+    "median_output_tokens_per_second": 24.9,
+    "median_time_to_first_token_seconds": 0.71
+   }
   },
   {
    "id": "deepseek-v4-thinking",
@@ -504,8 +553,10 @@
     "omniscience_hallucination_rate": 0.159,
     "gdp_pdf": 78.6
    },
-   "median_output_tokens_per_second": 57.2,
-   "median_time_to_first_token_seconds": 4.23
+   "performance": {
+    "median_output_tokens_per_second": 57.2,
+    "median_time_to_first_token_seconds": 4.23
+   }
   },
   {
    "id": "glm-5",
@@ -527,8 +578,10 @@
     "mmmu_pro": 61.9,
     "swe_bench_multimodal": 73.2
    },
-   "median_output_tokens_per_second": 60.0,
-   "median_time_to_first_token_seconds": 1.14
+   "performance": {
+    "median_output_tokens_per_second": 60.0,
+    "median_time_to_first_token_seconds": 1.14
+   }
   },
   {
    "id": "glm-5-thinking",
@@ -550,8 +603,10 @@
     "gdp_pdf": 72.6,
     "swe_bench_multimodal": 70.0
    },
-   "median_output_tokens_per_second": 58.4,
-   "median_time_to_first_token_seconds": 3.66
+   "performance": {
+    "median_output_tokens_per_second": 58.4,
+    "median_time_to_first_token_seconds": 3.66
+   }
   },
   {
    "id": "kimi-k3",
@@ -574,8 +629,10 @@
     "mmmu_pro": 65.6,
     "swe_bench_multimodal": 68.2
    },
-   "median_output_tokens_per_second": 89.4,
-   "median_time_to_first_token_seconds": 1.1
+   "performance": {
+    "median_output_tokens_per_second": 89.4,
+    "median_time_to_first_token_seconds": 1.1
+   }
   },
   {
    "id": "kimi-k3-thinking",
@@ -597,8 +654,10 @@
     "mmmu_pro": 85.7,
     "swe_bench_multimodal": 71.8
    },
-   "median_output_tokens_per_second": 18.3,
-   "median_time_to_first_token_seconds": 5.63
+   "performance": {
+    "median_output_tokens_per_second": 18.3,
+    "median_time_to_first_token_seconds": 5.63
+   }
   },
   {
    "id": "gpt-6-3-astra-low",
