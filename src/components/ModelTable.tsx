@@ -35,8 +35,10 @@ function formatContext(n: number | null) {
 }
 
 export default function ModelTable({ models, categories, tier }: Props) {
-  const categoryKeys = Object.keys(categories);
-  const [sort, setSort] = useState<{ key: SortKey; dir: Dir }>({ key: categoryKeys[0], dir: "desc" });
+  // Hide categories nobody has a score for this month (e.g. no benchmark data on the API plan).
+  const categoryKeys = Object.keys(categories).filter((key) =>
+    models.some((m) => m.tiers.medium?.[key]?.stars != null || m.tiers.high?.[key]?.stars != null));
+  const [sort, setSort] = useState<{ key: SortKey; dir: Dir }>({ key: categoryKeys[0] ?? "name", dir: categoryKeys[0] ? "desc" : "asc" });
 
   const sorted = useMemo(() => {
     const factor = sort.dir === "asc" ? 1 : -1;

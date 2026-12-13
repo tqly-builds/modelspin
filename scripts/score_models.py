@@ -52,7 +52,9 @@ def normalize(values, inverse=False, floor=None):
     if floor is not None:
         above = {k: max(0.0, v - floor) for k, v in values.items() if v is not None}
         best = max(above.values(), default=0)
-        return {k: (v / best if best > 0 else 1.0) for k, v in above.items()}
+        if best <= 0 or len(set(above.values())) == 1:
+            return {}  # no spread: the metric can't tell models apart, so drop it
+        return {k: v / best for k, v in above.items()}
     present = {k: v for k, v in values.items() if v is not None and v > 0}
     if not present:
         return {}

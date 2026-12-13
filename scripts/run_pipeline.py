@@ -165,6 +165,11 @@ def main():
         print(f"AA record fields: {', '.join(sorted(sample))}")
         nested = {k: sorted(v) for k, v in sample.items() if isinstance(v, dict) and k != "evaluations"}
         print(f"AA nested fields: {nested}")
+        with_speed = sum(1 for a in aa_models if a.get("median_output_tokens_per_second") is not None)
+        print(f"AA records with speed data: {with_speed}/{len(aa_models)}")
+        v3 = next((a["performance_v3"] for a in aa_models if a.get("performance_v3")), None)
+        if v3 is not None:
+            print(f"AA performance_v3 sample: {json.dumps(v3)[:600]}")
     candidates = filter_openrouter(or_models)
     matched = match_models(candidates, aa_models, aliases)
     roster = select_roster(matched)
@@ -177,6 +182,7 @@ def main():
         sys.exit("roster is empty; refusing to overwrite latest.json")
 
     records = [build_record(item, uptime_for) for item in roster]
+    print("Uptime:", ", ".join(f"{r['id'].split('/')[1]}={r['uptime']}" for r in records))
     scores, coverage = score_roster(records)
     for key, cov in coverage.items():
         if cov["missing"]:
@@ -186,7 +192,8 @@ def main():
 
     or_key = os.environ.get("OPENROUTER_API_KEY")
     if not args.skip_notes and or_key:
-        notes_model = os.environ.get("NOTES_MODEL", NOTES_MODEL_DEFAULT)
+        # An unset repo variable reaches the workflow as "", so fall back on empty too.
+        notes_model = os.environ.get("NOTES_MODEL") or NOTES_MODEL_DEFAULT
         try:
             notes = generate_notes(output["models"], or_key, notes_model)
             for m in output["models"]:

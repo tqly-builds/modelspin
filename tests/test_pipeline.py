@@ -54,6 +54,19 @@ class MatchTests(unittest.TestCase):
         rec = flatten_aa({"slug": "x", "performance": {"median_time_to_first_token_seconds": 0.5}})
         self.assertEqual(rec["median_time_to_first_token_seconds"], 0.5)
 
+    def test_flatten_reads_performance_v3_when_performance_is_empty(self):
+        rec = flatten_aa({"performance": {"median_output_tokens_per_second": None},
+                          "performance_v3": {"providers": [
+                              {"median_output_tokens_per_second": 50, "median_time_to_first_token_seconds": 2.0,
+                               "median_time_to_first_answer_token_seconds": 9.0},
+                              {"median_output_tokens_per_second": 90}]}})
+        self.assertEqual(rec["median_output_tokens_per_second"], 90)
+        self.assertEqual(rec["median_time_to_first_token_seconds"], 2.0)
+
+    def test_variant_routes_are_excluded(self):
+        ids = ["openai/gpt-x:batch", "openai/gpt-x:tee", "openai/gpt-x"]
+        self.assertEqual([m["id"] for m in filter_openrouter([or_model(i) for i in ids])], ["openai/gpt-x"])
+
     def test_roster_newest_per_provider(self):
         items = [{"or": or_model(f"openai/m{i}", created=i), "group": i, "aa": {}, "tier_sources": {}}
                  for i in range(5)]
@@ -73,7 +86,7 @@ class ScoreTests(unittest.TestCase):
 
     def test_normalize_floor_spreads_clustered_values(self):
         self.assertEqual(normalize({"a": 100.0, "b": 99.0, "c": 90.0}, floor=95), {"a": 1.0, "b": 0.8, "c": 0.0})
-        self.assertEqual(normalize({"a": 99.0, "b": 99.0}, floor=95), {"a": 1.0, "b": 1.0})
+        self.assertEqual(normalize({"a": 99.0, "b": 99.0}, floor=95), {})
 
     def test_stars_relative_to_leader_and_partial(self):
         cats = {"c": {"label": "C", "answers": "", "metrics": [
