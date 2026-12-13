@@ -7,9 +7,9 @@ import urllib.request
 USER_AGENT = "ai-model-radar/1.0"
 
 
-def request_json(url, headers=None, body=None, retries=3, timeout=60):
+def _request_bytes(url, headers=None, body=None, retries=3, timeout=60, accept="*/*"):
     data = json.dumps(body).encode() if body is not None else None
-    hdrs = {"User-Agent": USER_AGENT, "Accept": "application/json", **(headers or {})}
+    hdrs = {"User-Agent": USER_AGENT, "Accept": accept, **(headers or {})}
     if data is not None:
         hdrs["Content-Type"] = "application/json"
     last = None
@@ -17,7 +17,7 @@ def request_json(url, headers=None, body=None, retries=3, timeout=60):
         try:
             req = urllib.request.Request(url, data=data, headers=hdrs)
             with urllib.request.urlopen(req, timeout=timeout) as resp:
-                return json.load(resp)
+                return resp.read()
         except urllib.error.HTTPError as e:
             try:
                 detail = e.read()[:300].decode("utf-8", "replace")
@@ -32,3 +32,15 @@ def request_json(url, headers=None, body=None, retries=3, timeout=60):
             last = e
         time.sleep(2 ** attempt)
     raise last
+
+
+def request_json(url, headers=None, body=None, retries=3, timeout=60):
+    raw = _request_bytes(url, headers=headers, body=body, retries=retries,
+                         timeout=timeout, accept="application/json")
+    return json.loads(raw.decode("utf-8"))
+
+
+def request_text(url, headers=None, retries=3, timeout=60):
+    raw = _request_bytes(url, headers=headers, retries=retries, timeout=timeout,
+                         accept="text/plain, text/csv, text/markdown, */*")
+    return raw.decode("utf-8", "replace")

@@ -35,11 +35,18 @@ def lookup(source_dict, aliases):
 
 
 def metric_value(metric, record, tier):
-    aa = record["aa"].get(tier) or {}
-    if metric["source"] == "aa_eval":
+    source = metric["source"]
+    if source == "aa_eval":
+        aa = record["aa"].get(tier) or {}
         return lookup(aa.get("evaluations"), metric["aliases"])
-    if metric["source"] == "aa":
+    if source == "aa":
+        aa = record["aa"].get(tier) or {}
         return lookup(aa, metric["aliases"])
+    if source == "livebench":
+        lb = (record.get("livebench") or {}).get(tier) or {}
+        return lookup(lb, metric["aliases"])
+    if source == "vectara":
+        return lookup(record.get("vectara"), metric["aliases"])
     return lookup(record, metric["aliases"])
 
 
@@ -66,7 +73,7 @@ def normalize(values, inverse=False, floor=None):
 
 
 def score_roster(records, categories=CATEGORIES):
-    """records: [{"id", "aa": {tier: aa_entry}, <openrouter fields>}].
+    """records: [{"id", "aa": {tier: aa_entry}, <openrouter/external fields>}].
 
     Returns (scores, coverage):
       scores[model_id][tier][category] = {"stars": float|None, "partial": bool,

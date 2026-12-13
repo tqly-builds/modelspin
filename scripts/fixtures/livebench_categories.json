@@ -1,0 +1,6 @@
+{
+  "Coding": ["code_generation", "code_completion"],
+  "Agentic Coding": ["javascript", "python"],
+  "IF": ["paraphrase", "simplify"],
+  "Reasoning": ["web_of_lies_v2", "zebra_puzzle"]
+}

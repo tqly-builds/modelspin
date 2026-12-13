@@ -1,8 +1,9 @@
 """Static configuration for the ranking pipeline.
 
-Metric mapping lives here so a benchmark rename on Artificial Analysis is a
-one-line change. Each metric lists aliases tried in order: an exact match on
-the normalized key wins, otherwise the first key that starts with an alias.
+Metric mapping lives here so a benchmark rename on Artificial Analysis or an
+external source is a one-line change. Each metric lists aliases tried in order:
+an exact match on the normalized key wins, otherwise the first key that starts
+with an alias.
 """
 
 # Provider prefixes and display names. Both z-ai/ and thudm/ map to Z.ai.
@@ -30,7 +31,10 @@ TIERS = ("medium", "high")
 
 # AA no longer publishes a Coding Index or Agentic Index (always null), so
 # they are not mapped.
-# source: "aa_eval" -> AA evaluations dict, "aa" -> AA top-level field,
+# source: "aa_eval"    -> AA evaluations dict,
+#         "aa"         -> AA top-level field,
+#         "livebench"  -> LiveBench per-tier category averages,
+#         "vectara"    -> Vectara Hallucination Leaderboard metrics,
 #         "openrouter" -> field on the roster record built from OpenRouter.
 # inverse: lower is better (normalized as min / value).
 # floor: score the distance above this value (for metrics bunched near 100%).
@@ -44,13 +48,18 @@ CATEGORIES = {
             {"label": "FrontierCode-AA 2.0", "source": "aa_eval", "aliases": ["frontiercode"]},
             {"label": "Engineering Index", "source": "aa_eval",
              "aliases": ["artificial_analysis_engineering_index", "engineering_index"]},
+            {"label": "LiveBench Coding", "source": "livebench", "aliases": ["coding"]},
+            {"label": "LiveBench Agentic Coding", "source": "livebench", "aliases": ["agentic_coding"]},
         ],
     },
     "agentic": {
-        "label": "Agentic Execution",
-        "answers": "Can it run tools reliably without breaking JSON or looping?",
+        "label": "Agentic & IF",
+        "answers": "Can it follow complex instructions and run tools reliably without looping?",
         "metrics": [
             {"label": "AutomationBench-AA", "source": "aa_eval", "aliases": ["automationbench", "automation_bench"]},
+            {"label": "LiveBench Instruction Following", "source": "livebench",
+             "aliases": ["if", "instruction_following"]},
+            {"label": "LiveBench Agentic Coding", "source": "livebench", "aliases": ["agentic_coding"]},
             {"label": "Uptime", "source": "openrouter", "aliases": ["uptime"], "floor": 95},
         ],
     },
@@ -59,12 +68,13 @@ CATEGORIES = {
     # still shown (and sortable) in the table's TTFT column.
     "orchestration": {
         "label": "Orchestration",
-        "answers": "Can it plan multi-step work, hold long state, and route fast?",
+        "answers": "Can it plan multi-step work, hold long state, and reason cleanly?",
         "metrics": [
             {"label": "Intelligence Index", "source": "aa_eval", "aliases": ["artificial_analysis_intelligence_index"]},
             {"label": "Strategy & Ops Index", "source": "aa_eval",
              "aliases": ["artificial_analysis_strategy_and_ops_index", "artificial_analysis_strategy_ops_index",
                          "strategy_and_ops_index", "strategy_ops_index"]},
+            {"label": "LiveBench Reasoning", "source": "livebench", "aliases": ["reasoning"]},
             {"label": "Context Length", "source": "openrouter", "aliases": ["context_length"]},
         ],
     },
@@ -81,12 +91,12 @@ CATEGORIES = {
             {"label": "GDP.pdf", "source": "aa_eval", "aliases": ["gdp_pdf", "gdppdf"]},
         ],
     },
-    # Stand-in for Research & Truth on the free AA tier, which has no research
-    # benchmarks but does score these domain indices. Published only while
-    # "research" has no data (see only_if_empty), so a paid key swaps it back.
+    # Stand-in for Research & Truth on the free AA tier, combining AA's free
+    # domain indices with Vectara's grounded summarization faithfulness score.
+    # Published only while "research" has no data (see only_if_empty).
     "domain": {
-        "label": "Domain Expertise",
-        "answers": "How well does it handle expert questions in economics, finance, medicine and law?",
+        "label": "Domain & Faithfulness",
+        "answers": "How well does it handle expert domains (economics, finance, medicine, law) and grounded summarization?",
         "only_if_empty": "research",
         "metrics": [
             {"label": "Economics Index", "source": "aa_eval", "aliases": ["artificial_analysis_economics_index"]},
@@ -95,8 +105,11 @@ CATEGORIES = {
             {"label": "Healthcare & Medical Index", "source": "aa_eval",
              "aliases": ["artificial_analysis_healthcare_and_medical_index"]},
             {"label": "Legal Index", "source": "aa_eval", "aliases": ["artificial_analysis_legal_index"]},
+            {"label": "Vectara Factual Consistency", "source": "vectara",
+             "aliases": ["factual_consistency_rate"], "floor": 85},
         ],
     },
+    # Kept for paid AA tiers; automatically hidden in the UI when empty on free AA.
     "multimodal": {
         "label": "Frontend / Multimodal",
         "answers": "Can it read screenshots, PDFs, and build UI?",
@@ -116,4 +129,7 @@ AA_MODELS_URLS = [
     "https://artificialanalysis.ai/api/v2/language/models",
     "https://artificialanalysis.ai/api/v2/language/models/free",
 ]
+LIVEBENCH_CONTENTS_URL = "https://api.github.com/repos/LiveBench/livebench.github.io/contents"
+LIVEBENCH_RAW_BASE = "https://raw.githubusercontent.com/LiveBench/livebench.github.io/main"
+VECTARA_README_URL = "https://raw.githubusercontent.com/vectara/hallucination-leaderboard/main/README.md"
 NOTES_MODEL_DEFAULT = "anthropic/claude-haiku-5.5"
