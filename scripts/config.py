@@ -1,0 +1,91 @@
+"""Static configuration for the ranking pipeline.
+
+Metric mapping lives here so a benchmark rename on Artificial Analysis is a
+one-line change. Each metric lists aliases tried in order: an exact match on
+the normalized key wins, otherwise the first key that starts with an alias.
+"""
+
+# Provider prefixes and display names. Both z-ai/ and thudm/ map to Z.ai.
+PROVIDERS = {
+    "openai/": "OpenAI",
+    "anthropic/": "Anthropic",
+    "google/": "Google",
+    "meta-llama/": "Meta",
+    "amazon/": "Amazon",
+    "deepseek/": "DeepSeek",
+    "z-ai/": "Z.ai",
+    "thudm/": "Z.ai",
+    "moonshotai/": "Moonshot AI",
+}
+
+# Substrings (matched case-insensitively against the OpenRouter id) that drop a model.
+EXCLUDE_PATTERNS = ["(batch)", ":free", "safeguard", "realtime", "embed", "transcribe", "-latest"]
+
+MAX_PER_PROVIDER = 3
+# Validation gate: refuse to write latest.json with fewer models than this.
+MIN_MODELS = 10
+TIERS = ("medium", "high")
+
+# source: "aa_eval" -> AA evaluations dict, "aa" -> AA top-level field,
+#         "openrouter" -> field on the roster record built from OpenRouter.
+# inverse: lower is better (normalized as min / value).
+# An alias may be {"key": ..., "transform": "one_minus"} to flip a rate.
+CATEGORIES = {
+    "coding": {
+        "label": "Coding",
+        "answers": "Can it write, debug, and ship real repo changes?",
+        "metrics": [
+            {"label": "Terminal-Bench 4.1", "source": "aa_eval", "aliases": ["terminalbench", "terminal_bench"]},
+            {"label": "FrontierCode-AA 2.0", "source": "aa_eval", "aliases": ["frontiercode"]},
+            {"label": "Engineering Index", "source": "aa_eval",
+             "aliases": ["artificial_analysis_engineering_index", "engineering_index"]},
+        ],
+    },
+    "agentic": {
+        "label": "Agentic Execution",
+        "answers": "Can it run tools reliably without breaking JSON or looping?",
+        "metrics": [
+            {"label": "AutomationBench-AA", "source": "aa_eval", "aliases": ["automationbench", "automation_bench"]},
+            {"label": "Uptime", "source": "openrouter", "aliases": ["uptime"]},
+        ],
+    },
+    "orchestration": {
+        "label": "Orchestration",
+        "answers": "Can it plan multi-step work, hold long state, and route fast?",
+        "metrics": [
+            {"label": "Intelligence Index", "source": "aa_eval", "aliases": ["artificial_analysis_intelligence_index"]},
+            {"label": "Strategy & Ops Index", "source": "aa_eval",
+             "aliases": ["artificial_analysis_strategy_ops_index", "strategy_ops_index", "strategy_and_ops_index"]},
+            {"label": "Context Length", "source": "openrouter", "aliases": ["context_length"]},
+            {"label": "TTFT", "source": "aa", "inverse": True,
+             "aliases": ["median_time_to_first_token_seconds"]},
+        ],
+    },
+    "research": {
+        "label": "Research & Truth",
+        "answers": "Can I trust its answers on hard, niche questions?",
+        "metrics": [
+            {"label": "HLE-Diamond", "source": "aa_eval", "aliases": ["hle_diamond", "hle"]},
+            {"label": "Omniscience Accuracy", "source": "aa_eval", "aliases": ["omniscience_accuracy"]},
+            {"label": "Non-Hallucination Rate", "source": "aa_eval",
+             "aliases": ["non_hallucination_rate",
+                         {"key": "omniscience_hallucination_rate", "transform": "one_minus"},
+                         {"key": "hallucination_rate", "transform": "one_minus"}]},
+            {"label": "GDP.pdf", "source": "aa_eval", "aliases": ["gdp_pdf", "gdppdf"]},
+        ],
+    },
+    "multimodal": {
+        "label": "Frontend / Multimodal",
+        "answers": "Can it read screenshots, PDFs, and build UI?",
+        "metrics": [
+            {"label": "MMMU-Pro", "source": "aa_eval", "aliases": ["mmmu_pro"]},
+            {"label": "SWE-bench Multimodal", "source": "aa_eval",
+             "aliases": ["swe_bench_multimodal", "swebench_multimodal"]},
+            {"label": "Design Arena Elo", "source": "aa_eval", "aliases": ["design_arena_elo", "design_arena"]},
+        ],
+    },
+}
+
+OPENROUTER_BASE = "https://openrouter.ai/api/v1"
+AA_MODELS_URL = "https://artificialanalysis.ai/api/v2/data/llms/models"
+NOTES_MODEL_DEFAULT = "anthropic/claude-haiku-5.5"

@@ -1,0 +1,100 @@
+"""Deterministic 0-5 star scoring, relative to the active roster."""
+import re
+
+from config import CATEGORIES, TIERS
+
+
+def _norm_key(key):
+    return re.sub(r"[^a-z0-9]", "", key.lower())
+
+
+def _apply(value, transform):
+    if value is None:
+        return None
+    if transform == "one_minus":
+        return 100 - value if value > 1 else 1 - value
+    return value
+
+
+def lookup(source_dict, aliases):
+    """Find a value by alias: exact normalized match first, then prefix match."""
+    if not source_dict:
+        return None
+    normalized = {_norm_key(k): v for k, v in source_dict.items() if isinstance(v, (int, float))}
+    specs = [a if isinstance(a, dict) else {"key": a} for a in aliases]
+    for spec in specs:
+        hit = normalized.get(_norm_key(spec["key"]))
+        if hit is not None:
+            return _apply(hit, spec.get("transform"))
+    for spec in specs:
+        prefix = _norm_key(spec["key"])
+        for key in sorted(normalized):
+            if key.startswith(prefix):
+                return _apply(normalized[key], spec.get("transform"))
+    return None
+
+
+def metric_value(metric, record, tier):
+    aa = record["aa"].get(tier) or {}
+    if metric["source"] == "aa_eval":
+        return lookup(aa.get("evaluations"), metric["aliases"])
+    if metric["source"] == "aa":
+        return lookup(aa, metric["aliases"])
+    return lookup(record, metric["aliases"])
+
+
+def normalize(values, inverse=False):
+    """{model: value} -> {model: 0..1}, relative to the best value present."""
+    present = {k: v for k, v in values.items() if v is not None and v > 0}
+    if not present:
+        return {}
+    if inverse:
+        best = min(present.values())
+        return {k: best / v for k, v in present.items()}
+    best = max(present.values())
+    return {k: v / best for k, v in present.items()}
+
+
+def score_roster(records, categories=CATEGORIES):
+    """records: [{"id", "aa": {tier: aa_entry}, <openrouter fields>}].
+
+    Returns (scores, coverage):
+      scores[model_id][tier][category] = {"stars": float|None, "partial": bool,
+                                          "missing_metrics": [labels]  (only when partial)}
+      coverage[category] = {"used": [labels], "missing": [labels]}
+    A metric nobody in the roster reports is dropped from the category; a
+    metric some models lack marks those models partial.
+    """
+    scores = {r["id"]: {t: {} for t in TIERS} for r in records}
+    coverage = {c: {"used": set(), "missing": set()} for c in categories}
+
+    for tier in TIERS:
+        for cat_key, cat in categories.items():
+            normalized = []  # [(label, {model: 0..1})]
+            for metric in cat["metrics"]:
+                raw = {r["id"]: metric_value(metric, r, tier) for r in records}
+                norm = normalize(raw, metric.get("inverse", False))
+                if norm:
+                    normalized.append((metric["label"], norm))
+                    coverage[cat_key]["used"].add(metric["label"])
+            averages, missing = {}, {}
+            for r in records:
+                vals = [n[r["id"]] for _, n in normalized if r["id"] in n]
+                missing[r["id"]] = [label for label, n in normalized if r["id"] not in n]
+                if vals:
+                    averages[r["id"]] = sum(vals) / len(vals)
+            leader = max(averages.values(), default=0)
+            for r in records:
+                avg = averages.get(r["id"])
+                stars = round(5.0 * avg / leader, 1) if avg is not None and leader > 0 else None
+                cell = {"stars": stars, "partial": bool(missing[r["id"]])}
+                if missing[r["id"]]:
+                    cell["missing_metrics"] = missing[r["id"]]
+                scores[r["id"]][tier][cat_key] = cell
+
+    for cat_key, cat in categories.items():
+        labels = [m["label"] for m in cat["metrics"]]
+        used = coverage[cat_key]["used"]
+        coverage[cat_key] = {"used": [l for l in labels if l in used],
+                             "missing": [l for l in labels if l not in used]}
+    return scores, coverage

@@ -1,0 +1,106 @@
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+
+from fetch_data import aa_variant, base_key, filter_openrouter, match_models, select_roster  # noqa: E402
+from run_pipeline import blended, validate  # noqa: E402
+from score_models import lookup, normalize, score_roster  # noqa: E402
+
+
+def or_model(mid, created=0, outputs=("text",)):
+    return {"id": mid, "created": created, "architecture": {"output_modalities": list(outputs)}}
+
+
+class FilterTests(unittest.TestCase):
+    def test_drops_excluded_and_foreign(self):
+        models = [or_model("openai/gpt-x"), or_model("openai/gpt-x:free"), or_model("openai/chatgpt-latest"),
+                  or_model("google/img", outputs=("image", "text")), or_model("mistralai/large"),
+                  or_model("openai/text-embed-3")]
+        self.assertEqual([m["id"] for m in filter_openrouter(models)], ["openai/gpt-x"])
+
+
+class MatchTests(unittest.TestCase):
+    def test_slug_order_and_punctuation_insensitive(self):
+        self.assertEqual(base_key("claude-sonnet-4.5"), base_key("claude-4-5-sonnet-thinking"))
+        self.assertEqual(base_key("gpt5"), base_key("gpt-5-high"))
+        self.assertNotEqual(base_key("gpt-5"), base_key("gpt-5-mini"))
+
+    def test_variant_classification(self):
+        self.assertEqual(aa_variant({"slug": "gpt-5-medium"}), "medium")
+        self.assertEqual(aa_variant({"slug": "gpt-5", "name": "GPT-5 (high)"}), "high")
+        self.assertEqual(aa_variant({"slug": "claude-x-thinking"}), "high")
+        self.assertEqual(aa_variant({"slug": "kimi-non-reasoning"}), "base")
+        self.assertIsNone(aa_variant({"slug": "gpt-5-low"}))
+
+    def test_tier_fallback_and_xhigh(self):
+        aa = [{"slug": "gpt-9-xhigh"}, {"slug": "gpt-9-high"}, {"slug": "claude-z"}]
+        m = match_models([or_model("openai/gpt-9"), or_model("anthropic/claude-z")], aa)
+        self.assertEqual(m[0]["aa"]["high"]["slug"], "gpt-9-high")
+        self.assertEqual(m[0]["tier_sources"]["medium"], "high")
+        self.assertEqual(m[1]["tier_sources"], {"high": "base", "medium": "base"})
+
+    def test_alias_override(self):
+        m = match_models([or_model("openai/odd-name")], [{"slug": "gpt-q"}], {"openai/odd-name": "gpt-q"})
+        self.assertEqual(m[0]["aa"]["medium"]["slug"], "gpt-q")
+
+    def test_roster_newest_per_provider(self):
+        items = [{"or": or_model(f"openai/m{i}", created=i), "group": i, "aa": {}, "tier_sources": {}}
+                 for i in range(5)]
+        self.assertEqual([r["or"]["id"] for r in select_roster(items, 2)], ["openai/m4", "openai/m3"])
+
+
+class ScoreTests(unittest.TestCase):
+    def test_lookup_exact_prefix_and_transform(self):
+        d = {"terminalbench_4_1": 50, "hle": 10, "hallucination_rate": 0.25}
+        self.assertEqual(lookup(d, ["terminal_bench"]), 50)
+        self.assertEqual(lookup(d, ["hle_diamond", "hle"]), 10)
+        self.assertEqual(lookup(d, [{"key": "hallucination_rate", "transform": "one_minus"}]), 0.75)
+
+    def test_normalize_inverse(self):
+        self.assertEqual(normalize({"a": 1.0, "b": 2.0}, inverse=True), {"a": 1.0, "b": 0.5})
+        self.assertEqual(normalize({"a": None}), {})
+
+    def test_stars_relative_to_leader_and_partial(self):
+        cats = {"c": {"label": "C", "answers": "", "metrics": [
+            {"label": "X", "source": "aa_eval", "aliases": ["x"]},
+            {"label": "Y", "source": "aa_eval", "aliases": ["y"]},
+            {"label": "Z", "source": "aa_eval", "aliases": ["z"]},
+        ]}}
+        recs = [
+            {"id": "a", "aa": {"medium": {"evaluations": {"x": 100, "y": 50}}, "high": {}}},
+            {"id": "b", "aa": {"medium": {"evaluations": {"x": 50}}, "high": {}}},
+        ]
+        scores, cov = score_roster(recs, cats)
+        # a: avg(1.0, 1.0)=1.0 -> 5.0 ; b: avg(0.5)=0.5 -> 2.5, partial (missing Y)
+        self.assertEqual(scores["a"]["medium"]["c"], {"stars": 5.0, "partial": False})
+        self.assertEqual(scores["b"]["medium"]["c"], {"stars": 2.5, "partial": True, "missing_metrics": ["Y"]})
+        self.assertEqual(scores["a"]["high"]["c"], {"stars": None, "partial": False})
+        self.assertEqual(cov["c"], {"used": ["X", "Y"], "missing": ["Z"]})
+
+
+
+class GateTests(unittest.TestCase):
+    def snapshot(self, n=2, stars=4.0):
+        cell = {"stars": stars, "partial": False}
+        model = {"id": "a/b", "provider": "P", "name": "B",
+                 "tiers": {"medium": {"c": cell}, "high": {"c": cell}}}
+        return {"categories": {"c": {}}, "models": [dict(model, id=f"a/{i}") for i in range(n)]}
+
+    def test_accepts_good_snapshot(self):
+        self.assertEqual(validate(self.snapshot(), min_models=2), [])
+
+    def test_rejects_too_few_nan_and_empty(self):
+        self.assertTrue(any("only 1" in p for p in validate(self.snapshot(1), 2)))
+        self.assertTrue(any("non-finite" in p for p in validate(self.snapshot(stars=float("nan")), 2)))
+        self.assertTrue(any("no scores" in p for p in validate(self.snapshot(stars=None), 2)))
+
+    def test_blended_price(self):
+        self.assertEqual(blended({"input_per_m": 2, "output_per_m": 10}), 4.0)
+        self.assertEqual(blended({"input_per_m": 1, "output_per_m": 20}), 5.75)
+        self.assertIsNone(blended({"input_per_m": None, "output_per_m": 1}))
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,49 @@
+name: Update rankings
+
+on:
+  schedule:
+    - cron: "0 6 1 * *" # 06:00 UTC on the 1st of each month
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-rankings
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Unit tests
+        run: python -m unittest discover -s tests
+
+      # Exits non-zero (and leaves latest.json untouched) if the validation gate
+      # fails. GitHub emails you about failed scheduled runs by default.
+      - name: Run pipeline
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          ARTIFICIAL_ANALYSIS_API_KEY: ${{ secrets.ARTIFICIAL_ANALYSIS_API_KEY }}
+          NOTES_MODEL: ${{ vars.NOTES_MODEL }}
+        run: python scripts/run_pipeline.py
+
+      # No [skip ci] in the message: Cloudflare Pages would skip the rebuild.
+      - name: Commit latest.json if changed
+        run: |
+          if git diff --quiet -- public/data/latest.json; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/latest.json
+          git commit -m "Update model rankings ($(date -u +%Y-%m-%d))"
+          git push
