@@ -5,7 +5,7 @@ import urllib.error
 import urllib.parse
 
 from config import (AA_MODELS_URLS, EXCLUDE_PATTERNS, MAX_PER_PROVIDER, OPENROUTER_BASE,
-                    PROVIDERS)
+                    PROVIDERS, ROSTER_WINDOW_DAYS)
 from net import request_json
 
 # Tokens that describe a reasoning-effort variant rather than the model itself.
@@ -206,14 +206,46 @@ def match_models(or_models, aa_models, aliases=None):
     return matched
 
 
-def select_roster(matched, per_provider=MAX_PER_PROVIDER):
-    """Newest N per provider by OpenRouter `created`, one entry per AA model."""
-    seen_groups, counts, roster = set(), {}, []
-    for item in sorted(matched, key=lambda x: x["or"].get("created", 0), reverse=True):
-        provider = provider_for(item["or"]["id"])
-        if item["group"] in seen_groups or counts.get(provider, 0) >= per_provider:
-            continue
-        seen_groups.add(item["group"])
-        counts[provider] = counts.get(provider, 0) + 1
-        roster.append(item)
-    return roster
+def intelligence(item):
+    """Intelligence Index of the model's best tier, or None."""
+    values = [((aa or {}).get("evaluations") or {}).get("artificial_analysis_intelligence_index")
+              for aa in item["aa"].values()]
+    values = [v for v in values if isinstance(v, (int, float))]
+    return max(values) if values else None
+
+
+def select_roster(matched, per_provider=MAX_PER_PROVIDER, window_days=ROSTER_WINDOW_DAYS):
+    """Top N per provider by Intelligence Index, among recent releases.
+
+    Recent = released within `window_days` of the newest model in the feed
+    (anchored to the data, not the clock, so fixtures stay stable). Models
+    without an Intelligence Index rank last; ties go to the newer release.
+    One entry per AA model: the newest OpenRouter id wins.
+    Returns (roster, skipped) where skipped = {openrouter_id: reason}.
+    """
+    newest = max((i["or"].get("created") or 0 for i in matched), default=0)
+    cutoff = newest - window_days * 86400
+    ranked = sorted(matched, key=lambda i: (intelligence(i) is not None, intelligence(i) or 0,
+                                            i["or"].get("created") or 0), reverse=True)
+    seen_groups, counts, roster, skipped = set(), {}, [], {}
+    for item in ranked:
+        model_id, provider = item["or"]["id"], provider_for(item["or"]["id"])
+        if (item["or"].get("created") or 0) < cutoff:
+            skipped[model_id] = "older than window"
+        elif item["group"] in seen_groups:
+            skipped[model_id] = "duplicate of a listed model"
+        elif counts.get(provider, 0) >= per_provider:
+            skipped[model_id] = f"below top {per_provider} for {provider}"
+        else:
+            seen_groups.add(item["group"])
+            counts[provider] = counts.get(provider, 0) + 1
+            roster.append(item)
+    return roster, skipped
+
+
+def closest_aa(model_id, aa_models, n=2):
+    """AA slugs sharing the most name tokens with an OpenRouter id, for diagnosing misses."""
+    tokens = set(base_key(model_id.split("/", 1)[-1]))
+    scored = sorted(((len(tokens & set(base_key(a["slug"]))), a["slug"]) for a in aa_models
+                     if a.get("slug") and has_scores(a)), reverse=True)
+    return [slug for overlap, slug in scored[:n] if overlap >= 2]

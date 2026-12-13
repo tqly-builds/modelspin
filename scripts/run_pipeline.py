@@ -14,11 +14,12 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from config import CATEGORIES, MIN_MODELS, NOTES_MODEL_DEFAULT, TIERS  # noqa: E402
+from config import CATEGORIES, MIN_MODELS, NOTES_MODEL_DEFAULT, ROSTER_WINDOW_DAYS, TIERS  # noqa: E402
 from external_sources import (attach_external_scores, fetch_livebench, fetch_vectara,  # noqa: E402
                               parse_livebench, parse_vectara_readme)
 from fetch_data import (fetch_aa_models, flatten_aa, fetch_openrouter_models, fetch_uptime,  # noqa: E402
-                        filter_openrouter, has_scores, match_models, provider_for, select_roster)
+                        filter_openrouter, has_scores, match_models, provider_for, select_roster,
+                        closest_aa)
 from generate_notes import generate_notes, suggest_aliases  # noqa: E402
 from score_models import score_roster  # noqa: E402
 
@@ -216,12 +217,26 @@ def main():
             print(f"AA performance_v3 sample: {json.dumps(v3)[:600]}")
     candidates = filter_openrouter(or_models)
     matched = match_models(candidates, aa_models, aliases)
-    roster = select_roster(matched)
+    roster, skipped = select_roster(matched)
     print(f"OpenRouter: {len(or_models)} models, {len(candidates)} after filter, "
           f"{len(matched)} matched to AA, {len(roster)} in roster")
     unmatched = sorted({m["id"] for m in candidates} - {i["or"]["id"] for i in matched})
-    if unmatched:
-        print("  unmatched (add to scripts/aliases.json if wanted):", ", ".join(unmatched[:40]))
+    by_provider = {}
+    for item in roster:
+        by_provider.setdefault(provider_for(item["or"]["id"]), []).append(item["or"]["id"].split("/", 1)[1])
+    for provider, ids in sorted(by_provider.items()):
+        print(f"  roster {provider}: {', '.join(ids)}")
+    for model_id, reason in sorted(skipped.items()):
+        if reason != "older than window":
+            print(f"  not listed: {model_id} ({reason})")
+    # Recent unmatched models are the ones worth an alias; show the nearest AA names.
+    newest_created = max((m.get("created") or 0 for m in candidates), default=0)
+    recent = [m for m in candidates if m["id"] in set(unmatched)
+              and (m.get("created") or 0) >= newest_created - ROSTER_WINDOW_DAYS * 86400]
+    print(f"  unmatched: {len(unmatched)} total, {len(recent)} released in the roster window")
+    for m in sorted(recent, key=lambda m: m.get("created") or 0, reverse=True):
+        near = closest_aa(m["id"], aa_models)
+        print(f"    {m['id']}  nearest AA: {', '.join(near) or '(none)'}")
     if not roster:
         sys.exit("roster is empty; refusing to overwrite latest.json")
 

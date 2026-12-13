@@ -10,7 +10,7 @@ refreshes monthly from OpenRouter, Artificial Analysis, LiveBench (CC BY 4.0), a
 
 ```
 scripts/run_pipeline.py
-  fetch_data.py        OpenRouter /models + Artificial Analysis -> filter -> match -> newest 3 per provider
+  fetch_data.py        OpenRouter /models + Artificial Analysis -> filter -> match -> top 5 per provider (last 12 months)
   external_sources.py  LiveBench (CSV + categories JSON) + Vectara HHEM (README table) -> attach by base model
   score_models.py      normalize each metric to the roster's best, average per category, scale leader to 5.0
   generate_notes.py    one batched call (Claude Haiku 5.5 via OpenRouter) for 1–2 sentence takeaways
@@ -32,6 +32,11 @@ metrics it has, scaled so the category leader gets 5.0, then rounded to one deci
   `"single_tier": true` (the UI shows a "Default tier" tag).
 - Price sorts by a 3:1 input:output blend (`pricing.blended_per_m`).
 - LiveBench and Vectara soft-fail on network errors so a third-party outage never blocks a run.
+
+**Roster.** Per provider, the 5 models with the highest Intelligence Index among those
+released within 12 months of the newest model in the feed, so flagships aren't pushed out by
+newer small models. Each run logs the roster per provider, models left out and why, and
+recent models that matched no Artificial Analysis entry with the nearest AA names.
 
 **Validation gate.** The pipeline exits non-zero without touching `latest.json` if there are
 fewer than `MIN_MODELS` (10) models, any non-finite number, or a model with no scores for a
