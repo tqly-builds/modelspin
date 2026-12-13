@@ -18,7 +18,8 @@ scripts/run_pipeline.py
 The React app (Vite) reads `public/data/latest.json` at runtime.
 
 **Scoring.** For each tier and category, every metric is divided by the best value in the
-roster (latency is inverted: best / value). A model's category score is the mean of the
+roster (lower-is-better metrics are inverted: best / value; uptime counts only the margin above
+95%). Time-to-first-token is shown but not scored, since it includes thinking time. A model's category score is the mean of the
 metrics it has, scaled so the category leader gets 5.0, then rounded to one decimal.
 
 - A metric no model reports this month is dropped from the category and listed under

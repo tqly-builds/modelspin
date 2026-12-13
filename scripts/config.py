@@ -54,6 +54,9 @@ CATEGORIES = {
             {"label": "Uptime", "source": "openrouter", "aliases": ["uptime"], "floor": 95},
         ],
     },
+    # TTFT is deliberately not scored: AA's TTFT includes thinking time, so
+    # inverse scoring let fast non-reasoning models top Orchestration. It is
+    # still shown (and sortable) in the table's TTFT column.
     "orchestration": {
         "label": "Orchestration",
         "answers": "Can it plan multi-step work, hold long state, and route fast?",
@@ -63,8 +66,6 @@ CATEGORIES = {
              "aliases": ["artificial_analysis_strategy_and_ops_index", "artificial_analysis_strategy_ops_index",
                          "strategy_and_ops_index", "strategy_ops_index"]},
             {"label": "Context Length", "source": "openrouter", "aliases": ["context_length"]},
-            {"label": "TTFT", "source": "aa", "inverse": True,
-             "aliases": ["median_time_to_first_token_seconds"]},
         ],
     },
     "research": {
