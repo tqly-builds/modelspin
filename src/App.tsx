@@ -91,8 +91,11 @@ export default function App() {
               sorts by a 3:1 input/output blend. Refreshed monthly. Data:{" "}
               <a href="https://openrouter.ai">OpenRouter</a>,{" "}
               <a href="https://artificialanalysis.ai">Artificial Analysis</a>,{" "}
+              <a href="https://openrouter.ai/benchmarks">OpenRouter Benchmarks</a>,{" "}
+              <a href="https://epoch.ai/data">Epoch AI</a> (CC BY 4.0),{" "}
               <a href="https://livebench.ai">LiveBench</a> (CC BY 4.0), and{" "}
-              <a href="https://github.com/vectara/hallucination-leaderboard">Vectara HHEM</a>.
+              <a href="https://github.com/vectara/hallucination-leaderboard">Vectara HHEM</a>. Sources
+              covering fewer than half the models in a month aren't scored that month.
             </p>
           </footer>
         </>

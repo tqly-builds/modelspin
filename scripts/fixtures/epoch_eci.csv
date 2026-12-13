@@ -1,0 +1,10 @@
+Model version,Organization,ECI Score,ECI CI low,ECI CI high,Release date
+GPT-6.3 Astra,OpenAI,171.2,168.0,174.1,2025-11-24
+GPT-6.2,OpenAI,163.5,160.2,166.9,2025-09-01
+Claude Opus 5.5,Anthropic,169.8,166.5,172.8,2025-11-14
+Claude Sonnet 5.5,Anthropic,164.1,161.0,167.3,2025-11-02
+Gemini 4 Pro,Google DeepMind,170.4,167.1,173.6,2025-11-20
+Gemini 4 Flash,Google DeepMind,158.7,155.0,162.1,2025-10-08
+DeepSeek V4,DeepSeek,156.2,152.9,159.4,2025-10-14
+GLM-5,Zhipu AI,151.9,148.1,155.6,2025-10-09
+Kimi K3,Moonshot,157.3,153.8,160.9,2025-10-15
