@@ -42,6 +42,12 @@ tier. If takeaway generation fails, last month's takeaways are kept.
 | OpenRouter id → AA slug overrides for names the matcher misses | `scripts/aliases.json` |
 | Takeaway model | `NOTES_MODEL` repo variable (default `anthropic/claude-haiku-5.5`) |
 
+Artificial Analysis's free tier allows 100 requests per 24 hours; one pipeline run uses about
+5 (a refused attempt at the paid endpoint, then 4 pages of models). Speed and latency come from
+`performance_v3`; the older `performance` fields have returned no data since 2026-12-10.
+Each run records the Intelligence Index version in `latest.json`, since scores are only
+comparable within one major version.
+
 Every run logs the OpenRouter models it could not match to Artificial Analysis, and any
 benchmark that resolved for no model, so naming changes show up in the Actions log.
 
