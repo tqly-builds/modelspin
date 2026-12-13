@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T11:33:15Z",
+  "updated_at": "2026-12-13T11:38:32Z",
   "categories": {
     "coding": {
       "label": "Coding",
@@ -55,10 +55,11 @@
         "Economics Index",
         "Finance & Accounting Index",
         "Healthcare & Medical Index",
-        "Legal Index",
-        "Vectara Factual Consistency"
+        "Legal Index"
       ],
-      "metrics_unavailable": []
+      "metrics_unavailable": [
+        "Vectara Factual Consistency"
+      ]
     },
     "multimodal": {
       "label": "Frontend / Multimodal",
@@ -88,7 +89,7 @@
         "tok_per_s": 57,
         "ttft_s": 2.93
       },
-      "takeaway": "Ties the roster's top medium orchestration score (5.0) with 4.6 coding. At $16 blended per M, it costs as much as the priciest tier, and 57 tok/s trails GLM 5.4's 100.",
+      "takeaway": "Matches the roster-top 5.0 medium orchestration, with 4.6 coding and domain, and has the roster's largest context at 1,050,000 tokens. Trade-offs: $16 blended is steep and 57 tok/s is modest.",
       "tier_sources": {
         "high": "high",
         "medium": "medium"
@@ -116,8 +117,7 @@
             "stars": 4.6,
             "partial": true,
             "missing_metrics": [
-              "Healthcare & Medical Index",
-              "Vectara Factual Consistency"
+              "Healthcare & Medical Index"
             ]
           },
           "multimodal": {
@@ -146,8 +146,7 @@
             "stars": 4.6,
             "partial": true,
             "missing_metrics": [
-              "Healthcare & Medical Index",
-              "Vectara Factual Consistency"
+              "Healthcare & Medical Index"
             ]
           },
           "multimodal": {
@@ -173,7 +172,7 @@
         "tok_per_s": 100,
         "ttft_s": 2.53
       },
-      "takeaway": "Blended $2.15/M with 100 tok/s and 2.53s TTFT makes it far cheaper than the $16 top tier. Coding drops from 3.7 at medium to 2.9 at high effort.",
+      "takeaway": "Strong value at $2.15 blended and 100 tok/s, with 4.4 medium orchestration and 4.0 medium domain. Coding drops from 3.7 at medium to 2.9 at high effort, the main trade-off.",
       "tier_sources": {
         "high": "high",
         "medium": "base"
@@ -199,10 +198,7 @@
           },
           "domain": {
             "stars": 4.0,
-            "partial": true,
-            "missing_metrics": [
-              "Vectara Factual Consistency"
-            ]
+            "partial": false
           },
           "multimodal": {
             "stars": null,
@@ -230,8 +226,7 @@
             "stars": 3.2,
             "partial": true,
             "missing_metrics": [
-              "Healthcare & Medical Index",
-              "Vectara Factual Consistency"
+              "Healthcare & Medical Index"
             ]
           },
           "multimodal": {
@@ -257,7 +252,7 @@
         "tok_per_s": 330,
         "ttft_s": 14.66
       },
-      "takeaway": "At 330 tok/s, it has the roster's highest throughput, and $1.5 blended is cheap. Its 14.66s TTFT is slow next to DeepSeek V4.1 Flash's 0.92s, and coding peaks at 3.3.",
+      "takeaway": "Roster-fastest output at 330 tok/s for $1.50 blended, but its 14.66s time-to-first-token is slow. Coding is the weak spot at 3.3 medium and 3.1 high, well below the roster's 5.0 top.",
       "tier_sources": {
         "high": "base",
         "medium": "base"
@@ -283,10 +278,7 @@
           },
           "domain": {
             "stars": 3.8,
-            "partial": true,
-            "missing_metrics": [
-              "Vectara Factual Consistency"
-            ]
+            "partial": false
           },
           "multimodal": {
             "stars": null,
@@ -312,10 +304,7 @@
           },
           "domain": {
             "stars": 3.5,
-            "partial": true,
-            "missing_metrics": [
-              "Vectara Factual Consistency"
-            ]
+            "partial": false
           },
           "multimodal": {
             "stars": null,
@@ -340,7 +329,7 @@
         "tok_per_s": 126,
         "ttft_s": 20.21
       },
-      "takeaway": "Scores 5.0 on high-effort orchestration and on medium domain, at $6 blended versus $16 for the top tier. The trade-off is a 20.21s TTFT, among the slowest in the roster.",
+      "takeaway": "Matches the roster-top 5.0 domain at both effort levels, with 4.9 to 5.0 orchestration and 4.7 to 4.8 coding. Costs $6.00 blended at 126 tok/s, but 20.21s time-to-first-token is among the roster's slowest.",
       "tier_sources": {
         "high": "high",
         "medium": "medium"
@@ -366,10 +355,7 @@
           },
           "domain": {
             "stars": 5.0,
-            "partial": true,
-            "missing_metrics": [
-              "Vectara Factual Consistency"
-            ]
+            "partial": false
           },
           "multimodal": {
             "stars": null,
@@ -395,10 +381,7 @@
           },
           "domain": {
             "stars": 5.0,
-            "partial": true,
-            "missing_metrics": [
-              "Vectara Factual Consistency"
-            ]
+            "partial": false
           },
           "multimodal": {
             "stars": null,
@@ -423,7 +406,7 @@
         "tok_per_s": 40,
         "ttft_s": 3.46
       },
-      "takeaway": "Coding (4.6) matches GPT-6.3 Astra, but orchestration is 4.9 versus 5.0 at medium. At $16 blended, 40 tok/s is slower than all but Kimi K3.1 Pro's 29.",
+      "takeaway": "Same $16 blended price and 1.05M context as GPT-6.3 Astra, but slower at 40 tok/s versus 57. Scores are 4.6 medium coding, 4.9 medium orchestration and 4.5 domain, a touch below 6.3 on domain.",
       "tier_sources": {
         "high": "high",
         "medium": "medium"
@@ -449,10 +432,7 @@
           },
           "domain": {
             "stars": 4.5,
-            "partial": true,
-            "missing_metrics": [
-              "Vectara Factual Consistency"
-            ]
+            "partial": false
           },
           "multimodal": {
             "stars": null,
@@ -478,10 +458,7 @@
           },
           "domain": {
             "stars": 4.5,
-            "partial": true,
-            "missing_metrics": [
-              "Vectara Factual Consistency"
-            ]
+            "partial": false
           },
           "multimodal": {
             "stars": null,
@@ -506,7 +483,7 @@
         "tok_per_s": 63,
         "ttft_s": 3.57
       },
-      "takeaway": "Mid-priced at $4.00 blended per M with a 1,050,000-token context, the roster's largest. Orchestration (4.8 medium, 4.7 high) is strong, but coding (4.3 medium, 4.2 high) trails the 5.0 leader and 63 tok/s is on the slower side.",
+      "takeaway": "Mid-priced at $4.00 blended per M tokens, a quarter of the $16.00 of the priciest models; medium scores 4.3 coding and 4.8 orchestration, trailing the 5.0 leaders, at 63 tok/s.",
       "tier_sources": {
         "high": "high",
         "medium": "medium"
@@ -532,10 +509,7 @@
           },
           "domain": {
             "stars": 4.3,
-            "partial": true,
-            "missing_metrics": [
-              "Vectara Factual Consistency"
-            ]
+            "partial": false
           },
           "multimodal": {
             "stars": null,
@@ -561,10 +535,7 @@
           },
           "domain": {
             "stars": 4.2,
-            "partial": true,
-            "missing_metrics": [
-              "Vectara Factual Consistency"
-            ]
+            "partial": false
           },
           "multimodal": {
             "stars": null,
@@ -589,7 +560,7 @@
         "tok_per_s": 193,
         "ttft_s": 11.49
       },
-      "takeaway": "Strong price-to-performance: $3.00 blended with 193 tok/s, joint second-fastest in the roster, plus high-effort coding of 4.3 and orchestration of 4.6. The trade-off is an 11.49s time-to-first-token, which is slow.",
+      "takeaway": "Tied for second-highest throughput at 193 tok/s with a $3.00 blended rate, but its 11.49s TTFT is slow versus the 0.92s roster minimum; coding rises from 3.8 medium to 4.3 high.",
       "tier_sources": {
         "high": "high",
         "medium": "medium"
@@ -615,10 +586,7 @@
           },
           "domain": {
             "stars": 4.2,
-            "partial": true,
-            "missing_metrics": [
-              "Vectara Factual Consistency"
-            ]
+            "partial": false
           },
           "multimodal": {
             "stars": null,
@@ -644,10 +612,7 @@
           },
           "domain": {
             "stars": 4.4,
-            "partial": true,
-            "missing_metrics": [
-              "Vectara Factual Consistency"
-            ]
+            "partial": false
           },
           "multimodal": {
             "stars": null,
@@ -672,7 +637,7 @@
         "tok_per_s": 81,
         "ttft_s": 21.9
       },
-      "takeaway": "Top-tier medium-effort scores: 4.9 coding, 5.0 orchestration and 5.0 domain, at $8.00 blended. The trade-offs are the roster's slowest time-to-first-token at 21.9s and only 81 tok/s throughput.",
+      "takeaway": "Top-tier scores: 5.0 medium orchestration and domain and 4.9 medium coding, but it has the slowest time-to-first-token on the roster at 21.9s and only 81 tok/s.",
       "tier_sources": {
         "high": "high",
         "medium": "medium"
@@ -698,10 +663,7 @@
           },
           "domain": {
             "stars": 5.0,
-            "partial": true,
-            "missing_metrics": [
-              "Vectara Factual Consistency"
-            ]
+            "partial": false
           },
           "multimodal": {
             "stars": null,
@@ -727,10 +689,7 @@
           },
           "domain": {
             "stars": 4.8,
-            "partial": true,
-            "missing_metrics": [
-              "Vectara Factual Consistency"
-            ]
+            "partial": false
           },
           "multimodal": {
             "stars": null,
@@ -755,7 +714,7 @@
         "tok_per_s": 107,
         "ttft_s": 10.43
       },
-      "takeaway": "Ties the roster-best 5.0 coding at both medium and high effort, but $16.00 blended matches the priciest models. Its 107 tok/s, 10.43s time-to-first-token and smallest 1,000,000-token context are middling.",
+      "takeaway": "Roster-leading 5.0 coding at both effort levels and 5.0 medium orchestration; $16.00 blended ties the priciest models, with 1,000,000 context, 107 tok/s and 10.43s TTFT.",
       "tier_sources": {
         "high": "high",
         "medium": "medium"
@@ -783,8 +742,7 @@
             "stars": 5.0,
             "partial": true,
             "missing_metrics": [
-              "Healthcare & Medical Index",
-              "Vectara Factual Consistency"
+              "Healthcare & Medical Index"
             ]
           },
           "multimodal": {
@@ -813,8 +771,7 @@
             "stars": 4.9,
             "partial": true,
             "missing_metrics": [
-              "Healthcare & Medical Index",
-              "Vectara Factual Consistency"
+              "Healthcare & Medical Index"
             ]
           },
           "multimodal": {
@@ -840,7 +797,7 @@
         "tok_per_s": 29,
         "ttft_s": 4.35
       },
-      "takeaway": "Low cost at $2.2147 blended and $0.253 input, but the roster's slowest throughput at 29 tok/s. Coding (3.9 medium, 3.6 high) lags orchestration (4.7 medium, 4.4 high) by a wide margin.",
+      "takeaway": "Low $2.21 blended and $0.253 input price, but the slowest throughput on the roster at 29 tok/s; medium orchestration 4.7 and domain 4.4 are solid, while coding 3.9 trails the 5.0 leaders.",
       "tier_sources": {
         "high": "base",
         "medium": "base"
@@ -866,10 +823,7 @@
           },
           "domain": {
             "stars": 4.4,
-            "partial": true,
-            "missing_metrics": [
-              "Vectara Factual Consistency"
-            ]
+            "partial": false
           },
           "multimodal": {
             "stars": null,
@@ -895,10 +849,7 @@
           },
           "domain": {
             "stars": 4.1,
-            "partial": true,
-            "missing_metrics": [
-              "Vectara Factual Consistency"
-            ]
+            "partial": false
           },
           "multimodal": {
             "stars": null,
@@ -923,7 +874,7 @@
         "tok_per_s": 193,
         "ttft_s": 0.92
       },
-      "takeaway": "Cheapest in the roster at $0.085 blended per M with the fastest time-to-first-token (0.92s), but medium coding scores just 1.9 stars, the lowest in the roster, and high effort drops it to 2.4.",
+      "takeaway": "Roster-cheapest at $0.0845 blended with the fastest TTFT at 0.92s, but coding is the lowest in the roster at 1.9 medium and 2.4 high; orchestration is 3.4 medium and 3.7 high.",
       "tier_sources": {
         "high": "high",
         "medium": "base"
@@ -951,8 +902,7 @@
             "stars": 2.8,
             "partial": true,
             "missing_metrics": [
-              "Healthcare & Medical Index",
-              "Vectara Factual Consistency"
+              "Healthcare & Medical Index"
             ]
           },
           "multimodal": {
@@ -981,8 +931,7 @@
             "stars": 2.8,
             "partial": true,
             "missing_metrics": [
-              "Healthcare & Medical Index",
-              "Vectara Factual Consistency"
+              "Healthcare & Medical Index"
             ]
           },
           "multimodal": {
@@ -1008,7 +957,7 @@
         "tok_per_s": 218,
         "ttft_s": 9.54
       },
-      "takeaway": "Second-fastest throughput at 218 tok/s and $0.20 blended per M, but time-to-first-token is slow at 9.54s, and coding scores of 2.5 medium and 2.6 high trail most of the roster.",
+      "takeaway": "Fast output at 218 tok/s and $0.20 blended, but its 9.54s time-to-first-token is slow and coding (2.5 medium, 2.6 high) trails most of the roster.",
       "tier_sources": {
         "high": "high",
         "medium": "medium"
@@ -1034,10 +983,7 @@
           },
           "domain": {
             "stars": 2.8,
-            "partial": true,
-            "missing_metrics": [
-              "Vectara Factual Consistency"
-            ]
+            "partial": false
           },
           "multimodal": {
             "stars": null,
@@ -1063,10 +1009,7 @@
           },
           "domain": {
             "stars": 2.8,
-            "partial": true,
-            "missing_metrics": [
-              "Vectara Factual Consistency"
-            ]
+            "partial": false
           },
           "multimodal": {
             "stars": null,
@@ -1091,7 +1034,7 @@
         "tok_per_s": 139,
         "ttft_s": 4.71
       },
-      "takeaway": "At $4.00 blended per M with 139 tok/s and 4.71s time-to-first-token, coding reaches only 3.3 stars on high effort, well below the 5.0 leaders; orchestration of 3.8 medium and 4.0 high is middling.",
+      "takeaway": "Mid-priced at $4.00 blended with 139 tok/s and 4.71s TTFT; coding (2.8 medium, 3.3 high) is weak for the price, and GPT-6.2 Sol matches it at $4.00 with 4.3 medium coding.",
       "tier_sources": {
         "high": "high",
         "medium": "medium"
@@ -1117,10 +1060,7 @@
           },
           "domain": {
             "stars": 3.4,
-            "partial": true,
-            "missing_metrics": [
-              "Vectara Factual Consistency"
-            ]
+            "partial": false
           },
           "multimodal": {
             "stars": null,
@@ -1146,10 +1086,7 @@
           },
           "domain": {
             "stars": 3.5,
-            "partial": true,
-            "missing_metrics": [
-              "Vectara Factual Consistency"
-            ]
+            "partial": false
           },
           "multimodal": {
             "stars": null,
@@ -1174,7 +1111,7 @@
         "tok_per_s": 60,
         "ttft_s": 2.29
       },
-      "takeaway": "Second-cheapest at $0.12 blended per M, with domain scores of 3.5 medium and 3.3 high, but coding stays weak at 2.6 medium and 2.4 high, and 60 tok/s throughput is slow.",
+      "takeaway": "Second-cheapest blended rate at $0.1155 with a 2.29s TTFT, but 60 tok/s is slow and coding (2.6 medium, 2.4 high) is weak; orchestration at 3.8 medium is its best score.",
       "tier_sources": {
         "high": "base",
         "medium": "base"
@@ -1199,7 +1136,7 @@
             "partial": false
           },
           "domain": {
-            "stars": 3.5,
+            "stars": 3.1,
             "partial": false
           },
           "multimodal": {
@@ -1225,7 +1162,7 @@
             "partial": false
           },
           "domain": {
-            "stars": 3.3,
+            "stars": 2.9,
             "partial": false
           },
           "multimodal": {
@@ -1251,7 +1188,7 @@
         "tok_per_s": 86,
         "ttft_s": 1.9
       },
-      "takeaway": "Second-fastest time-to-first-token at 1.9s and $0.40 blended per M, with medium coding at 2.9 and orchestration at 3.9 stars; high effort lowers coding to 2.7, and 86 tok/s is mid-pack.",
+      "takeaway": "Low-cost at $0.4023 blended with 86 tok/s and a 1.9s TTFT; coding (2.9 medium) and orchestration (3.9 medium) edge out GLM 5.3 Flash but remain below the roster's leaders.",
       "tier_sources": {
         "high": "base",
         "medium": "base"
@@ -1277,10 +1214,7 @@
           },
           "domain": {
             "stars": 3.3,
-            "partial": true,
-            "missing_metrics": [
-              "Vectara Factual Consistency"
-            ]
+            "partial": false
           },
           "multimodal": {
             "stars": null,
@@ -1306,10 +1240,7 @@
           },
           "domain": {
             "stars": 3.1,
-            "partial": true,
-            "missing_metrics": [
-              "Vectara Factual Consistency"
-            ]
+            "partial": false
           },
           "multimodal": {
             "stars": null,
@@ -1334,7 +1265,7 @@
         "tok_per_s": 94,
         "ttft_s": 2.18
       },
-      "takeaway": "Coding trails at 2.3 medium (2.1 high) against the roster-best 5.0, and orchestration 3.5 is mid-pack. Blended $1.04/M is among the cheaper options, but 94 tok/s and 2.18s TTFT lag Amazon Ergo's 330 tok/s.",
+      "takeaway": "Orchestration (3.5 medium) is its best category; coding (2.3) and domain (2.4) sit near the bottom. At $1.04 blended per M and 94 tok/s, it costs far more than V4.1 Flash's $0.08 blended.",
       "tier_sources": {
         "high": "high",
         "medium": "base"
@@ -1359,7 +1290,7 @@
             "partial": false
           },
           "domain": {
-            "stars": 3.1,
+            "stars": 2.4,
             "partial": true,
             "missing_metrics": [
               "Healthcare & Medical Index"
@@ -1388,7 +1319,7 @@
             "partial": false
           },
           "domain": {
-            "stars": 2.8,
+            "stars": 2.1,
             "partial": true,
             "missing_metrics": [
               "Healthcare & Medical Index"
@@ -1406,6 +1337,10 @@
     "artificial_analysis": {
       "tier": "free",
       "intelligence_index_version": 5
+    },
+    "livebench": {
+      "release": "2026_06_25",
+      "url": "https://livebench.ai"
     },
     "vectara": {
       "url": "https://github.com/vectara/hallucination-leaderboard"
