@@ -8,18 +8,23 @@ from net import request_json
 
 PROMPT = """You write one-line takeaways for an AI model comparison table.
 
-For EACH model in the JSON below, write 1-2 sentences (max 220 characters) using ONLY
+For each requested model in the JSON below, write 1-2 sentences (max 220 characters) using ONLY
 the numbers provided: star ratings per category (0-5, relative to the best model in
 this roster, for "medium" and "high" reasoning effort), pricing in USD per million
 tokens, throughput, time-to-first-token and context length. Call out standout
 categories, notable weaknesses or trade-offs, and price-to-performance. Do not use
 outside knowledge, do not invent benchmarks, and do not mention "partial" flags.
 
-Reply with a single JSON object mapping each model id to its takeaway string, and
-nothing else.
+Write takeaways ONLY for these ids: {ids}
+The full roster is included so comparisons ("cheapest", "fastest") are roster-wide.
+
+Reply with a single JSON object mapping each of those ids to its takeaway string,
+and nothing else.
 
 MODELS:
 {models}"""
+
+BATCH_SIZE = 5  # 15 takeaways in one reply overran the output limit
 
 
 def _summary(model):
@@ -79,10 +84,26 @@ def suggest_aliases(unmatched_ids, aa_models, api_key, model_name):
     return {k: v for k, v in pairs.items() if k in unmatched_ids and v in slugs}
 
 
+def is_complete(text):
+    """Reject takeaways cut off mid-sentence by an output limit."""
+    return text.rstrip().endswith((".", "!", "?"))
+
+
 def generate_notes(models, api_key, model_name):
-    """Return {model_id: takeaway}. Raises on transport or parse failure."""
+    """Return {model_id: takeaway}. Raises if every batch fails."""
     payload = json.dumps([_summary(m) for m in models], indent=1)
-    notes = _ask(PROMPT.replace("{models}", payload), api_key, model_name)
+    notes, errors = {}, []
+    for i in range(0, len(models), BATCH_SIZE):
+        ids = [m["id"] for m in models[i:i + BATCH_SIZE]]
+        prompt = PROMPT.replace("{ids}", ", ".join(ids)).replace("{models}", payload)
+        try:
+            reply = _ask(prompt, api_key, model_name)
+        except Exception as e:  # one bad batch shouldn't discard the others
+            errors.append(e)
+            continue
+        notes.update({k: v for k, v in reply.items() if k in ids and is_complete(v)})
+    if errors and not notes:
+        raise errors[0]
     missing = [m["id"] for m in models if m["id"] not in notes]
     if missing:
         print(f"  notes missing for: {', '.join(missing)}", file=sys.stderr)

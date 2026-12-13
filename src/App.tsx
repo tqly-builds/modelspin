@@ -83,7 +83,7 @@ export default function App() {
           <footer className="method">
             <h2>How scores work</h2>
             <p>
-              Each metric is divided by the best value in the roster (inverted for latency), the
+              Each metric is divided by the best value in the roster, the
               available metrics in a category are averaged, and the result is scaled so the
               category leader gets 5.0. <strong>Partial data</strong> means some metrics were
               missing for that model; hover the badge to see which. <strong>Default tier</strong>

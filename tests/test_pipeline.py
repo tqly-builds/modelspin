@@ -119,6 +119,26 @@ class AliasSuggestionTests(unittest.TestCase):
         self.assertEqual(got, {"openai/x": "gpt-x"})
 
 
+class NotesTests(unittest.TestCase):
+    def test_batches_and_drops_truncated(self):
+        import generate_notes
+        calls, original = [], generate_notes._ask
+
+        def fake(prompt, *a, **k):
+            ids = prompt.split("ONLY for these ids: ")[1].split("\n")[0].split(", ")
+            calls.append(ids)
+            return {i: ("Cut off mid" if i == "m6" else f"Note for {i}.") for i in ids + ["intruder"]}
+
+        generate_notes._ask = fake
+        try:
+            models = [{"id": f"m{i}"} for i in range(7)]
+            notes = generate_notes.generate_notes(models, "k", "m")
+        finally:
+            generate_notes._ask = original
+        self.assertEqual(len(calls), 2)
+        self.assertEqual(sorted(notes), [f"m{i}" for i in range(6)])
+
+
 class GateTests(unittest.TestCase):
     def snapshot(self, n=2, stars=4.0):
         cell = {"stars": stars, "partial": False}
