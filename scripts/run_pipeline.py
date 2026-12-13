@@ -15,8 +15,10 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from config import CATEGORIES, MIN_MODELS, NOTES_MODEL_DEFAULT, ROSTER_WINDOW_DAYS, TIERS  # noqa: E402
-from external_sources import (attach_external_scores, fetch_livebench, fetch_vectara,  # noqa: E402
-                              parse_livebench, parse_vectara_readme)
+from external_sources import (attach_external_scores, fetch_epoch, fetch_livebench,  # noqa: E402
+                              fetch_openrouter_benchmarks, fetch_vectara, parse_epoch_benchmarks,
+                              parse_epoch_eci, parse_livebench, parse_openrouter_benchmarks,
+                              parse_vectara_readme)
 from fetch_data import (fetch_aa_models, flatten_aa, fetch_openrouter_models, fetch_uptime,  # noqa: E402
                         filter_openrouter, has_scores, match_models, provider_for, select_roster,
                         closest_aa)
@@ -87,33 +89,40 @@ def load_inputs(args):
                    "intelligence_index_version": aa_body.get("intelligence_index_version")}
         uptime = json.loads((fx / "uptime.json").read_text()) if (fx / "uptime.json").exists() else {}
 
+        externals = {"livebench": ({}, {}), "vectara": ({}, {}), "epoch": ({}, {}), "orbench": ({}, {})}
         lb_csv, lb_cats = fx / "livebench_table.csv", fx / "livebench_categories.json"
         if lb_csv.exists() and lb_cats.exists():
-            livebench = parse_livebench(lb_csv.read_text(), json.loads(lb_cats.read_text()))
-            lb_meta = {"release": "fixture", "url": "https://livebench.ai"}
-        else:
-            livebench, lb_meta = {}, {}
-
-        vec_md = fx / "vectara_readme.md"
-        if vec_md.exists():
-            vectara = parse_vectara_readme(vec_md.read_text())
-            vec_meta = {"url": "https://github.com/vectara/hallucination-leaderboard"}
-        else:
-            vectara, vec_meta = {}, {}
-
-        return (or_models, [flatten_aa(a) for a in aa_models], aa_meta, uptime.get,
-                livebench, lb_meta, vectara, vec_meta)
+            externals["livebench"] = (parse_livebench(lb_csv.read_text(), json.loads(lb_cats.read_text())),
+                                      {"release": "fixture", "url": "https://livebench.ai"})
+        if (fx / "vectara_readme.md").exists():
+            externals["vectara"] = (parse_vectara_readme((fx / "vectara_readme.md").read_text()),
+                                    {"url": "https://github.com/vectara/hallucination-leaderboard"})
+        if (fx / "epoch_eci.csv").exists():
+            eci = parse_epoch_eci((fx / "epoch_eci.csv").read_text())
+            benches = (parse_epoch_benchmarks((fx / "epoch_benchmarks.csv").read_text())
+                       if (fx / "epoch_benchmarks.csv").exists() else {})
+            externals["epoch"] = ({k: {**benches.get(k, {}), **eci.get(k, {})} for k in set(eci) | set(benches)},
+                                  {"url": "https://epoch.ai/data", "license": "CC BY 4.0"})
+        if (fx / "openrouter_benchmarks.json").exists():
+            body = json.loads((fx / "openrouter_benchmarks.json").read_text())
+            externals["orbench"] = (parse_openrouter_benchmarks(body),
+                                    {"url": "https://openrouter.ai/benchmarks", "citation": "OpenRouter Benchmarks"})
+        return or_models, [flatten_aa(a) for a in aa_models], aa_meta, uptime.get, externals
 
     or_key = os.environ.get("OPENROUTER_API_KEY")
     aa_key = os.environ.get("ARTIFICIAL_ANALYSIS_API_KEY")
     if not aa_key:
         sys.exit("ARTIFICIAL_ANALYSIS_API_KEY is not set")
     aa_models, aa_meta = fetch_aa_models(aa_key)
-    livebench, lb_meta = fetch_livebench()
-    vectara, vec_meta = fetch_vectara()
+    # Each external source soft-fails to ({}, {}) so an outage never blocks a run.
+    externals = {
+        "livebench": fetch_livebench(),
+        "vectara": fetch_vectara(),
+        "epoch": fetch_epoch(),
+        "orbench": fetch_openrouter_benchmarks(or_key),
+    }
     return (fetch_openrouter_models(or_key), aa_models, aa_meta,
-            lambda model_id: fetch_uptime(model_id, or_key),
-            livebench, lb_meta, vectara, vec_meta)
+            lambda model_id: fetch_uptime(model_id, or_key), externals)
 
 
 def build_record(item, uptime_for):
@@ -124,6 +133,7 @@ def build_record(item, uptime_for):
         "id": m["id"],
         "provider": provider_for(m["id"]),
         "name": display_name(m),
+        "canonical_slug": m.get("canonical_slug"),
         "created": m.get("created"),
         "context_length": m.get("context_length"),
         "uptime": uptime_for(m["id"]),
@@ -200,8 +210,7 @@ def main():
     previous = json.loads(out_path.read_text()) if out_path.exists() else None
     aliases = json.loads(ALIASES_FILE.read_text()) if ALIASES_FILE.exists() else {}
 
-    (or_models, aa_models, aa_meta, uptime_for,
-     livebench, lb_meta, vectara, vec_meta) = load_inputs(args)
+    or_models, aa_models, aa_meta, uptime_for, externals = load_inputs(args)
     eval_keys = sorted({k for aa in aa_models for k, v in (aa.get("evaluations") or {}).items()
                         if v is not None})
     print(f"AA evaluation keys with data: {', '.join(eval_keys) or '(none)'}")
@@ -241,8 +250,8 @@ def main():
         sys.exit("roster is empty; refusing to overwrite latest.json")
 
     records = [build_record(item, uptime_for) for item in roster]
-    lb_hits, vec_hits = attach_external_scores(records, livebench, vectara)
-    print(f"External sources matched: LiveBench {lb_hits}/{len(records)}, Vectara {vec_hits}/{len(records)}")
+    hits = attach_external_scores(records, {name: data for name, (data, _) in externals.items()})
+    print("External sources matched: " + ", ".join(f"{name} {n}/{len(records)}" for name, n in hits.items()))
     print("Uptime:", ", ".join(f"{r['id'].split('/')[1]}={r['uptime']}" for r in records))
     scores, coverage = score_roster(records)
     for key, cov in coverage.items():
@@ -254,7 +263,7 @@ def main():
             detail = ", ".join(f"{m} ({n}/{len(records)})" for m, n in sparse.items())
             print(f"  {key}: too few models to score: {detail}")
 
-    extra_sources = {"livebench": lb_meta, "vectara": vec_meta}
+    extra_sources = {name: meta for name, (_, meta) in externals.items()}
     output = build_output(records, scores, coverage, previous, sample=bool(args.fixtures),
                           aa_meta=aa_meta, extra_sources=extra_sources)
 

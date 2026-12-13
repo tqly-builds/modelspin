@@ -43,6 +43,8 @@ TIERS = ("medium", "high")
 #         "aa"         -> AA top-level field,
 #         "livebench"  -> LiveBench per-tier category averages,
 #         "vectara"    -> Vectara Hallucination Leaderboard metrics,
+#         "epoch"      -> Epoch AI: "eci" (general capabilities index) and per-benchmark results,
+#         "orbench"    -> OpenRouter Benchmarks, OpenRouter's own runs only,
 #         "openrouter" -> field on the roster record built from OpenRouter.
 # inverse: lower is better (normalized as min / value).
 # floor: score the distance above this value (for metrics bunched near 100%).
@@ -57,6 +59,7 @@ CATEGORIES = {
             {"label": "Engineering Index", "source": "aa_eval",
              "aliases": ["artificial_analysis_engineering_index", "engineering_index"]},
             {"label": "LiveBench Coding", "source": "livebench", "aliases": ["coding"]},
+            {"label": "Terminal-Bench (Epoch AI)", "source": "epoch", "aliases": ["terminal_bench"]},
             {"label": "LiveBench Agentic Coding", "source": "livebench", "aliases": ["agentic_coding"]},
         ],
     },
@@ -68,6 +71,8 @@ CATEGORIES = {
             {"label": "LiveBench Instruction Following", "source": "livebench",
              "aliases": ["if", "instruction_following"]},
             {"label": "LiveBench Agentic Coding", "source": "livebench", "aliases": ["agentic_coding"]},
+            {"label": "τ-bench (OpenRouter)", "source": "orbench", "aliases": ["tau_bench", "tau2_bench"]},
+            {"label": "BrowseComp (OpenRouter)", "source": "orbench", "aliases": ["search_browsecomp", "browsecomp"]},
             {"label": "Uptime", "source": "openrouter", "aliases": ["uptime"], "floor": 95},
         ],
     },
@@ -83,6 +88,9 @@ CATEGORIES = {
              "aliases": ["artificial_analysis_strategy_and_ops_index", "artificial_analysis_strategy_ops_index",
                          "strategy_and_ops_index", "strategy_ops_index"]},
             {"label": "LiveBench Reasoning", "source": "livebench", "aliases": ["reasoning"]},
+            # ECI is an offset scale (frontier models sit around 120-175), so
+            # score the distance above 100 rather than the raw ratio.
+            {"label": "Epoch Capabilities Index", "source": "epoch", "aliases": ["eci"], "floor": 100},
             {"label": "Context Length", "source": "openrouter", "aliases": ["context_length"]},
         ],
     },
@@ -97,15 +105,16 @@ CATEGORIES = {
                          {"key": "omniscience_hallucination_rate", "transform": "one_minus"},
                          {"key": "hallucination_rate", "transform": "one_minus"}]},
             {"label": "GDP.pdf", "source": "aa_eval", "aliases": ["gdp_pdf", "gdppdf"]},
+            {"label": "GPQA Diamond (OpenRouter)", "source": "orbench", "aliases": ["gpqa_diamond"]},
+            {"label": "HLE with search (OpenRouter)", "source": "orbench", "aliases": ["search_hle"]},
         ],
     },
-    # Stand-in for Research & Truth on the free AA tier, combining AA's free
-    # domain indices with Vectara's grounded summarization faithfulness score.
-    # Published only while "research" has no data (see only_if_empty).
+    # AA's free domain indices plus Vectara's grounded summarization score.
+    # Shown alongside Research & Truth (not instead of it) now that OpenRouter
+    # Benchmarks can supply research data on the free AA tier.
     "domain": {
         "label": "Domain & Faithfulness",
         "answers": "How well does it handle expert domains (economics, finance, medicine, law) and grounded summarization?",
-        "only_if_empty": "research",
         "metrics": [
             {"label": "Economics Index", "source": "aa_eval", "aliases": ["artificial_analysis_economics_index"]},
             {"label": "Finance & Accounting Index", "source": "aa_eval",
@@ -140,5 +149,8 @@ AA_MODELS_URLS = [
 # LiveBench publishes table_/categories_ files under public/, not the repo root.
 LIVEBENCH_CONTENTS_URL = "https://api.github.com/repos/LiveBench/livebench.github.io/contents/public"
 LIVEBENCH_RAW_BASE = "https://raw.githubusercontent.com/LiveBench/livebench.github.io/main/public"
+# Epoch AI data downloads (CC BY 4.0). Only Epoch-published figures are used.
+EPOCH_ECI_URL = "https://epoch.ai/data/eci_scores.csv"
+EPOCH_BENCHMARKS_URL = "https://epoch.ai/data/processed_data_for_eci.csv"
 VECTARA_README_URL = "https://raw.githubusercontent.com/vectara/hallucination-leaderboard/main/README.md"
 NOTES_MODEL_DEFAULT = "anthropic/claude-haiku-5.5"

@@ -1,0 +1,264 @@
+{
+ "data": [
+  {
+   "source": "openrouter",
+   "model_permaslug": "openai/gpt-6.3-astra-20251124",
+   "display_name": "openai/gpt-6.3-astra-20251124",
+   "benchmark_type": "gpqa_diamond",
+   "accuracy": 0.93,
+   "total_tasks": 100,
+   "last_run_timestamp": "2025-11-30T00:00:00Z"
+  },
+  {
+   "source": "openrouter",
+   "model_permaslug": "openai/gpt-6.3-astra-20251124",
+   "display_name": "openai/gpt-6.3-astra-20251124",
+   "benchmark_type": "tau_bench_verified_airline",
+   "accuracy": 0.71,
+   "total_tasks": 100,
+   "last_run_timestamp": "2025-11-30T00:00:00Z"
+  },
+  {
+   "source": "openrouter",
+   "model_permaslug": "openai/gpt-6.3-astra-20251124",
+   "display_name": "openai/gpt-6.3-astra-20251124",
+   "benchmark_type": "search_hle",
+   "accuracy": 0.48,
+   "total_tasks": 100,
+   "last_run_timestamp": "2025-11-30T00:00:00Z"
+  },
+  {
+   "source": "openrouter",
+   "model_permaslug": "openai/gpt-6.2-20250901",
+   "display_name": "openai/gpt-6.2-20250901",
+   "benchmark_type": "gpqa_diamond",
+   "accuracy": 0.9,
+   "total_tasks": 100,
+   "last_run_timestamp": "2025-11-30T00:00:00Z"
+  },
+  {
+   "source": "openrouter",
+   "model_permaslug": "openai/gpt-6.2-20250901",
+   "display_name": "openai/gpt-6.2-20250901",
+   "benchmark_type": "tau_bench_verified_airline",
+   "accuracy": 0.66,
+   "total_tasks": 100,
+   "last_run_timestamp": "2025-11-30T00:00:00Z"
+  },
+  {
+   "source": "openrouter",
+   "model_permaslug": "openai/gpt-6.2-20250901",
+   "display_name": "openai/gpt-6.2-20250901",
+   "benchmark_type": "search_hle",
+   "accuracy": 0.41,
+   "total_tasks": 100,
+   "last_run_timestamp": "2025-11-30T00:00:00Z"
+  },
+  {
+   "source": "openrouter",
+   "model_permaslug": "anthropic/claude-opus-5.5-20251114",
+   "display_name": "anthropic/claude-opus-5.5-20251114",
+   "benchmark_type": "gpqa_diamond",
+   "accuracy": 0.92,
+   "total_tasks": 100,
+   "last_run_timestamp": "2025-11-30T00:00:00Z"
+  },
+  {
+   "source": "openrouter",
+   "model_permaslug": "anthropic/claude-opus-5.5-20251114",
+   "display_name": "anthropic/claude-opus-5.5-20251114",
+   "benchmark_type": "tau_bench_verified_airline",
+   "accuracy": 0.74,
+   "total_tasks": 100,
+   "last_run_timestamp": "2025-11-30T00:00:00Z"
+  },
+  {
+   "source": "openrouter",
+   "model_permaslug": "anthropic/claude-opus-5.5-20251114",
+   "display_name": "anthropic/claude-opus-5.5-20251114",
+   "benchmark_type": "search_hle",
+   "accuracy": 0.46,
+   "total_tasks": 100,
+   "last_run_timestamp": "2025-11-30T00:00:00Z"
+  },
+  {
+   "source": "openrouter",
+   "model_permaslug": "anthropic/claude-sonnet-5.5-20251102",
+   "display_name": "anthropic/claude-sonnet-5.5-20251102",
+   "benchmark_type": "gpqa_diamond",
+   "accuracy": 0.89,
+   "total_tasks": 100,
+   "last_run_timestamp": "2025-11-30T00:00:00Z"
+  },
+  {
+   "source": "openrouter",
+   "model_permaslug": "anthropic/claude-sonnet-5.5-20251102",
+   "display_name": "anthropic/claude-sonnet-5.5-20251102",
+   "benchmark_type": "tau_bench_verified_airline",
+   "accuracy": 0.7,
+   "total_tasks": 100,
+   "last_run_timestamp": "2025-11-30T00:00:00Z"
+  },
+  {
+   "source": "openrouter",
+   "model_permaslug": "anthropic/claude-sonnet-5.5-20251102",
+   "display_name": "anthropic/claude-sonnet-5.5-20251102",
+   "benchmark_type": "search_hle",
+   "accuracy": 0.4,
+   "total_tasks": 100,
+   "last_run_timestamp": "2025-11-30T00:00:00Z"
+  },
+  {
+   "source": "openrouter",
+   "model_permaslug": "anthropic/claude-haiku-5.5-20251007",
+   "display_name": "anthropic/claude-haiku-5.5-20251007",
+   "benchmark_type": "gpqa_diamond",
+   "accuracy": 0.8,
+   "total_tasks": 100,
+   "last_run_timestamp": "2025-11-30T00:00:00Z"
+  },
+  {
+   "source": "openrouter",
+   "model_permaslug": "anthropic/claude-haiku-5.5-20251007",
+   "display_name": "anthropic/claude-haiku-5.5-20251007",
+   "benchmark_type": "tau_bench_verified_airline",
+   "accuracy": 0.58,
+   "total_tasks": 100,
+   "last_run_timestamp": "2025-11-30T00:00:00Z"
+  },
+  {
+   "source": "openrouter",
+   "model_permaslug": "anthropic/claude-haiku-5.5-20251007",
+   "display_name": "anthropic/claude-haiku-5.5-20251007",
+   "benchmark_type": "search_hle",
+   "accuracy": 0.29,
+   "total_tasks": 100,
+   "last_run_timestamp": "2025-11-30T00:00:00Z"
+  },
+  {
+   "source": "openrouter",
+   "model_permaslug": "google/gemini-4-pro-20251120",
+   "display_name": "google/gemini-4-pro-20251120",
+   "benchmark_type": "gpqa_diamond",
+   "accuracy": 0.94,
+   "total_tasks": 100,
+   "last_run_timestamp": "2025-11-30T00:00:00Z"
+  },
+  {
+   "source": "openrouter",
+   "model_permaslug": "google/gemini-4-pro-20251120",
+   "display_name": "google/gemini-4-pro-20251120",
+   "benchmark_type": "tau_bench_verified_airline",
+   "accuracy": 0.69,
+   "total_tasks": 100,
+   "last_run_timestamp": "2025-11-30T00:00:00Z"
+  },
+  {
+   "source": "openrouter",
+   "model_permaslug": "google/gemini-4-pro-20251120",
+   "display_name": "google/gemini-4-pro-20251120",
+   "benchmark_type": "search_hle",
+   "accuracy": 0.5,
+   "total_tasks": 100,
+   "last_run_timestamp": "2025-11-30T00:00:00Z"
+  },
+  {
+   "source": "openrouter",
+   "model_permaslug": "google/gemini-4-flash-20251008",
+   "display_name": "google/gemini-4-flash-20251008",
+   "benchmark_type": "gpqa_diamond",
+   "accuracy": 0.85,
+   "total_tasks": 100,
+   "last_run_timestamp": "2025-11-30T00:00:00Z"
+  },
+  {
+   "source": "openrouter",
+   "model_permaslug": "google/gemini-4-flash-20251008",
+   "display_name": "google/gemini-4-flash-20251008",
+   "benchmark_type": "tau_bench_verified_airline",
+   "accuracy": 0.6,
+   "total_tasks": 100,
+   "last_run_timestamp": "2025-11-30T00:00:00Z"
+  },
+  {
+   "source": "openrouter",
+   "model_permaslug": "google/gemini-4-flash-20251008",
+   "display_name": "google/gemini-4-flash-20251008",
+   "benchmark_type": "search_hle",
+   "accuracy": 0.35,
+   "total_tasks": 100,
+   "last_run_timestamp": "2025-11-30T00:00:00Z"
+  },
+  {
+   "source": "openrouter",
+   "model_permaslug": "deepseek/deepseek-v4-20251014",
+   "display_name": "deepseek/deepseek-v4-20251014",
+   "benchmark_type": "gpqa_diamond",
+   "accuracy": 0.86,
+   "total_tasks": 100,
+   "last_run_timestamp": "2025-11-30T00:00:00Z"
+  },
+  {
+   "source": "openrouter",
+   "model_permaslug": "deepseek/deepseek-v4-20251014",
+   "display_name": "deepseek/deepseek-v4-20251014",
+   "benchmark_type": "tau_bench_verified_airline",
+   "accuracy": 0.62,
+   "total_tasks": 100,
+   "last_run_timestamp": "2025-11-30T00:00:00Z"
+  },
+  {
+   "source": "openrouter",
+   "model_permaslug": "deepseek/deepseek-v4-20251014",
+   "display_name": "deepseek/deepseek-v4-20251014",
+   "benchmark_type": "search_hle",
+   "accuracy": 0.36,
+   "total_tasks": 100,
+   "last_run_timestamp": "2025-11-30T00:00:00Z"
+  },
+  {
+   "source": "openrouter",
+   "model_permaslug": "moonshotai/kimi-k3-20251015",
+   "display_name": "moonshotai/kimi-k3-20251015",
+   "benchmark_type": "gpqa_diamond",
+   "accuracy": 0.87,
+   "total_tasks": 100,
+   "last_run_timestamp": "2025-11-30T00:00:00Z"
+  },
+  {
+   "source": "openrouter",
+   "model_permaslug": "moonshotai/kimi-k3-20251015",
+   "display_name": "moonshotai/kimi-k3-20251015",
+   "benchmark_type": "tau_bench_verified_airline",
+   "accuracy": 0.67,
+   "total_tasks": 100,
+   "last_run_timestamp": "2025-11-30T00:00:00Z"
+  },
+  {
+   "source": "openrouter",
+   "model_permaslug": "moonshotai/kimi-k3-20251015",
+   "display_name": "moonshotai/kimi-k3-20251015",
+   "benchmark_type": "search_hle",
+   "accuracy": 0.38,
+   "total_tasks": 100,
+   "last_run_timestamp": "2025-11-30T00:00:00Z"
+  },
+  {
+   "source": "openrouter",
+   "model_permaslug": "openai/gpt-6.2-20250901",
+   "benchmark_type": "gpqa_diamond",
+   "accuracy": 0.5,
+   "last_run_timestamp": "2025-10-01T00:00:00Z"
+  },
+  {
+   "source": "artificial-analysis",
+   "model_permaslug": "z-ai/glm-5-20251009",
+   "benchmark_type": "gpqa_diamond",
+   "accuracy": 0.99,
+   "last_run_timestamp": "2025-11-30T00:00:00Z"
+  }
+ ],
+ "meta": {
+  "citation": "OpenRouter Benchmarks (fixture)"
+ }
+}

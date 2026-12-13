@@ -141,8 +141,8 @@ class ExternalSourceTests(unittest.TestCase):
             base_key("gpt-9"): {"factual_consistency_rate": 97.0},
             base_key("claude-z"): {"factual_consistency_rate": 91.0},
         }
-        lb_hits, vec_hits = attach_external_scores(records, lb, vec)
-        self.assertEqual((lb_hits, vec_hits), (2, 2))
+        hits = attach_external_scores(records, {"livebench": lb, "vectara": vec})
+        self.assertEqual(hits, {"livebench": 2, "vectara": 2})
         cats = {
             "agentic": {"label": "Agentic & IF", "answers": "", "metrics": [
                 {"label": "LiveBench IF", "source": "livebench", "aliases": ["if"]},
@@ -157,6 +157,48 @@ class ExternalSourceTests(unittest.TestCase):
         self.assertEqual(scores["anthropic/claude-z"]["medium"]["agentic"]["stars"], 5.0)
         self.assertEqual(scores["openai/gpt-9"]["high"]["domain"]["stars"], 5.0)
         self.assertEqual(scores["anthropic/claude-z"]["high"]["domain"]["stars"], 2.5)
+
+
+class EpochAndOpenRouterBenchmarkTests(unittest.TestCase):
+    def test_epoch_eci_finds_columns_loosely(self):
+        from external_sources import parse_epoch_eci
+        csv_text = ("Model version,ECI Score,ECI CI low,ECI CI high\n"
+                    "Claude Fable 5.2,172.35,169.23,175.91\n"
+                    "DeepSeek V4.1 Flash 1017,150.0,147.0,153.0\n")
+        parsed = parse_epoch_eci(csv_text)
+        self.assertEqual(parsed[base_key("claude-fable-5.2")], {"eci": 172.35})
+        self.assertIn(base_key("deepseek-v4.1-flash"), parsed)  # trailing snapshot stripped
+
+    def test_epoch_benchmarks_keep_best_run(self):
+        from external_sources import parse_epoch_benchmarks
+        csv_text = ("Model version,Benchmark,Performance\n"
+                    "GLM-5.4,Terminal Bench,0.40\nGLM-5.4,Terminal Bench,0.45\nGLM-5.4,Cybench,0.2\n")
+        self.assertEqual(parse_epoch_benchmarks(csv_text)[base_key("glm-5.4")],
+                         {"terminal_bench": 0.45, "cybench": 0.2})
+
+    def test_unparseable_epoch_csv_is_empty_not_an_error(self):
+        from external_sources import parse_epoch_eci
+        self.assertEqual(parse_epoch_eci("foo,bar\n1,2\n"), {})
+
+    def test_openrouter_benchmarks_own_runs_latest_only(self):
+        from external_sources import parse_openrouter_benchmarks
+        body = {"data": [
+            {"source": "openrouter", "model_permaslug": "a/m-20260101", "benchmark_type": "gpqa_diamond",
+             "accuracy": 0.5, "last_run_timestamp": "2026-01-01"},
+            {"source": "openrouter", "model_permaslug": "a/m-20260101", "benchmark_type": "gpqa_diamond",
+             "accuracy": 0.8, "last_run_timestamp": "2026-02-01"},
+            {"source": "artificial-analysis", "model_permaslug": "a/other-20260101",
+             "benchmark_type": "gpqa_diamond", "accuracy": 0.99},
+        ]}
+        self.assertEqual(parse_openrouter_benchmarks(body), {"a/m-20260101": {"gpqa_diamond": 0.8}})
+
+    def test_permaslug_matching_prefers_canonical_then_newest_dated(self):
+        from external_sources import match_permaslug
+        by_slug = {"d/v4-pro-20260423": {"x": 1}, "d/v4-pro-20260813": {"x": 2}}
+        self.assertEqual(match_permaslug({"id": "d/v4-pro"}, by_slug), {"x": 2})
+        self.assertEqual(match_permaslug({"id": "d/v4-pro", "canonical_slug": "d/v4-pro-20260423"}, by_slug),
+                         {"x": 1})
+        self.assertIsNone(match_permaslug({"id": "d/v4-flash"}, by_slug))
 
 
 class CoverageAndNamingTests(unittest.TestCase):

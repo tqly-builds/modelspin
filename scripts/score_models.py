@@ -46,8 +46,8 @@ def metric_value(metric, record, tier):
     if source == "livebench":
         lb = (record.get("livebench") or {}).get(tier) or {}
         return lookup(lb, metric["aliases"])
-    if source == "vectara":
-        return lookup(record.get("vectara"), metric["aliases"])
+    if source in ("vectara", "epoch", "orbench"):  # flat: same value at both tiers
+        return lookup(record.get(source), metric["aliases"])
     return lookup(record, metric["aliases"])
 
 
