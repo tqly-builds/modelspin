@@ -5,7 +5,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
 from fetch_data import aa_variant, flatten_aa, base_key, filter_openrouter, match_models, select_roster  # noqa: E402
-from run_pipeline import blended, validate  # noqa: E402
+from run_pipeline import active_categories, blended, validate  # noqa: E402
 from score_models import lookup, normalize, score_roster  # noqa: E402
 
 
@@ -121,6 +121,13 @@ class GateTests(unittest.TestCase):
         self.assertTrue(any("only 1" in p for p in validate(self.snapshot(1), 2)))
         self.assertTrue(any("non-finite" in p for p in validate(self.snapshot(stars=float("nan")), 2)))
         self.assertTrue(any("no scores" in p for p in validate(self.snapshot(stars=None), 2)))
+
+    def test_stand_in_category_only_when_target_empty(self):
+        cats = {"research": {}, "domain": {"only_if_empty": "research"}}
+        empty = {"research": {"used": []}, "domain": {"used": ["Legal Index"]}}
+        full = {"research": {"used": ["HLE-Diamond"]}, "domain": {"used": ["Legal Index"]}}
+        self.assertEqual(active_categories(empty, cats), ["research", "domain"])
+        self.assertEqual(active_categories(full, cats), ["research"])
 
     def test_blended_price(self):
         self.assertEqual(blended({"input_per_m": 2, "output_per_m": 10}), 4.0)

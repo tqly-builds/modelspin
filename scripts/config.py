@@ -80,6 +80,22 @@ CATEGORIES = {
             {"label": "GDP.pdf", "source": "aa_eval", "aliases": ["gdp_pdf", "gdppdf"]},
         ],
     },
+    # Stand-in for Research & Truth on the free AA tier, which has no research
+    # benchmarks but does score these domain indices. Published only while
+    # "research" has no data (see only_if_empty), so a paid key swaps it back.
+    "domain": {
+        "label": "Domain Expertise",
+        "answers": "How well does it handle expert questions in economics, finance, medicine and law?",
+        "only_if_empty": "research",
+        "metrics": [
+            {"label": "Economics Index", "source": "aa_eval", "aliases": ["artificial_analysis_economics_index"]},
+            {"label": "Finance & Accounting Index", "source": "aa_eval",
+             "aliases": ["artificial_analysis_finance_and_accounting_index"]},
+            {"label": "Healthcare & Medical Index", "source": "aa_eval",
+             "aliases": ["artificial_analysis_healthcare_and_medical_index"]},
+            {"label": "Legal Index", "source": "aa_eval", "aliases": ["artificial_analysis_legal_index"]},
+        ],
+    },
     "multimodal": {
         "label": "Frontend / Multimodal",
         "answers": "Can it read screenshots, PDFs, and build UI?",

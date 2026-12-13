@@ -114,12 +114,19 @@ def build_record(item, uptime_for):
     }
 
 
+def active_categories(coverage, categories=CATEGORIES):
+    """Category keys to publish: stand-ins drop out once the category they replace has data."""
+    return [key for key, cat in categories.items()
+            if not (cat.get("only_if_empty") and coverage[cat["only_if_empty"]]["used"])]
+
+
 def build_output(records, scores, coverage, previous, sample):
     old_notes = {m["id"]: m.get("takeaway", "") for m in (previous or {}).get("models", [])}
+    published = active_categories(coverage)
     categories = {
         key: {"label": cat["label"], "answers": cat["answers"],
               "metrics": coverage[key]["used"], "metrics_unavailable": coverage[key]["missing"]}
-        for key, cat in CATEGORIES.items()
+        for key, cat in CATEGORIES.items() if key in published
     }
     models = []
     for r in records:
@@ -136,7 +143,8 @@ def build_output(records, scores, coverage, previous, sample):
             "tier_sources": r["tier_sources"],
             # One AA entry serves both tiers: the UI tags these "Default tier".
             "single_tier": r["aa"].get("medium") is r["aa"].get("high"),
-            "tiers": scores[r["id"]],
+            "tiers": {tier: {k: v for k, v in cells.items() if k in published}
+                      for tier, cells in scores[r["id"]].items()},
         })
     out = {"updated_at": None, "categories": categories, "models": models}
     if sample:
