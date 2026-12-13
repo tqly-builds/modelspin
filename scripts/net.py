@@ -19,7 +19,12 @@ def request_json(url, headers=None, body=None, retries=3, timeout=60):
             with urllib.request.urlopen(req, timeout=timeout) as resp:
                 return json.load(resp)
         except urllib.error.HTTPError as e:
-            e.msg = f"{e.msg} ({url.split('?')[0]})"  # name the endpoint in tracebacks
+            try:
+                detail = e.read()[:300].decode("utf-8", "replace")
+            except Exception:
+                detail = ""
+            # Name the endpoint and the server's reason in tracebacks.
+            e.msg = f"{e.msg} ({url.split('?')[0]}) {detail}".strip()
             last = e
             if e.code < 500 and e.code != 429:
                 raise

@@ -160,6 +160,11 @@ def main():
     eval_keys = sorted({k for aa in aa_models for k, v in (aa.get("evaluations") or {}).items()
                         if v is not None})
     print(f"AA evaluation keys with data: {', '.join(eval_keys) or '(none)'}")
+    if aa_models:  # field names only, to diagnose schema changes from the Actions log
+        sample = aa_models[0]
+        print(f"AA record fields: {', '.join(sorted(sample))}")
+        nested = {k: sorted(v) for k, v in sample.items() if isinstance(v, dict) and k != "evaluations"}
+        print(f"AA nested fields: {nested}")
     candidates = filter_openrouter(or_models)
     matched = match_models(candidates, aa_models, aliases)
     roster = select_roster(matched)

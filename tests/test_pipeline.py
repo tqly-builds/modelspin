@@ -34,15 +34,20 @@ class MatchTests(unittest.TestCase):
         self.assertEqual(aa_variant({"slug": "kimi-non-reasoning"}), "base")
         self.assertIsNone(aa_variant({"slug": "gpt-5-low"}))
 
+    def test_unscored_aa_entries_do_not_match(self):
+        aa = [{"slug": "gpt-9", "evaluations": {"artificial_analysis_intelligence_index": None}}]
+        self.assertEqual(match_models([or_model("openai/gpt-9")], aa), [])
+
     def test_tier_fallback_and_xhigh(self):
-        aa = [{"slug": "gpt-9-xhigh"}, {"slug": "gpt-9-high"}, {"slug": "claude-z"}]
+        aa = [{"slug": s, "evaluations": {"x": 1}} for s in ("gpt-9-xhigh", "gpt-9-high", "claude-z")]
         m = match_models([or_model("openai/gpt-9"), or_model("anthropic/claude-z")], aa)
         self.assertEqual(m[0]["aa"]["high"]["slug"], "gpt-9-high")
         self.assertEqual(m[0]["tier_sources"]["medium"], "high")
         self.assertEqual(m[1]["tier_sources"], {"high": "base", "medium": "base"})
 
     def test_alias_override(self):
-        m = match_models([or_model("openai/odd-name")], [{"slug": "gpt-q"}], {"openai/odd-name": "gpt-q"})
+        m = match_models([or_model("openai/odd-name")], [{"slug": "gpt-q", "evaluations": {"x": 1}}],
+                         {"openai/odd-name": "gpt-q"})
         self.assertEqual(m[0]["aa"]["medium"]["slug"], "gpt-q")
 
     def test_flatten_moves_performance_up(self):
@@ -65,6 +70,10 @@ class ScoreTests(unittest.TestCase):
     def test_normalize_inverse(self):
         self.assertEqual(normalize({"a": 1.0, "b": 2.0}, inverse=True), {"a": 1.0, "b": 0.5})
         self.assertEqual(normalize({"a": None}), {})
+
+    def test_normalize_floor_spreads_clustered_values(self):
+        self.assertEqual(normalize({"a": 100.0, "b": 99.0, "c": 90.0}, floor=95), {"a": 1.0, "b": 0.8, "c": 0.0})
+        self.assertEqual(normalize({"a": 99.0, "b": 99.0}, floor=95), {"a": 1.0, "b": 1.0})
 
     def test_stars_relative_to_leader_and_partial(self):
         cats = {"c": {"label": "C", "answers": "", "metrics": [
