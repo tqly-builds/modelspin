@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T12:03:03Z",
+  "updated_at": "2026-12-13T12:07:03Z",
   "categories": {
     "coding": {
       "label": "Coding",
@@ -97,7 +97,7 @@
         "tok_per_s": 126,
         "ttft_s": 20.21
       },
-      "takeaway": "Scores 5.0 on orchestration (high effort) and domain, with 4.7-4.8 coding. Its 20.21s TTFT is second-slowest in the roster, and at $6 blended it is mid-priced against the $0.0845 floor.",
+      "takeaway": "Scores 5.0 on domain and high-effort orchestration, with coding at 4.7-4.8, and runs at 126 tok/s. Its $6 blended price is well under the $16 premium tier, but 20.21s TTFT ranks among the slowest.",
       "tier_sources": {
         "high": "high",
         "medium": "medium"
@@ -186,7 +186,7 @@
         "tok_per_s": 107,
         "ttft_s": 10.43
       },
-      "takeaway": "Hits 5.0 on coding and orchestration at both effort levels, with 4.9 research, but agentic trails at 4.3. At $16 blended and $40 output, it is among the priciest models, with 107 tok/s and 10.43s TTFT.",
+      "takeaway": "Ties for top coding and orchestration at 5.0 (medium), with research at 4.9. However, $16 blended is premium, agentic lags at 4.3, and 107 tok/s with 10.43s TTFT is middling.",
       "tier_sources": {
         "high": "high",
         "medium": "medium"
@@ -269,7 +269,7 @@
         "tok_per_s": 57,
         "ttft_s": 2.93
       },
-      "takeaway": "Reaches 5.0 on orchestration at medium effort, but coding and domain sit at 4.6. Its 2.93s TTFT is quick, but 57 tok/s is modest, and $16 blended is far above the $0.0845 roster floor.",
+      "takeaway": "Orchestration hits 5.0 at medium, but coding and domain sit at 4.6 and $16 blended is premium. A 2.93s TTFT is fast, though 57 tok/s trails the roster's 330 tok/s leader.",
       "tier_sources": {
         "high": "high",
         "medium": "medium"
@@ -370,7 +370,7 @@
         "tok_per_s": 40,
         "ttft_s": 3.46
       },
-      "takeaway": "Orchestration hits 5.0 at medium effort, but domain (4.5) trails most peers. At 40 tok/s it is second-slowest in the roster, and $16 blended is costly for these scores against the $0.0845 floor.",
+      "takeaway": "Orchestration reaches 5.0 at medium, with coding at 4.6 and domain at 4.5. Its $16 blended price and 40 tok/s throughput, among the roster's slowest, are notable drawbacks. TTFT of 3.46s is quick.",
       "tier_sources": {
         "high": "high",
         "medium": "medium"
@@ -459,7 +459,7 @@
         "tok_per_s": 81,
         "ttft_s": 21.9
       },
-      "takeaway": "Medium effort reaches 5.0 on orchestration and domain with 4.9 coding, at $8 blended. However, its 21.9s TTFT is the slowest in the roster, and 81 tok/s trails the 330 tok/s leader.",
+      "takeaway": "Medium-tier orchestration and domain both score 5.0, with coding at 4.9, at $8 blended, half of Fable 5.2's $16. Trade-off: 21.9s TTFT is the roster's second-slowest, though 81 tok/s is solid.",
       "tier_sources": {
         "high": "high",
         "medium": "medium"
@@ -548,7 +548,7 @@
         "tok_per_s": 63,
         "ttft_s": 3.57
       },
-      "takeaway": "Mid-tier price at $2 input/$10 output ($4 blended). Orchestration reaches 4.8 at medium effort, but coding (4.3 medium, 4.2 high) trails, and 63 tok/s with a 3.57s TTFT is unremarkable.",
+      "takeaway": "Priced at $2 input and $10 output ($4 blended) against the roster's $20 top-end, with 63 tok/s and 3.57s TTFT. Medium orchestration 4.8 and domain 4.3 are solid, but coding (4.3 medium, 4.2 high) trails leaders.",
       "tier_sources": {
         "high": "high",
         "medium": "medium"
@@ -637,7 +637,7 @@
         "tok_per_s": 50,
         "ttft_s": 5.33
       },
-      "takeaway": "Ties for the roster's highest blended price at $20 ($10 input/$50 output). Research (4.9 medium) and agentic (4.3) are strong, but coding at 4.4 and 50 tok/s with a 5.33s TTFT trail.",
+      "takeaway": "Research at 4.9 medium is near the top, but $20 blended with $50 output is among the roster's priciest. Speed of 50 tok/s and 5.33s TTFT trail, and coding at 4.4 medium is mid-pack.",
       "tier_sources": {
         "high": "high",
         "medium": "medium"
@@ -714,7 +714,7 @@
         "tok_per_s": 193,
         "ttft_s": 11.49
       },
-      "takeaway": "Very low cost at $3 blended and fast at 193 tok/s, but the 11.49s TTFT is slow. Medium coding at 3.8 is a clear weakness against the roster's 5.0 leaders, while orchestration (4.4 medium) is its best.",
+      "takeaway": "Second-fastest at 193 tok/s and $3.00 blended, well below most of the roster's pricing. Coding (3.8 medium, 4.3 high) and orchestration (4.4 medium, 4.6 high) trail leaders, and 11.49s TTFT is slow.",
       "tier_sources": {
         "high": "high",
         "medium": "medium"
@@ -803,7 +803,7 @@
         "tok_per_s": 106,
         "ttft_s": 13.11
       },
-      "takeaway": "Agentic and research both reach 4.7 at medium effort, but coding at 4.2 trails. At $8 blended it costs less than half of GPT-6 Astra's $20, with 106 tok/s, though its 13.11s TTFT is slow.",
+      "takeaway": "Mid-priced at $8 blended with 106 tok/s output, but 13.11s time-to-first-token is slow. Agentic and research both reach 4.7 medium, while coding at 4.2 medium and 4.1 high trails.",
       "tier_sources": {
         "high": "high",
         "medium": "medium"
@@ -880,7 +880,7 @@
         "tok_per_s": 61,
         "ttft_s": 10.89
       },
-      "takeaway": "Research hits the roster-best 5.0 at medium effort, with agentic at 4.9. Coding at 4.1 and 61 tok/s throughput trail, and the 10.89s TTFT is slow. At $8 blended, it matches Claude Opus 5.5's price.",
+      "takeaway": "Research hits the roster-top 5.0 at medium and agentic 4.9, at $8 blended. Coding at 4.1 and domain at 4.3 lag, and 61 tok/s with 10.89s TTFT trails most of the roster on speed.",
       "tier_sources": {
         "high": "high",
         "medium": "medium"
@@ -960,7 +960,7 @@
         "tok_per_s": 43,
         "ttft_s": 7.13
       },
-      "takeaway": "Research stars of 4.9 are near the top, but coding (4.0 medium, 3.9 high) and 43 tok/s with 7.13s TTFT lag. At $4 blended per M, it costs far less than the $16-20 Astra and Fable tiers.",
+      "takeaway": "Research scores 4.9 (medium) at $4 blended per M with a 1.05M context. Trade-offs: 43 tok/s, 7.13s TTFT, and coding at 4.0 (medium) versus the roster's 5.0 best.",
       "tier_sources": {
         "high": "high",
         "medium": "medium"
@@ -1037,7 +1037,7 @@
         "tok_per_s": 29,
         "ttft_s": 4.35
       },
-      "takeaway": "Strong price-to-performance at $2.21 blended per M, with agentic 4.8 and research 4.9. However, 29 tok/s is the roster's slowest, and high-effort coding drops to 3.6.",
+      "takeaway": "Cheap at $2.21 blended per M, with research 4.9 and agentic 4.8 (medium). Slowest in the roster at 29 tok/s, and coding is weak at 3.9 (medium) and 3.6 (high).",
       "tier_sources": {
         "high": "base",
         "medium": "base"
@@ -1114,7 +1114,7 @@
         "tok_per_s": 84,
         "ttft_s": 9.61
       },
-      "takeaway": "Agentic 5.0 ties the roster's best, but coding (3.8 medium, 3.9 high) and domain (4.1 medium, 4.0 high) trail. At $20 blended per M, it ties for the highest price, with 9.61s TTFT.",
+      "takeaway": "Agentic hits 5.0 at both medium and high, but $20 blended per M ties the roster's highest price. Coding is only 3.8 (medium) and throughput is 84 tok/s with a 9.61s TTFT.",
       "tier_sources": {
         "high": "high",
         "medium": "medium"
@@ -1176,6 +1176,83 @@
       }
     },
     {
+      "id": "anthropic/claude-opus-5",
+      "provider": "Anthropic",
+      "name": "Claude Opus 5",
+      "released_at": "2026-07-24",
+      "context_length": 1000000,
+      "pricing": {
+        "input_per_m": 5.0,
+        "output_per_m": 25.0,
+        "cache_read_per_m": 0.5,
+        "blended_per_m": 10.0
+      },
+      "speed": {
+        "tok_per_s": 74,
+        "ttft_s": 42.34
+      },
+      "takeaway": "Agentic scores 4.9 at medium and high for $10 blended per M. However, its 42.34s TTFT is the roster's slowest, coding is 3.9 (medium), and throughput is 74 tok/s.",
+      "tier_sources": {
+        "high": "base",
+        "medium": "base"
+      },
+      "single_tier": true,
+      "tiers": {
+        "medium": {
+          "coding": {
+            "stars": 3.9,
+            "partial": false
+          },
+          "agentic": {
+            "stars": 4.9,
+            "partial": false
+          },
+          "orchestration": {
+            "stars": 4.4,
+            "partial": false
+          },
+          "research": {
+            "stars": 4.6,
+            "partial": false
+          },
+          "domain": {
+            "stars": 4.2,
+            "partial": false
+          },
+          "multimodal": {
+            "stars": null,
+            "partial": false
+          }
+        },
+        "high": {
+          "coding": {
+            "stars": 3.6,
+            "partial": false
+          },
+          "agentic": {
+            "stars": 4.9,
+            "partial": false
+          },
+          "orchestration": {
+            "stars": 4.3,
+            "partial": false
+          },
+          "research": {
+            "stars": 4.6,
+            "partial": false
+          },
+          "domain": {
+            "stars": 3.9,
+            "partial": false
+          },
+          "multimodal": {
+            "stars": null,
+            "partial": false
+          }
+        }
+      }
+    },
+    {
       "id": "z-ai/glm-5.4",
       "provider": "Z.ai",
       "name": "GLM 5.4",
@@ -1191,7 +1268,7 @@
         "tok_per_s": 100,
         "ttft_s": 2.53
       },
-      "takeaway": "Solid 100 tok/s at $2.15 blended per M, with 4.3 medium orchestration. Coding falls from 3.7 medium to 2.9 high, and domain drops to 3.2 at high effort.",
+      "takeaway": "Fast at 100 tok/s with a 2.53s TTFT for $2.15 blended per M. Orchestration is 4.3 (medium), but coding falls from 3.7 at medium to 2.9 at high.",
       "tier_sources": {
         "high": "high",
         "medium": "base"
@@ -1283,7 +1360,7 @@
         "tok_per_s": 139,
         "ttft_s": 4.71
       },
-      "takeaway": "Agentic 5.0 at both effort levels and 139 tok/s are standouts at $4 blended per M. Coding is weaker at 2.8 medium and 3.3 high, and domain sits at 3.4-3.5.",
+      "takeaway": "Agentic matches the roster-best 5.0 at both effort levels, and research is 4.8. Coding is weak at 2.8 medium and 3.3 high, and domain trails at 3.4. Blended $4.00/M, 139 tok/s.",
       "tier_sources": {
         "high": "high",
         "medium": "medium"
@@ -1360,7 +1437,7 @@
         "tok_per_s": 330,
         "ttft_s": 14.66
       },
-      "takeaway": "Roster-fastest at 330 tok/s and $1.50/M blended, but 14.66s TTFT and a 3.3 medium coding score (vs 5.0 best) trail. Orchestration 4.2 and domain 3.8 are mid-pack; throughput is the main draw.",
+      "takeaway": "Fastest throughput in the roster at 330 tok/s, with $1.50 blended pricing, but TTFT is slow at 14.66s. Orchestration (4.2) and domain (3.8) are its best ratings, while coding trails at 3.3 medium and 3.1 high.",
       "tier_sources": {
         "high": "base",
         "medium": "base"
@@ -1455,7 +1532,7 @@
         "tok_per_s": 86,
         "ttft_s": 1.9
       },
-      "takeaway": "Cheap at $0.40/M blended, with 1.9s TTFT and 86 tok/s. Medium agentic 4.8 is a standout, but coding 2.9 and domain 3.3 are weak against the 5.0 leaders.",
+      "takeaway": "Low cost at $0.40 blended with a 1.9s TTFT, and agentic is 4.8 at both effort levels. Coding is weak at 2.9 medium and 2.7 high, domain trails at 3.3, and throughput is 86 tok/s.",
       "tier_sources": {
         "high": "base",
         "medium": "base"
@@ -1532,7 +1609,7 @@
         "tok_per_s": 112,
         "ttft_s": 13.9
       },
-      "takeaway": "Medium research hits the roster-best 5.0 at $1.50/M blended, with agentic 4.5. Weak spots are coding 2.8 and domain 3.4, plus a slow 13.9s TTFT.",
+      "takeaway": "Research hits the roster-best 5.0 at both effort levels, with agentic at 4.5. Coding (2.8) and domain (3.4 medium) lag, and TTFT is slow at 13.9s. Blended $1.50/M at 112 tok/s.",
       "tier_sources": {
         "high": "high",
         "medium": "medium"
@@ -1594,83 +1671,6 @@
       }
     },
     {
-      "id": "anthropic/claude-haiku-5.5",
-      "provider": "Anthropic",
-      "name": "Claude Haiku 5.5",
-      "released_at": "2026-10-07",
-      "context_length": 1000000,
-      "pricing": {
-        "input_per_m": 0.1,
-        "output_per_m": 0.5,
-        "cache_read_per_m": 0.01,
-        "blended_per_m": 0.2
-      },
-      "speed": {
-        "tok_per_s": 218,
-        "ttft_s": 9.54
-      },
-      "takeaway": "Second-fastest at 218 tok/s and $0.20/M blended, with medium agentic 4.6 and research 4.5. Coding 2.5 and domain 2.8 trail the roster, and 9.54s TTFT is slow.",
-      "tier_sources": {
-        "high": "high",
-        "medium": "medium"
-      },
-      "single_tier": false,
-      "tiers": {
-        "medium": {
-          "coding": {
-            "stars": 2.5,
-            "partial": false
-          },
-          "agentic": {
-            "stars": 4.6,
-            "partial": false
-          },
-          "orchestration": {
-            "stars": 3.5,
-            "partial": false
-          },
-          "research": {
-            "stars": 4.5,
-            "partial": false
-          },
-          "domain": {
-            "stars": 2.8,
-            "partial": false
-          },
-          "multimodal": {
-            "stars": null,
-            "partial": false
-          }
-        },
-        "high": {
-          "coding": {
-            "stars": 2.6,
-            "partial": false
-          },
-          "agentic": {
-            "stars": 4.6,
-            "partial": false
-          },
-          "orchestration": {
-            "stars": 3.6,
-            "partial": false
-          },
-          "research": {
-            "stars": 4.5,
-            "partial": false
-          },
-          "domain": {
-            "stars": 2.8,
-            "partial": false
-          },
-          "multimodal": {
-            "stars": null,
-            "partial": false
-          }
-        }
-      }
-    },
-    {
       "id": "deepseek/deepseek-v4.1-flash-1017",
       "provider": "DeepSeek",
       "name": "DeepSeek V4.1 Flash 1017",
@@ -1686,7 +1686,7 @@
         "tok_per_s": 193,
         "ttft_s": 0.92
       },
-      "takeaway": "Roster-cheapest at $0.0845/M blended with the fastest TTFT at 0.92s and 193 tok/s. Medium coding of 1.9 is the lowest in the roster, though agentic 4.6 and research 4.7 are solid.",
+      "takeaway": "Cheapest in the roster at $0.085 blended, with the lowest TTFT at 0.92s and 193 tok/s. Coding is the weakest in the roster at medium effort (1.9), while agentic is 4.6 and research 4.7.",
       "tier_sources": {
         "high": "high",
         "medium": "base"
@@ -1769,7 +1769,7 @@
         "tok_per_s": 60,
         "ttft_s": 2.29
       },
-      "takeaway": "Second-cheapest blended rate in the roster at $0.1155/M, with agentic at 4.8 stars (medium) near the top of the 5.0 best. Coding lags at 2.6 stars and throughput is modest at 60 tok/s.",
+      "takeaway": "Second-cheapest blended price in the roster at $0.1155/M, with agentic at 4.8 stars (medium and high) against a 5.0 roster best. Coding is the weak spot at 2.6 medium and 2.4 high.",
       "tier_sources": {
         "high": "base",
         "medium": "base"
@@ -1846,7 +1846,7 @@
         "tok_per_s": 94,
         "ttft_s": 2.18
       },
-      "takeaway": "Agentic at 4.9 stars (medium) nears the roster best, with research at 4.6; coding (2.3) and domain (2.4) lag. Blended $1.0442/M, 94 tok/s, 2.18s TTFT.",
+      "takeaway": "Agentic scores 4.9 at both medium and high, near the 5.0 roster best, at about $1.04/M blended. Coding (2.3 medium, 2.1 high) and domain (2.4 medium, 2.1 high) are clear weaknesses.",
       "tier_sources": {
         "high": "high",
         "medium": "base"
@@ -1929,7 +1929,7 @@
         "tok_per_s": 67,
         "ttft_s": 2
       },
-      "takeaway": "Agentic and research both at 4.4 stars (medium), but domain at 2.6 and orchestration at 3.8 sit well below the 5.0 best. Blended $1.07/M with 67 tok/s and 2s TTFT is a moderate-cost trade-off.",
+      "takeaway": "Agentic and research both score 4.4 at medium and high, below the 5.0 roster best for agentic. Domain is weak at 2.6 medium and 2.4 high, and coding has no score. Blended $1.07/M, 67 tok/s, 2s TTFT.",
       "tier_sources": {
         "high": "base",
         "medium": "base"
