@@ -59,7 +59,11 @@ CATEGORIES = {
             {"label": "Engineering Index", "source": "aa_eval",
              "aliases": ["artificial_analysis_engineering_index", "engineering_index"]},
             {"label": "LiveBench Coding", "source": "livebench", "aliases": ["coding"]},
-            {"label": "Terminal-Bench (Epoch AI)", "source": "epoch", "aliases": ["terminal_bench"]},
+            # Epoch has no Terminal-Bench results for current models; these coding
+            # benchmarks cover 11-14 of a 21-model roster (Dec 2026).
+            {"label": "MirrorCode (Epoch AI)", "source": "epoch", "aliases": ["mirrorcode"]},
+            {"label": "FrontierSWE (Epoch AI)", "source": "epoch", "aliases": ["frontierswe"]},
+            {"label": "FrontierCode (Epoch AI)", "source": "epoch", "aliases": ["frontiercode"]},
             {"label": "LiveBench Agentic Coding", "source": "livebench", "aliases": ["agentic_coding"]},
         ],
     },
