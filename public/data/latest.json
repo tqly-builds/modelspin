@@ -1,17 +1,19 @@
 {
-  "updated_at": "2026-12-13T12:13:39Z",
+  "updated_at": "2026-12-13T12:17:40Z",
   "categories": {
     "coding": {
       "label": "Coding",
       "answers": "Can it write, debug, and ship real repo changes?",
       "metrics": [
-        "Engineering Index"
+        "Engineering Index",
+        "MirrorCode (Epoch AI)",
+        "FrontierSWE (Epoch AI)",
+        "FrontierCode (Epoch AI)"
       ],
       "metrics_unavailable": [
         "Terminal-Bench 4.1",
         "FrontierCode-AA 2.0",
         "LiveBench Coding",
-        "Terminal-Bench (Epoch AI)",
         "LiveBench Agentic Coding"
       ]
     },
@@ -102,7 +104,7 @@
         "tok_per_s": 126,
         "ttft_s": 20.21
       },
-      "takeaway": "Ties for top medium orchestration and domain scores (5.0) at $6 blended, but its 20.21s time-to-first-token is slow for the roster. Coding (4.7) and research (4.6) trail the leaders.",
+      "takeaway": "Scores 5.0 on orchestration and domain, 4.9 agentic and 4.6 research, but only 4.1 coding. Trade-offs: 20.21s time-to-first-token and $6.00 blended per M, with 126 tok/s throughput.",
       "tier_sources": {
         "high": "high",
         "medium": "medium"
@@ -111,8 +113,11 @@
       "tiers": {
         "medium": {
           "coding": {
-            "stars": 4.7,
-            "partial": false
+            "stars": 4.1,
+            "partial": true,
+            "missing_metrics": [
+              "FrontierCode (Epoch AI)"
+            ]
           },
           "agentic": {
             "stars": 4.9,
@@ -140,8 +145,11 @@
         },
         "high": {
           "coding": {
-            "stars": 4.8,
-            "partial": false
+            "stars": 4.1,
+            "partial": true,
+            "missing_metrics": [
+              "FrontierCode (Epoch AI)"
+            ]
           },
           "agentic": {
             "stars": 4.9,
@@ -185,7 +193,7 @@
         "tok_per_s": 107,
         "ttft_s": 10.43
       },
-      "takeaway": "Posts 5.0 medium scores in coding, research, orchestration and domain, but its $16 blended price ties for the roster's highest, with $40 output per million. Agentic trails at 4.5.",
+      "takeaway": "Matches the roster's top 5.0 on coding, research and orchestration, with agentic at 4.5. At $16.00 blended per M it ties for the roster's highest price, though its 10.43s TTFT beats Neon and Carbon.",
       "tier_sources": {
         "high": "high",
         "medium": "medium"
@@ -195,7 +203,10 @@
         "medium": {
           "coding": {
             "stars": 5.0,
-            "partial": false
+            "partial": true,
+            "missing_metrics": [
+              "FrontierCode (Epoch AI)"
+            ]
           },
           "agentic": {
             "stars": 4.5,
@@ -224,7 +235,10 @@
         "high": {
           "coding": {
             "stars": 5.0,
-            "partial": false
+            "partial": true,
+            "missing_metrics": [
+              "FrontierCode (Epoch AI)"
+            ]
           },
           "agentic": {
             "stars": 4.5,
@@ -268,7 +282,7 @@
         "tok_per_s": 57,
         "ttft_s": 2.93
       },
-      "takeaway": "At $16 blended, it matches the roster's priciest tier, yet medium coding (4.6) and domain (4.6) trail the leaders. Its 2.93s time-to-first-token and 1.05M context are strengths.",
+      "takeaway": "Scores 4.9 orchestration and 4.6 coding and domain, with no agentic or research rating. Its 57 tok/s is second-slowest in the roster, and $16.00 blended per M ties for the highest price.",
       "tier_sources": {
         "high": "high",
         "medium": "medium"
@@ -278,7 +292,12 @@
         "medium": {
           "coding": {
             "stars": 4.6,
-            "partial": false
+            "partial": true,
+            "missing_metrics": [
+              "MirrorCode (Epoch AI)",
+              "FrontierSWE (Epoch AI)",
+              "FrontierCode (Epoch AI)"
+            ]
           },
           "agentic": {
             "stars": null,
@@ -321,7 +340,12 @@
         "high": {
           "coding": {
             "stars": 4.6,
-            "partial": false
+            "partial": true,
+            "missing_metrics": [
+              "MirrorCode (Epoch AI)",
+              "FrontierSWE (Epoch AI)",
+              "FrontierCode (Epoch AI)"
+            ]
           },
           "agentic": {
             "stars": null,
@@ -379,7 +403,7 @@
         "tok_per_s": 81,
         "ttft_s": 21.9
       },
-      "takeaway": "Matches 5.0 medium scores in agentic, orchestration and domain at $8 blended, half Fable's price. Its 21.9s time-to-first-token is the slowest in the roster.",
+      "takeaway": "Ties for the top 5.0 on agentic and medium-tier orchestration and domain, with 4.7 research and 4.6 coding. Trade-offs: the roster's slowest TTFT at 21.9s and $8.00 blended per M.",
       "tier_sources": {
         "high": "high",
         "medium": "medium"
@@ -388,8 +412,12 @@
       "tiers": {
         "medium": {
           "coding": {
-            "stars": 4.9,
-            "partial": false
+            "stars": 4.6,
+            "partial": true,
+            "missing_metrics": [
+              "MirrorCode (Epoch AI)",
+              "FrontierCode (Epoch AI)"
+            ]
           },
           "agentic": {
             "stars": 5.0,
@@ -417,8 +445,12 @@
         },
         "high": {
           "coding": {
-            "stars": 4.6,
-            "partial": false
+            "stars": 4.5,
+            "partial": true,
+            "missing_metrics": [
+              "MirrorCode (Epoch AI)",
+              "FrontierCode (Epoch AI)"
+            ]
           },
           "agentic": {
             "stars": 5.0,
@@ -462,7 +494,7 @@
         "tok_per_s": 63,
         "ttft_s": 3.57
       },
-      "takeaway": "Medium scores of 4.0\u20134.7 at $4 blended make it a budget-friendly option. Its 3.57s time-to-first-token and 1.05M context add value, but agentic (4.0) and coding (4.3) lag the top.",
+      "takeaway": "Mid-range scores: 4.7 orchestration, 4.6 research, 4.3 domain, with coding at 3.9 and agentic at 4.0. At $4.00 blended per M, it costs a quarter of Claude Fable's $16.00, with 3.57s TTFT.",
       "tier_sources": {
         "high": "high",
         "medium": "medium"
@@ -471,8 +503,12 @@
       "tiers": {
         "medium": {
           "coding": {
-            "stars": 4.3,
-            "partial": false
+            "stars": 3.9,
+            "partial": true,
+            "missing_metrics": [
+              "FrontierSWE (Epoch AI)",
+              "FrontierCode (Epoch AI)"
+            ]
           },
           "agentic": {
             "stars": 4.0,
@@ -500,8 +536,12 @@
         },
         "high": {
           "coding": {
-            "stars": 4.2,
-            "partial": false
+            "stars": 3.9,
+            "partial": true,
+            "missing_metrics": [
+              "FrontierSWE (Epoch AI)",
+              "FrontierCode (Epoch AI)"
+            ]
           },
           "agentic": {
             "stars": 4.0,
@@ -545,7 +585,7 @@
         "tok_per_s": 193,
         "ttft_s": 11.49
       },
-      "takeaway": "Tied for third-fastest at 193 tok/s with $3.00 blended, but its 11.49s TTFT is slow next to DeepSeek's 0.92s. Medium coding at 3.8 stars trails the 5.0 leaders.",
+      "takeaway": "Strong 193 tok/s at $3.00 blended, but coding trails at 3.8 medium and 4.0 high versus the 5.0 roster best, and TTFT is 11.49s. Agentic 4.6 and orchestration 4.7 (high) are solid.",
       "tier_sources": {
         "high": "high",
         "medium": "medium"
@@ -555,7 +595,11 @@
         "medium": {
           "coding": {
             "stars": 3.8,
-            "partial": false
+            "partial": true,
+            "missing_metrics": [
+              "MirrorCode (Epoch AI)",
+              "FrontierCode (Epoch AI)"
+            ]
           },
           "agentic": {
             "stars": 4.6,
@@ -583,8 +627,12 @@
         },
         "high": {
           "coding": {
-            "stars": 4.3,
-            "partial": false
+            "stars": 4.0,
+            "partial": true,
+            "missing_metrics": [
+              "MirrorCode (Epoch AI)",
+              "FrontierCode (Epoch AI)"
+            ]
           },
           "agentic": {
             "stars": 4.6,
@@ -628,7 +676,7 @@
         "tok_per_s": 106,
         "ttft_s": 13.11
       },
-      "takeaway": "No category tops 4.7 stars, while $8.00 blended, 106 tok/s and 13.11s TTFT are costly. Its 1,000,000 context is below the 1,050,000 GPT-6 models.",
+      "takeaway": "Steady 4.6 stars across coding, agentic and research at both effort levels, with orchestration at 4.7. Costs $8.00 blended with 106 tok/s and a slow 13.11s TTFT.",
       "tier_sources": {
         "high": "high",
         "medium": "medium"
@@ -637,7 +685,7 @@
       "tiers": {
         "medium": {
           "coding": {
-            "stars": 4.2,
+            "stars": 4.6,
             "partial": false
           },
           "agentic": {
@@ -663,7 +711,7 @@
         },
         "high": {
           "coding": {
-            "stars": 4.1,
+            "stars": 4.6,
             "partial": false
           },
           "agentic": {
@@ -705,7 +753,7 @@
         "tok_per_s": 61,
         "ttft_s": 10.89
       },
-      "takeaway": "Agentic at 4.9 stars is a standout, near the 5.0 roster top. But $8.00 blended buys only 61 tok/s and 10.89s TTFT, and medium coding at 4.1 trails.",
+      "takeaway": "Agentic 4.9 stars (5.0 roster best) is its standout, but coding sits at 3.8 and throughput is 61 tok/s at $8.00 blended, well behind Hydrogen's 193 tok/s at $3.00.",
       "tier_sources": {
         "high": "high",
         "medium": "medium"
@@ -714,7 +762,7 @@
       "tiers": {
         "medium": {
           "coding": {
-            "stars": 4.1,
+            "stars": 3.8,
             "partial": false
           },
           "agentic": {
@@ -743,7 +791,7 @@
         },
         "high": {
           "coding": {
-            "stars": 4.1,
+            "stars": 3.8,
             "partial": false
           },
           "agentic": {
@@ -785,7 +833,7 @@
         "tok_per_s": 29,
         "ttft_s": 4.35
       },
-      "takeaway": "At 29 tok/s it has the roster's slowest throughput, though $2.21 blended and 4.4 medium domain stars offer decent value. High-effort coding drops to 3.6 stars.",
+      "takeaway": "Slowest in the roster at 29 tok/s with a 4.35s TTFT. Agentic 4.3 and domain 4.4 are strengths, but coding falls to 2.9 at high effort; $2.21 blended is moderate.",
       "tier_sources": {
         "high": "base",
         "medium": "base"
@@ -794,8 +842,12 @@
       "tiers": {
         "medium": {
           "coding": {
-            "stars": 3.9,
-            "partial": false
+            "stars": 3.1,
+            "partial": true,
+            "missing_metrics": [
+              "FrontierSWE (Epoch AI)",
+              "FrontierCode (Epoch AI)"
+            ]
           },
           "agentic": {
             "stars": 4.3,
@@ -823,8 +875,12 @@
         },
         "high": {
           "coding": {
-            "stars": 3.6,
-            "partial": false
+            "stars": 2.9,
+            "partial": true,
+            "missing_metrics": [
+              "FrontierSWE (Epoch AI)",
+              "FrontierCode (Epoch AI)"
+            ]
           },
           "agentic": {
             "stars": 4.3,
@@ -868,7 +924,7 @@
         "tok_per_s": 61,
         "ttft_s": 5.12
       },
-      "takeaway": "At $2.00 blended, it is mid-priced, with medium research at 4.4 stars its strongest category. Medium coding at 3.3 and domain at 3.5 are weak, and TTFT is 5.12s.",
+      "takeaway": "Blended $2.00 per million with 61 tok/s and 5.12s TTFT, mid-pack on speed. Research 4.4 is its best category, while domain drops to 3.5 medium and 3.4 high; context of 1,050,000 is among the roster's longest.",
       "tier_sources": {
         "high": "high",
         "medium": "medium"
@@ -877,8 +933,12 @@
       "tiers": {
         "medium": {
           "coding": {
-            "stars": 3.3,
-            "partial": false
+            "stars": 3.6,
+            "partial": true,
+            "missing_metrics": [
+              "FrontierSWE (Epoch AI)",
+              "FrontierCode (Epoch AI)"
+            ]
           },
           "agentic": {
             "stars": 4.2,
@@ -909,8 +969,12 @@
         },
         "high": {
           "coding": {
-            "stars": 3.4,
-            "partial": false
+            "stars": 3.6,
+            "partial": true,
+            "missing_metrics": [
+              "FrontierSWE (Epoch AI)",
+              "FrontierCode (Epoch AI)"
+            ]
           },
           "agentic": {
             "stars": 4.2,
@@ -957,7 +1021,7 @@
         "tok_per_s": 100,
         "ttft_s": 2.53
       },
-      "takeaway": "Medium-effort coding (3.7) and domain (4.0) lead, but high-effort coding falls to 2.9 and research stays at 3.5. At $2.15 blended, 100 tok/s and 2.53s TTFT, it's a mid-priced, balanced trade-off.",
+      "takeaway": "Mid-priced at $2.15 blended, with medium-effort orchestration at 4.3 and domain at 4.0 as highlights. Agentic is unrated, and research (3.5) and high-effort coding (2.9) are weak points.",
       "tier_sources": {
         "high": "high",
         "medium": "base"
@@ -967,7 +1031,12 @@
         "medium": {
           "coding": {
             "stars": 3.7,
-            "partial": false
+            "partial": true,
+            "missing_metrics": [
+              "MirrorCode (Epoch AI)",
+              "FrontierSWE (Epoch AI)",
+              "FrontierCode (Epoch AI)"
+            ]
           },
           "agentic": {
             "stars": null,
@@ -1000,7 +1069,12 @@
         "high": {
           "coding": {
             "stars": 2.9,
-            "partial": false
+            "partial": true,
+            "missing_metrics": [
+              "MirrorCode (Epoch AI)",
+              "FrontierSWE (Epoch AI)",
+              "FrontierCode (Epoch AI)"
+            ]
           },
           "agentic": {
             "stars": null,
@@ -1051,7 +1125,7 @@
         "tok_per_s": 139,
         "ttft_s": 4.71
       },
-      "takeaway": "Agentic is its standout at 4.7 at both effort levels, while coding is weakest at 2.8 medium and 3.3 high. Blended $4.00 and 139 tok/s are solid, but its 4.71s TTFT trails the 0.92s fastest.",
+      "takeaway": "Strong agentic at 4.7 and high-effort coding at 4.4, with 139 tok/s and $4.00 blended, but high-effort domain (3.5) trails the roster's 5.0 leaders. Cheaper than Opus 5.5's $8.00 blended.",
       "tier_sources": {
         "high": "high",
         "medium": "medium"
@@ -1060,7 +1134,7 @@
       "tiers": {
         "medium": {
           "coding": {
-            "stars": 2.8,
+            "stars": 4.2,
             "partial": false
           },
           "agentic": {
@@ -1086,7 +1160,7 @@
         },
         "high": {
           "coding": {
-            "stars": 3.3,
+            "stars": 4.4,
             "partial": false
           },
           "agentic": {
@@ -1128,7 +1202,7 @@
         "tok_per_s": 330,
         "ttft_s": 14.66
       },
-      "takeaway": "Fastest in the roster at 330 tok/s with $1.50 blended pricing, and domain at 3.8 medium is its best score. Trade-offs are coding (3.3 medium, 3.1 high) and a slow 14.66s TTFT.",
+      "takeaway": "Fastest in the roster at 330 tok/s and $1.50 blended, but TTFT of 14.66s is slow and agentic and research stars are null. Domain at 3.8 (medium) is its best rated category; coding trails at 3.3.",
       "tier_sources": {
         "high": "base",
         "medium": "base"
@@ -1138,7 +1212,12 @@
         "medium": {
           "coding": {
             "stars": 3.3,
-            "partial": false
+            "partial": true,
+            "missing_metrics": [
+              "MirrorCode (Epoch AI)",
+              "FrontierSWE (Epoch AI)",
+              "FrontierCode (Epoch AI)"
+            ]
           },
           "agentic": {
             "stars": null,
@@ -1178,7 +1257,12 @@
         "high": {
           "coding": {
             "stars": 3.1,
-            "partial": false
+            "partial": true,
+            "missing_metrics": [
+              "MirrorCode (Epoch AI)",
+              "FrontierSWE (Epoch AI)",
+              "FrontierCode (Epoch AI)"
+            ]
           },
           "agentic": {
             "stars": null,
@@ -1233,7 +1317,7 @@
         "tok_per_s": 86,
         "ttft_s": 1.9
       },
-      "takeaway": "Agentic at 4.1 is its best category, while coding is weakest at 2.9 medium and 2.7 high. At $0.40 blended, it's the fourth-cheapest in the roster, and its 1.9s TTFT is second-lowest.",
+      "takeaway": "Low $0.4023 blended price and 1.9s TTFT, the second-lowest TTFT in the roster. Agentic (4.1) is its best category, while coding (2.9 medium) and research (3.4) trail.",
       "tier_sources": {
         "high": "base",
         "medium": "base"
@@ -1243,7 +1327,10 @@
         "medium": {
           "coding": {
             "stars": 2.9,
-            "partial": false
+            "partial": true,
+            "missing_metrics": [
+              "MirrorCode (Epoch AI)"
+            ]
           },
           "agentic": {
             "stars": 4.1,
@@ -1271,8 +1358,11 @@
         },
         "high": {
           "coding": {
-            "stars": 2.7,
-            "partial": false
+            "stars": 2.8,
+            "partial": true,
+            "missing_metrics": [
+              "MirrorCode (Epoch AI)"
+            ]
           },
           "agentic": {
             "stars": 4.1,
@@ -1316,7 +1406,7 @@
         "tok_per_s": 112,
         "ttft_s": 13.9
       },
-      "takeaway": "Agentic (4.2) is its top score, with orchestration at 4.1 and research at 4.0 medium; coding stays at 2.8 at both efforts. At $1.50 blended and 112 tok/s, its 13.9s TTFT is a notable drawback.",
+      "takeaway": "Agentic at 4.2 and orchestration at 4.1 are its strongest scores, at $1.50 blended and 112 tok/s. Coding at 2.5 is among its weakest results, and its 13.9s TTFT is slow.",
       "tier_sources": {
         "high": "high",
         "medium": "medium"
@@ -1325,7 +1415,7 @@
       "tiers": {
         "medium": {
           "coding": {
-            "stars": 2.8,
+            "stars": 2.5,
             "partial": false
           },
           "agentic": {
@@ -1351,7 +1441,7 @@
         },
         "high": {
           "coding": {
-            "stars": 2.8,
+            "stars": 2.5,
             "partial": false
           },
           "agentic": {
@@ -1393,7 +1483,7 @@
         "tok_per_s": 218,
         "ttft_s": 9.54
       },
-      "takeaway": "Second-fastest throughput at 218 tok/s and agentic at 4.0 (medium). Coding tops out at 2.5 stars and TTFT is 9.54s. Blended $0.20/M is third-cheapest in the roster.",
+      "takeaway": "Second-fastest output at 218 tok/s with 1M context and a 4.0-star agentic score, its best category. Domain at 2.8 is its weakest. Blended $0.20/M is low, but its 9.54s time-to-first-token is slow.",
       "tier_sources": {
         "high": "high",
         "medium": "medium"
@@ -1402,7 +1492,7 @@
       "tiers": {
         "medium": {
           "coding": {
-            "stars": 2.5,
+            "stars": 3.5,
             "partial": false
           },
           "agentic": {
@@ -1428,7 +1518,7 @@
         },
         "high": {
           "coding": {
-            "stars": 2.6,
+            "stars": 3.5,
             "partial": false
           },
           "agentic": {
@@ -1470,7 +1560,7 @@
         "tok_per_s": 193,
         "ttft_s": 0.92
       },
-      "takeaway": "Cheapest in the roster at $0.0845 blended per M, with the fastest time-to-first-token at 0.92s. Agentic scores 4.4 (medium), but coding at 1.9 and domain at 2.8 are the weak spots.",
+      "takeaway": "Cheapest blended rate on the roster at $0.0845/M, with the lowest time-to-first-token at 0.92s. Agentic (4.4) is its strongest category, while domain (2.8) is the weakest and coding is 3.1.",
       "tier_sources": {
         "high": "high",
         "medium": "base"
@@ -1479,8 +1569,11 @@
       "tiers": {
         "medium": {
           "coding": {
-            "stars": 1.9,
-            "partial": false
+            "stars": 3.1,
+            "partial": true,
+            "missing_metrics": [
+              "FrontierSWE (Epoch AI)"
+            ]
           },
           "agentic": {
             "stars": 4.4,
@@ -1508,8 +1601,11 @@
         },
         "high": {
           "coding": {
-            "stars": 2.4,
-            "partial": false
+            "stars": 3.2,
+            "partial": true,
+            "missing_metrics": [
+              "FrontierSWE (Epoch AI)"
+            ]
           },
           "agentic": {
             "stars": 4.4,
@@ -1553,7 +1649,7 @@
         "tok_per_s": 60,
         "ttft_s": 2.29
       },
-      "takeaway": "Second-cheapest blended price at $0.1155/M, with agentic at 4.0 and orchestration at 3.7 (medium). Trade-offs are 60 tok/s throughput, coding at 2.6, and a 2.29s TTFT.",
+      "takeaway": "Low $0.12/M blended rate with 1M context, but 60 tok/s is among the slower output speeds on the roster. Agentic (4.0) is its best score; coding at 2.3 is its weakest.",
       "tier_sources": {
         "high": "base",
         "medium": "base"
@@ -1562,8 +1658,11 @@
       "tiers": {
         "medium": {
           "coding": {
-            "stars": 2.6,
-            "partial": false
+            "stars": 2.3,
+            "partial": true,
+            "missing_metrics": [
+              "MirrorCode (Epoch AI)"
+            ]
           },
           "agentic": {
             "stars": 4.0,
@@ -1591,8 +1690,11 @@
         },
         "high": {
           "coding": {
-            "stars": 2.4,
-            "partial": false
+            "stars": 2.2,
+            "partial": true,
+            "missing_metrics": [
+              "MirrorCode (Epoch AI)"
+            ]
           },
           "agentic": {
             "stars": 4.0,
@@ -1636,7 +1738,7 @@
         "tok_per_s": 94,
         "ttft_s": 2.18
       },
-      "takeaway": "Blended $1.04/M with medium scores of 3.9 agentic, 3.5 orchestration and 3.5 research. Coding (2.3) and domain (2.4) are weak for the price, and throughput is 94 tok/s.",
+      "takeaway": "Blended $1.04/M buys a top agentic score of 3.9, but coding (2.2) and domain (2.4) are its weakest categories. Its 94 tok/s and 2.18s time-to-first-token are mid-range.",
       "tier_sources": {
         "high": "high",
         "medium": "base"
@@ -1645,8 +1747,11 @@
       "tiers": {
         "medium": {
           "coding": {
-            "stars": 2.3,
-            "partial": false
+            "stars": 2.2,
+            "partial": true,
+            "missing_metrics": [
+              "FrontierSWE (Epoch AI)"
+            ]
           },
           "agentic": {
             "stars": 3.9,
@@ -1675,7 +1780,10 @@
         "high": {
           "coding": {
             "stars": 2.1,
-            "partial": false
+            "partial": true,
+            "missing_metrics": [
+              "FrontierSWE (Epoch AI)"
+            ]
           },
           "agentic": {
             "stars": 3.9,
@@ -1719,7 +1827,7 @@
         "tok_per_s": 134,
         "ttft_s": 4.19
       },
-      "takeaway": "Blended $0.20/M at 134 tok/s, with research (3.7) as its best medium score. Coding (1.9), domain (2.2) and a 4.19s TTFT are the main trade-offs.",
+      "takeaway": "Research at 3.7 is its top score, paired with 134 tok/s, 1.05M context, and a $0.20/M blended rate. Domain at 2.2 is its lowest category, coding (2.4) also trails, and TTFT is 4.19s.",
       "tier_sources": {
         "high": "high",
         "medium": "medium"
@@ -1728,8 +1836,11 @@
       "tiers": {
         "medium": {
           "coding": {
-            "stars": 1.9,
-            "partial": false
+            "stars": 2.4,
+            "partial": true,
+            "missing_metrics": [
+              "FrontierSWE (Epoch AI)"
+            ]
           },
           "agentic": {
             "stars": 3.5,
@@ -1754,8 +1865,11 @@
         },
         "high": {
           "coding": {
-            "stars": 1.9,
-            "partial": false
+            "stars": 2.4,
+            "partial": true,
+            "missing_metrics": [
+              "FrontierSWE (Epoch AI)"
+            ]
           },
           "agentic": {
             "stars": 3.5,
@@ -1796,7 +1910,7 @@
         "tok_per_s": 67,
         "ttft_s": 2
       },
-      "takeaway": "Agentic is its best category at 3.6 stars, but domain drops to 2.6 (medium) and 2.4 (high), and coding has no score. At $1.07 blended per M it costs more than GLM 5.3 Flash, with 67 tok/s and 2s TTFT.",
+      "takeaway": "Mid-priced at $1.07 blended per M, with agentic (3.6 stars) its best category. Coding (2.0) is the lowest in the roster, and domain (2.6) is weak. At 67 tok/s it trails most peers, though its 2s TTFT is solid.",
       "tier_sources": {
         "high": "base",
         "medium": "base"
@@ -1805,10 +1919,11 @@
       "tiers": {
         "medium": {
           "coding": {
-            "stars": null,
+            "stars": 2.0,
             "partial": true,
             "missing_metrics": [
-              "Engineering Index"
+              "Engineering Index",
+              "FrontierSWE (Epoch AI)"
             ]
           },
           "agentic": {
@@ -1840,10 +1955,11 @@
         },
         "high": {
           "coding": {
-            "stars": null,
+            "stars": 2.0,
             "partial": true,
             "missing_metrics": [
-              "Engineering Index"
+              "Engineering Index",
+              "FrontierSWE (Epoch AI)"
             ]
           },
           "agentic": {
