@@ -24,7 +24,10 @@ PROVIDERS = {
 # base model id is what gets ranked.
 EXCLUDE_PATTERNS = ["(batch)", ":", "safeguard", "realtime", "embed", "transcribe", "-latest"]
 
-MAX_PER_PROVIDER = 3
+# Roster: per provider, the MAX_PER_PROVIDER highest Intelligence Index models
+# released within ROSTER_WINDOW_DAYS of the newest release in the feed.
+MAX_PER_PROVIDER = 5
+ROSTER_WINDOW_DAYS = 365
 # Validation gate: refuse to write latest.json with fewer models than this.
 MIN_MODELS = 10
 # A metric counts toward stars only when at least this share of the roster has

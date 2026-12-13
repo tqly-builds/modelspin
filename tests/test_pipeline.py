@@ -73,10 +73,30 @@ class MatchTests(unittest.TestCase):
         ids = ["openai/gpt-x:batch", "openai/gpt-x:tee", "openai/gpt-x"]
         self.assertEqual([m["id"] for m in filter_openrouter([or_model(i) for i in ids])], ["openai/gpt-x"])
 
-    def test_roster_newest_per_provider(self):
-        items = [{"or": or_model(f"openai/m{i}", created=i), "group": i, "aa": {}, "tier_sources": {}}
-                 for i in range(5)]
-        self.assertEqual([r["or"]["id"] for r in select_roster(items, 2)], ["openai/m4", "openai/m3"])
+    def item(self, mid, created, intel=None, group=None):
+        evals = {"artificial_analysis_intelligence_index": intel} if intel is not None else {}
+        return {"or": or_model(mid, created=created), "group": group or mid,
+                "aa": {"high": {"evaluations": evals}}, "tier_sources": {}}
+
+    def test_roster_ranks_by_intelligence_not_recency(self):
+        day = 86400
+        items = [self.item("anthropic/opus", 100 * day, intel=70),     # flagship, older
+                 self.item("anthropic/haiku", 300 * day, intel=40),
+                 self.item("anthropic/sonnet", 290 * day, intel=55),
+                 self.item("anthropic/unscored", 299 * day)]
+        roster, skipped = select_roster(items, per_provider=3, window_days=365)
+        self.assertEqual([r["or"]["id"] for r in roster], ["anthropic/opus", "anthropic/sonnet", "anthropic/haiku"])
+        self.assertEqual(skipped, {"anthropic/unscored": "below top 3 for Anthropic"})
+
+    def test_roster_window_and_duplicates(self):
+        day = 86400
+        items = [self.item("openai/new", 1000 * day, intel=50, group="g"),
+                 self.item("openai/new-snapshot", 990 * day, intel=50, group="g"),
+                 self.item("openai/ancient", 500 * day, intel=90)]
+        roster, skipped = select_roster(items, per_provider=5, window_days=365)
+        self.assertEqual([r["or"]["id"] for r in roster], ["openai/new"])
+        self.assertEqual(skipped, {"openai/new-snapshot": "duplicate of a listed model",
+                                   "openai/ancient": "older than window"})
 
 
 class ExternalSourceTests(unittest.TestCase):
