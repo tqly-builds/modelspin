@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T11:01:33Z",
+  "updated_at": "2026-12-13T11:07:27Z",
   "categories": {
     "coding": {
       "label": "Coding",
@@ -9,8 +9,7 @@
       ],
       "metrics_unavailable": [
         "Terminal-Bench 4.1",
-        "FrontierCode-AA 2.0",
-        "Coding Index"
+        "FrontierCode-AA 2.0"
       ]
     },
     "agentic": {
@@ -19,7 +18,6 @@
       "metrics": [],
       "metrics_unavailable": [
         "AutomationBench-AA",
-        "Agentic Index",
         "Uptime"
       ]
     },
@@ -83,7 +81,7 @@
         "tok_per_s": 57,
         "ttft_s": 2.93
       },
-      "takeaway": "Leads orchestration (5.0 medium, 4.9 high) with 4.6 coding, but its $16/M blended price ties for the roster high and 57 tok/s with 2.93s TTFT trails faster models.",
+      "takeaway": "Ties for roster-top medium orchestration (5.0) and scores 4.6 coding, but its $16.00 blended price per M is the highest in the roster and 57 tok/s is modest.",
       "tier_sources": {
         "high": "high",
         "medium": "medium"
@@ -166,7 +164,7 @@
         "tok_per_s": 100,
         "ttft_s": 2.53
       },
-      "takeaway": "Mid-tier scores (3.7 medium coding, 4.4 medium orchestration) that drop to 2.9 coding at high effort. At $2.15/M blended and 100 tok/s, it offers solid value for the stars.",
+      "takeaway": "At $2.15 blended per M and 100 tok/s, it costs far less than top models, but medium coding of 3.7 drops to 2.9 at high effort, a clear trade-off for lower cost.",
       "tier_sources": {
         "high": "high",
         "medium": "base"
@@ -246,7 +244,7 @@
         "tok_per_s": 330,
         "ttft_s": 14.66
       },
-      "takeaway": "Roster-fastest output at 330 tok/s and $1.50/M blended, but its 14.66s TTFT is slow and coding stars (3.3 medium, 3.1 high) trail the top models.",
+      "takeaway": "Fastest in the roster at 330 tok/s and $1.50 blended per M, but its 14.66s time-to-first-token is slow and coding reaches only 3.3 medium and 3.1 high.",
       "tier_sources": {
         "high": "base",
         "medium": "base"
@@ -323,7 +321,7 @@
         "tok_per_s": 126,
         "ttft_s": 20.21
       },
-      "takeaway": "Top-tier domain (5.0), coding (4.7 medium, 4.8 high) and orchestration (5.0 high) at $6/M blended. The trade-off is a 20.21s TTFT, the second-slowest in the roster.",
+      "takeaway": "Reaches 5.0 in domain at both effort levels and orchestration at high, with coding at 4.7 medium and 4.8 high. Its 20.21s time-to-first-token is second-slowest in the roster.",
       "tier_sources": {
         "high": "high",
         "medium": "medium"
@@ -400,7 +398,7 @@
         "tok_per_s": 40,
         "ttft_s": 3.46
       },
-      "takeaway": "Matches GPT-6.3 Astra's 4.6 coding and 4.9 high orchestration at the same $16/M blended, but at 40 tok/s and 3.46s TTFT it is the slowest of these five.",
+      "takeaway": "Matches its sibling's 4.6 coding and 4.9 orchestration, but at 40 tok/s it is second-slowest in the roster, and its $16.00 blended price ties for the highest.",
       "tier_sources": {
         "high": "high",
         "medium": "medium"
@@ -477,7 +475,7 @@
         "tok_per_s": 63,
         "ttft_s": 3.57
       },
-      "takeaway": "Mid-priced all-rounder: $4.00 blended per M, about a quarter of GPT-6.2 Astra's $16.00, with medium coding 4.3 and orchestration 4.8 stars. Trade-offs are 63 tok/s and 3.57s time-to-first-token.",
+      "takeaway": "Mid-priced at $4.00 blended with 63 tok/s and 1.05M context. Medium-effort orchestration (4.8) and coding (4.3) trail the 5.0 leaders. A quarter of sibling Astra's $16.00 blended price.",
       "tier_sources": {
         "high": "high",
         "medium": "medium"
@@ -554,7 +552,7 @@
         "tok_per_s": 193,
         "ttft_s": 11.49
       },
-      "takeaway": "Strong value: $3.00 blended per M and 193 tok/s, with high-effort coding 4.3 and domain 4.4 stars. Medium-effort coding at 3.8 and 11.49s time-to-first-token are the main weaknesses.",
+      "takeaway": "Strong value at $3.00 blended and 193 tok/s, with high-effort coding (4.3) and domain (4.4) gaining over medium. Trade-offs: 11.49s time-to-first-token and medium coding at 3.8 stars.",
       "tier_sources": {
         "high": "high",
         "medium": "medium"
@@ -631,7 +629,7 @@
         "tok_per_s": 81,
         "ttft_s": 21.9
       },
-      "takeaway": "Top medium-effort scores: coding 4.9, orchestration 5.0, and domain 5.0 stars at $8.00 blended. Slowest time-to-first-token in the roster at 21.9s, with 81 tok/s throughput.",
+      "takeaway": "Top medium-effort scores: coding 4.9, orchestration 5.0, domain 5.0 stars. Costs $8.00 blended at 81 tok/s, with the roster's slowest time-to-first-token at 21.9s.",
       "tier_sources": {
         "high": "high",
         "medium": "medium"
@@ -708,7 +706,7 @@
         "tok_per_s": 107,
         "ttft_s": 10.43
       },
-      "takeaway": "Highest coding scores in the roster at 5.0 stars on both effort levels, with medium orchestration also 5.0. Costs $16.00 blended per M with 10.43s time-to-first-token, a premium trade-off.",
+      "takeaway": "Ties the roster's top 5.0 medium-effort coding and orchestration scores, but $16.00 blended is among the highest prices, with 107 tok/s and 10.43s time-to-first-token.",
       "tier_sources": {
         "high": "high",
         "medium": "medium"
@@ -791,7 +789,7 @@
         "tok_per_s": 29,
         "ttft_s": 4.35
       },
-      "takeaway": "Solid mid-range scores at $2.21 blended per M: medium orchestration 4.7 and domain 4.4 stars. Slowest throughput in the roster at 29 tok/s, and high-effort coding drops to 3.6 stars.",
+      "takeaway": "Slowest throughput in the roster at 29 tok/s, with 4.35s time-to-first-token. Medium orchestration (4.7) is solid, but $8.10 output pricing is far above the roster's $0.26 cheapest output.",
       "tier_sources": {
         "high": "base",
         "medium": "base"
@@ -868,7 +866,7 @@
         "tok_per_s": 193,
         "ttft_s": 0.92
       },
-      "takeaway": "Cheapest in the roster at $0.0845 blended per M, with the lowest TTFT at 0.92s and 193 tok/s. Coding is its weak spot at 1.9 medium and 2.4 high, the lowest coding scores in the roster.",
+      "takeaway": "Cheapest in the roster at $0.0845 blended per M with the fastest time-to-first-token (0.92s), but its 1.9 medium coding score is the lowest on the roster.",
       "tier_sources": {
         "high": "high",
         "medium": "base"
@@ -951,7 +949,7 @@
         "tok_per_s": 218,
         "ttft_s": 9.54
       },
-      "takeaway": "Low-cost at $0.20 blended per M with 218 tok/s, but TTFT is 9.54s. Scores are modest: coding 2.5 medium and 2.6 high, orchestration 3.3 medium and 3.4 high.",
+      "takeaway": "Fast at 218 tok/s and $0.20 blended per M, but its 9.54s time-to-first-token is slow next to the roster's 0.92s best, and coding stars (2.5 medium, 2.6 high) trail most models.",
       "tier_sources": {
         "high": "high",
         "medium": "medium"
@@ -1028,7 +1026,7 @@
         "tok_per_s": 139,
         "ttft_s": 4.71
       },
-      "takeaway": "Mid-priced at $4.00 blended per M with 139 tok/s and 4.71s TTFT. It beats Haiku on coding (2.8 medium, 3.3 high) and orchestration (3.8 medium, 4.0 high), but trails top coding scores of 5.0.",
+      "takeaway": "Mid-priced at $4.00 blended per M and 139 tok/s, with orchestration at 3.8 medium and 4.0 high. Coding is a weakness at 2.8 medium and 3.3 high against the roster's top 5.0.",
       "tier_sources": {
         "high": "high",
         "medium": "medium"
@@ -1105,7 +1103,7 @@
         "tok_per_s": 60,
         "ttft_s": 2.29
       },
-      "takeaway": "Very low cost at $0.1155 blended per M with a 2.29s TTFT and 60 tok/s. Orchestration at 3.8 medium is its strongest category, while coding is weaker at 2.6 medium and 2.4 high.",
+      "takeaway": "Second-cheapest at $0.1155 blended per M, but slow at 60 tok/s and 2.29s time-to-first-token. Orchestration (3.8 medium) is its best score, while coding (2.6 medium) lags.",
       "tier_sources": {
         "high": "base",
         "medium": "base"
@@ -1182,7 +1180,7 @@
         "tok_per_s": 86,
         "ttft_s": 1.9
       },
-      "takeaway": "Blended $0.40 per M with 86 tok/s and a 1.9s TTFT, second-fastest to first token in the roster. Mid-pack scores: coding 2.9 medium and 2.7 high, orchestration 3.9 medium and 3.8 high.",
+      "takeaway": "Low $0.40 blended per M with 86 tok/s and 1.9s time-to-first-token. Orchestration (3.9 medium) is its strongest score, while coding (2.9 medium, 2.7 high) trails the roster's top 5.0.",
       "tier_sources": {
         "high": "base",
         "medium": "base"
@@ -1259,7 +1257,7 @@
         "tok_per_s": 94,
         "ttft_s": 2.18
       },
-      "takeaway": "Coding trails at 2.3 medium and 2.1 high versus a 5.0 top score, and domain is 2.4 medium. Orchestration (3.5 medium) and $1.0442 blended per M with 1,048,576 context undercut GLM 5.4's $2.15.",
+      "takeaway": "Fifth-cheapest blended price in the roster at $1.04/M, with 1,048,576 context and 94 tok/s. Coding (2.3 medium, 2.1 high) and domain (2.4 medium) trail the 5.0 leaders; orchestration (3.5 medium) is its relative strength.",
       "tier_sources": {
         "high": "high",
         "medium": "base"
@@ -1326,5 +1324,11 @@
         }
       }
     }
-  ]
+  ],
+  "sources": {
+    "artificial_analysis": {
+      "tier": "free",
+      "intelligence_index_version": 5
+    }
+  }
 }
