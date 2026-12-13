@@ -43,8 +43,16 @@ def metric_value(metric, record, tier):
     return lookup(record, metric["aliases"])
 
 
-def normalize(values, inverse=False):
-    """{model: value} -> {model: 0..1}, relative to the best value present."""
+def normalize(values, inverse=False, floor=None):
+    """{model: value} -> {model: 0..1}, relative to the best value present.
+
+    floor: for metrics that cluster near a ceiling (uptime 97-100%), measure
+    the distance above the floor instead, so 99% vs 100% isn't 4.95 vs 5.0.
+    """
+    if floor is not None:
+        above = {k: max(0.0, v - floor) for k, v in values.items() if v is not None}
+        best = max(above.values(), default=0)
+        return {k: (v / best if best > 0 else 1.0) for k, v in above.items()}
     present = {k: v for k, v in values.items() if v is not None and v > 0}
     if not present:
         return {}
@@ -73,7 +81,7 @@ def score_roster(records, categories=CATEGORIES):
             normalized = []  # [(label, {model: 0..1})]
             for metric in cat["metrics"]:
                 raw = {r["id"]: metric_value(metric, r, tier) for r in records}
-                norm = normalize(raw, metric.get("inverse", False))
+                norm = normalize(raw, metric.get("inverse", False), metric.get("floor"))
                 if norm:
                     normalized.append((metric["label"], norm))
                     coverage[cat_key]["used"].add(metric["label"])

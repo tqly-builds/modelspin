@@ -29,6 +29,7 @@ TIERS = ("medium", "high")
 # source: "aa_eval" -> AA evaluations dict, "aa" -> AA top-level field,
 #         "openrouter" -> field on the roster record built from OpenRouter.
 # inverse: lower is better (normalized as min / value).
+# floor: score the distance above this value (for metrics bunched near 100%).
 # An alias may be {"key": ..., "transform": "one_minus"} to flip a rate.
 CATEGORIES = {
     "coding": {
@@ -48,7 +49,7 @@ CATEGORIES = {
         "metrics": [
             {"label": "AutomationBench-AA", "source": "aa_eval", "aliases": ["automationbench", "automation_bench"]},
             {"label": "Agentic Index", "source": "aa_eval", "aliases": ["artificial_analysis_agentic_index"]},
-            {"label": "Uptime", "source": "openrouter", "aliases": ["uptime"]},
+            {"label": "Uptime", "source": "openrouter", "aliases": ["uptime"], "floor": 95},
         ],
     },
     "orchestration": {

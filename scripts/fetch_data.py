@@ -117,9 +117,15 @@ def aa_variant(aa):
 TIER_PREFERENCE = {"high": ["high", "base", "medium"], "medium": ["medium", "base", "high"]}
 
 
+def has_scores(aa):
+    return any(isinstance(v, (int, float)) for v in (aa.get("evaluations") or {}).values())
+
+
 def group_aa(aa_models):
     groups = {}
     for aa in aa_models:
+        if not has_scores(aa):  # listed but not yet benchmarked: treat as unmatched
+            continue
         variant = aa_variant(aa)
         if variant is None:
             continue
