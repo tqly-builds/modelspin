@@ -37,20 +37,52 @@ def parse_reply(text):
     return {k: str(v).strip() for k, v in data.items() if isinstance(v, str) and v.strip()}
 
 
-def generate_notes(models, api_key, model_name):
-    """Return {model_id: takeaway}. Raises on transport or parse failure."""
-    payload = json.dumps([_summary(m) for m in models], indent=1)
+ALIAS_PROMPT = """Match OpenRouter model ids to Artificial Analysis (AA) model slugs.
+
+For each OpenRouter id below, pick the AA slug for the SAME model (same family, size
+and version; ignore date stamps and reasoning-effort suffixes like -high/-medium).
+Only include a pair when you are confident. Omit ids with no clear match. Never
+pair different versions (e.g. 4.5 vs 4.6) or sizes (e.g. flash vs pro).
+
+Reply with a single JSON object mapping OpenRouter id -> AA slug, and nothing else.
+
+OPENROUTER IDS:
+{ids}
+
+AA SLUGS (slug: name):
+{slugs}"""
+
+
+def _ask(prompt, api_key, model_name, max_tokens=4000):
     body = {
         "model": model_name,
         "temperature": 0,
         "response_format": {"type": "json_object"},
-        "max_tokens": 4000,
-        "messages": [{"role": "user", "content": PROMPT.replace("{models}", payload)}],
+        "max_tokens": max_tokens,
+        "messages": [{"role": "user", "content": prompt}],
     }
     reply = request_json(f"{OPENROUTER_BASE}/chat/completions",
                          {"Authorization": f"Bearer {api_key}"}, body, timeout=180)
-    text = reply["choices"][0]["message"]["content"]
-    notes = parse_reply(text)
+    return parse_reply(reply["choices"][0]["message"]["content"])
+
+
+def suggest_aliases(unmatched_ids, aa_models, api_key, model_name):
+    """Ask the model for {openrouter_id: aa_slug} candidates, keeping only real slugs.
+
+    Output is for a human to review into scripts/aliases.json; it is never applied
+    automatically, because a wrong pair silently attaches another model's scores.
+    """
+    slugs = {a["slug"]: a.get("name", "") for a in aa_models if a.get("slug")}
+    prompt = (ALIAS_PROMPT.replace("{ids}", "\n".join(unmatched_ids))
+              .replace("{slugs}", "\n".join(f"{s}: {n}" for s, n in sorted(slugs.items()))))
+    pairs = _ask(prompt, api_key, model_name)
+    return {k: v for k, v in pairs.items() if k in unmatched_ids and v in slugs}
+
+
+def generate_notes(models, api_key, model_name):
+    """Return {model_id: takeaway}. Raises on transport or parse failure."""
+    payload = json.dumps([_summary(m) for m in models], indent=1)
+    notes = _ask(PROMPT.replace("{models}", payload), api_key, model_name)
     missing = [m["id"] for m in models if m["id"] not in notes]
     if missing:
         print(f"  notes missing for: {', '.join(missing)}", file=sys.stderr)

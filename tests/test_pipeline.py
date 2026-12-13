@@ -107,6 +107,18 @@ class ScoreTests(unittest.TestCase):
 
 
 
+class AliasSuggestionTests(unittest.TestCase):
+    def test_drops_invented_slugs_and_unknown_ids(self):
+        import generate_notes
+        original = generate_notes._ask
+        generate_notes._ask = lambda *a, **k: {"openai/x": "gpt-x", "openai/y": "made-up", "openai/z": "gpt-x"}
+        try:
+            got = generate_notes.suggest_aliases(["openai/x", "openai/y"], [{"slug": "gpt-x"}], "k", "m")
+        finally:
+            generate_notes._ask = original
+        self.assertEqual(got, {"openai/x": "gpt-x"})
+
+
 class GateTests(unittest.TestCase):
     def snapshot(self, n=2, stars=4.0):
         cell = {"stars": stars, "partial": False}

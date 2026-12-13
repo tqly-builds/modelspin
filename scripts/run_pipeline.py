@@ -16,8 +16,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from config import CATEGORIES, MIN_MODELS, NOTES_MODEL_DEFAULT, TIERS  # noqa: E402
 from fetch_data import (fetch_aa_models, flatten_aa, fetch_openrouter_models, fetch_uptime,  # noqa: E402
-                        filter_openrouter, match_models, provider_for, select_roster)
-from generate_notes import generate_notes  # noqa: E402
+                        filter_openrouter, has_scores, match_models, provider_for, select_roster)
+from generate_notes import generate_notes, suggest_aliases  # noqa: E402
 from score_models import score_roster  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -199,9 +199,24 @@ def main():
     output = build_output(records, scores, coverage, previous, sample=bool(args.fixtures))
 
     or_key = os.environ.get("OPENROUTER_API_KEY")
+    # An unset repo variable reaches the workflow as "", so fall back on empty too.
+    notes_model = os.environ.get("NOTES_MODEL") or NOTES_MODEL_DEFAULT
+    if not args.skip_notes and or_key and unmatched:
+        # Log-only: suggestions are for a human to review, never applied here.
+        newest = sorted((m for m in candidates if m["id"] in set(unmatched)),
+                        key=lambda m: m.get("created", 0), reverse=True)[:40]
+        try:
+            pairs = suggest_aliases([m["id"] for m in newest], [a for a in aa_models if has_scores(a)],
+                                    or_key, notes_model)
+            if pairs:
+                print("Suggested aliases (review before adding to scripts/aliases.json):")
+                print(json.dumps(pairs, indent=2, sort_keys=True))
+            else:
+                print("No alias suggestions.")
+        except Exception as e:
+            print(f"  alias suggestion failed: {e}", file=sys.stderr)
+
     if not args.skip_notes and or_key:
-        # An unset repo variable reaches the workflow as "", so fall back on empty too.
-        notes_model = os.environ.get("NOTES_MODEL") or NOTES_MODEL_DEFAULT
         try:
             notes = generate_notes(output["models"], or_key, notes_model)
             for m in output["models"]:
