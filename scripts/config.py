@@ -71,6 +71,7 @@ CATEGORIES = {
             {"label": "LiveBench Instruction Following", "source": "livebench",
              "aliases": ["if", "instruction_following"]},
             {"label": "LiveBench Agentic Coding", "source": "livebench", "aliases": ["agentic_coding"]},
+            {"label": "APEX-Agents (Epoch AI)", "source": "epoch", "aliases": ["apex_agents"]},
             {"label": "τ-bench (OpenRouter)", "source": "orbench", "aliases": ["tau_bench", "tau2_bench"]},
             {"label": "BrowseComp (OpenRouter)", "source": "orbench", "aliases": ["search_browsecomp", "browsecomp"]},
             {"label": "Uptime", "source": "openrouter", "aliases": ["uptime"], "floor": 95},
@@ -91,6 +92,7 @@ CATEGORIES = {
             # ECI is an offset scale (frontier models sit around 120-175), so
             # score the distance above 100 rather than the raw ratio.
             {"label": "Epoch Capabilities Index", "source": "epoch", "aliases": ["eci"], "floor": 100},
+            {"label": "ARC-AGI-2 (Epoch AI)", "source": "epoch", "aliases": ["arc_agi_2"]},
             {"label": "Context Length", "source": "openrouter", "aliases": ["context_length"]},
         ],
     },
@@ -105,7 +107,14 @@ CATEGORIES = {
                          {"key": "omniscience_hallucination_rate", "transform": "one_minus"},
                          {"key": "hallucination_rate", "transform": "one_minus"}]},
             {"label": "GDP.pdf", "source": "aa_eval", "aliases": ["gdp_pdf", "gdppdf"]},
-            {"label": "GPQA Diamond (OpenRouter)", "source": "orbench", "aliases": ["gpqa_diamond"]},
+            # Epoch's GPQA Diamond covers more of the roster than OpenRouter's own
+            # run (20 vs 15 of 23), so it is used instead; listing both would
+            # count the same test twice.
+            {"label": "GPQA Diamond (Epoch AI)", "source": "epoch", "aliases": ["gpqa_diamond"]},
+            {"label": "SimpleQA Verified (Epoch AI)", "source": "epoch", "aliases": ["simpleqa_verified"]},
+            {"label": "CritPt (Epoch AI)", "source": "epoch", "aliases": ["critpt_v2", "critpt"]},
+            {"label": "FrontierMath Tiers 1-3 (Epoch AI)", "source": "epoch",
+             "aliases": ["frontiermath_tiers_1_3_v2", "frontiermath_tiers_1_3"]},
             {"label": "HLE with search (OpenRouter)", "source": "orbench", "aliases": ["search_hle"]},
         ],
     },
