@@ -134,7 +134,12 @@ def tokenize(text):
 
 
 def base_key(slug):
-    return frozenset(t for t in tokenize(slug) if t not in VARIANT_TOKENS)
+    """Order-insensitive model key that keeps repeated tokens.
+
+    A sorted tuple, not a set: as a set, "claude-opus-5.5" and "claude-opus-5"
+    both reduced to {claude, opus, 5} and collided.
+    """
+    return tuple(sorted(t for t in tokenize(slug) if t not in VARIANT_TOKENS))
 
 
 def aa_variant(aa):

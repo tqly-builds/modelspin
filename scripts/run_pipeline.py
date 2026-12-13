@@ -252,6 +252,13 @@ def main():
     records = [build_record(item, uptime_for) for item in roster]
     hits = attach_external_scores(records, {name: data for name, (data, _) in externals.items()})
     print("External sources matched: " + ", ".join(f"{name} {n}/{len(records)}" for name, n in hits.items()))
+    for name in ("epoch", "orbench"):  # which of each source's metrics reach the roster
+        counts = {}
+        for r in records:
+            for metric in r.get(name) or {}:
+                counts[metric] = counts.get(metric, 0) + 1
+        top = sorted(counts.items(), key=lambda kv: -kv[1])[:15]
+        print(f"  {name} metrics on roster: " + ", ".join(f"{m} {n}" for m, n in top))
     print("Uptime:", ", ".join(f"{r['id'].split('/')[1]}={r['uptime']}" for r in records))
     scores, coverage = score_roster(records)
     for key, cov in coverage.items():

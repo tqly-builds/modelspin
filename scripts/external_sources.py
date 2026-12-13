@@ -215,7 +215,9 @@ def _pick(headers, candidates, contains=None, exclude=()):
     return None
 
 
-_MODEL_COLS = ("model_version", "model", "model_name", "display_name", "name", "model_id")
+# "model" first: Epoch's ECI file matched by its "Model" column, and the
+# benchmark file has both "Model" and "model_version" (an API-style id).
+_MODEL_COLS = ("model", "model_name", "display_name", "model_version", "name", "model_id")
 
 
 def parse_epoch_eci(csv_text):
@@ -253,6 +255,7 @@ def parse_epoch_benchmarks(csv_text):
     if not (model_col and bench_col and score_col):
         print("  Epoch benchmarks: could not find model/benchmark/score columns", file=sys.stderr)
         return {}
+    print(f"  Epoch benchmarks: model column {model_col!r}, benchmark column {bench_col!r}, score {score_col!r}")
     out = {}
     for row in reader:
         name, bench = (row.get(model_col) or "").strip(), _snake(row.get(bench_col) or "")
@@ -275,6 +278,8 @@ def fetch_epoch():
     except Exception as e:
         print(f"  Epoch benchmarks unavailable (continuing without them): {e}", file=sys.stderr)
         benches = {}
+    names = sorted({b for v in benches.values() for b in v})
+    print(f"  Epoch benchmark names: {', '.join(names[:60])}{' …' if len(names) > 60 else ''}")
     merged = {k: {**benches.get(k, {}), **eci.get(k, {})} for k in set(eci) | set(benches)}
     print(f"Epoch AI: {len(eci)} models with ECI, {len(benches)} with benchmark results")
     return merged, ({"url": "https://epoch.ai/data", "license": "CC BY 4.0"} if merged else {})
