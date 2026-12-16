@@ -8,6 +8,7 @@ type Dir = "asc" | "desc";
 
 interface Props {
   models: Model[];
+  allModels: Model[];
   categories: Record<string, Category>;
   tier: Tier;
 }
@@ -34,10 +35,11 @@ function formatContext(n: number | null) {
   return n >= 1_000_000 ? `${+(n / 1_000_000).toFixed(2)}M` : `${Math.round(n / 1000)}K`;
 }
 
-export default function ModelTable({ models, categories, tier }: Props) {
+export default function ModelTable({ models, allModels, categories, tier }: Props) {
   // Hide categories nobody has a score for this month (e.g. no benchmark data on the API plan).
+  // Use the full roster, not the provider-filtered rows, so filtering doesn't hide columns.
   const categoryKeys = Object.keys(categories).filter((key) =>
-    models.some((m) => m.tiers.medium?.[key]?.stars != null || m.tiers.high?.[key]?.stars != null));
+    allModels.some((m) => m.tiers.medium?.[key]?.stars != null || m.tiers.high?.[key]?.stars != null));
   const [sort, setSort] = useState<{ key: SortKey; dir: Dir }>({ key: categoryKeys[0] ?? "name", dir: categoryKeys[0] ? "desc" : "asc" });
 
   const sorted = useMemo(() => {
@@ -96,7 +98,7 @@ export default function ModelTable({ models, categories, tier }: Props) {
                 <span className="model-meta">
                   {m.provider}
                   {m.single_tier && (
-                    <span className="tag" title="Only one benchmark variant exists, so Medium and High show the same scores.">
+                    <span className="tag" title="Artificial Analysis has only one variant of this model; the same AA entry is used at Medium and High effort.">
                       Default tier
                     </span>
                   )}

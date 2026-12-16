@@ -78,7 +78,7 @@ export default function App() {
             </div>
           </div>
 
-          <ModelTable models={visible} categories={data.categories} tier={tier} />
+          <ModelTable models={visible} allModels={data.models} categories={data.categories} tier={tier} />
 
           <footer className="method">
             <h2>How scores work</h2>
@@ -87,7 +87,7 @@ export default function App() {
               available metrics in a category are averaged, and the result is scaled so the
               category leader gets 5.0. <strong>Partial data</strong> means some metrics were
               missing for that model; hover the badge to see which. <strong>Default tier</strong>
-              means the model has a single benchmark variant, shown at both effort levels. Price
+              means Artificial Analysis has one variant of the model, used at both effort levels. Price
               sorts by a 3:1 input/output blend. Refreshed monthly. Data:{" "}
               <a href="https://openrouter.ai">OpenRouter</a>,{" "}
               <a href="https://artificialanalysis.ai">Artificial Analysis</a>,{" "}
