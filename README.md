@@ -36,8 +36,10 @@ metrics it has, scaled so the category leader gets 5.0, then rounded to one deci
 - External sources soft-fail: an outage or format change logs a warning and the run continues.
   Epoch's CSV column names are matched loosely and logged each run. OpenRouter Benchmarks also
   relays Artificial Analysis and Design Arena rows; only OpenRouter's own runs are used.
-- A model with a single benchmark variant gets the same scores in both tiers and
-  `"single_tier": true` (the UI shows a "Default tier" tag).
+- A model with a single Artificial Analysis variant uses the same AA entry at both effort
+  levels and gets `"single_tier": true` (the UI shows a "Default tier" tag). Its stars can still
+  differ between tiers because tier-specific sources (e.g. LiveBench) and per-tier normalization
+  can differ.
 - Price sorts by a 3:1 input:output blend (`pricing.blended_per_m`).
 
 **Roster.** Per provider, the 5 models with the highest Intelligence Index among those
