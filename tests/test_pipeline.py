@@ -21,6 +21,11 @@ class FilterTests(unittest.TestCase):
                   or_model("openai/text-embed-3")]
         self.assertEqual([m["id"] for m in filter_openrouter(models)], ["openai/gpt-x"])
 
+    def test_keeps_meta_and_meta_llama_prefixes(self):
+        models = [or_model("meta/muse-glimmer-1.5"), or_model("meta-llama/llama-4-maverick")]
+        self.assertEqual([m["id"] for m in filter_openrouter(models)],
+                         ["meta/muse-glimmer-1.5", "meta-llama/llama-4-maverick"])
+
 
 class MatchTests(unittest.TestCase):
     def test_slug_order_and_punctuation_insensitive(self):
@@ -345,6 +350,42 @@ class GateTests(unittest.TestCase):
         self.assertEqual(blended({"input_per_m": 2, "output_per_m": 10}), 4.0)
         self.assertEqual(blended({"input_per_m": 1, "output_per_m": 20}), 5.75)
         self.assertIsNone(blended({"input_per_m": None, "output_per_m": 1}))
+
+
+class NetTests(unittest.TestCase):
+    def test_retries_incomplete_read_and_decompresses_gzip(self):
+        import gzip
+        import http.client
+        from unittest.mock import patch
+        import net
+
+        class FakeResp:
+            headers = {"Content-Encoding": "gzip"}
+
+            def __init__(self, payload):
+                self.payload = payload
+
+            def read(self):
+                return gzip.compress(self.payload)
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+        calls = {"n": 0}
+
+        def fake_urlopen(req, timeout=60):
+            calls["n"] += 1
+            if calls["n"] == 1:
+                raise http.client.IncompleteRead(b"partial")
+            return FakeResp(b'{"ok": true}')
+
+        with patch("net.urllib.request.urlopen", side_effect=fake_urlopen), patch("net.time.sleep"):
+            got = net.request_json("https://example.com/test", retries=2)
+        self.assertEqual(got, {"ok": True})
+        self.assertEqual(calls["n"], 2)
 
 
 if __name__ == "__main__":

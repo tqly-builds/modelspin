@@ -1,4 +1,6 @@
 """Tiny stdlib HTTP helpers with retry."""
+import gzip
+import http.client
 import json
 import time
 import urllib.error
@@ -9,7 +11,7 @@ USER_AGENT = "ai-model-radar/1.0"
 
 def _request_bytes(url, headers=None, body=None, retries=3, timeout=60, accept="*/*"):
     data = json.dumps(body).encode() if body is not None else None
-    hdrs = {"User-Agent": USER_AGENT, "Accept": accept, **(headers or {})}
+    hdrs = {"User-Agent": USER_AGENT, "Accept": accept, "Accept-Encoding": "gzip", **(headers or {})}
     if data is not None:
         hdrs["Content-Type"] = "application/json"
     last = None
@@ -17,7 +19,10 @@ def _request_bytes(url, headers=None, body=None, retries=3, timeout=60, accept="
         try:
             req = urllib.request.Request(url, data=data, headers=hdrs)
             with urllib.request.urlopen(req, timeout=timeout) as resp:
-                return resp.read()
+                raw = resp.read()
+                if resp.headers.get("Content-Encoding", "").lower() == "gzip":
+                    raw = gzip.decompress(raw)
+                return raw
         except urllib.error.HTTPError as e:
             try:
                 detail = e.read()[:300].decode("utf-8", "replace")
@@ -28,7 +33,7 @@ def _request_bytes(url, headers=None, body=None, retries=3, timeout=60, accept="
             last = e
             if e.code < 500 and e.code != 429:
                 raise
-        except urllib.error.URLError as e:
+        except (urllib.error.URLError, http.client.IncompleteRead) as e:
             last = e
         time.sleep(2 ** attempt)
     raise last

@@ -6,11 +6,12 @@ an exact match on the normalized key wins, otherwise the first key that starts
 with an alias.
 """
 
-# Provider prefixes and display names. Both z-ai/ and thudm/ map to Z.ai.
+# Provider prefixes and display names. Both meta/ and meta-llama/ map to Meta; z-ai/ and thudm/ map to Z.ai.
 PROVIDERS = {
     "openai/": "OpenAI",
     "anthropic/": "Anthropic",
     "google/": "Google",
+    "meta/": "Meta",
     "meta-llama/": "Meta",
     "amazon/": "Amazon",
     "deepseek/": "DeepSeek",
